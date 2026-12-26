@@ -1,8 +1,8 @@
 use anyhow::{Context, Result};
-use std::{path::Path, process::Command};
+use std::path::Path;
 
 pub(super) fn visible_pixels(output_path: &Path) -> Result<bool> {
-    let output = Command::new("identify")
+    let output = crate::process::ProcessService::command("identify")
         .args(["-format", "%k"])
         .arg(output_path)
         .output()

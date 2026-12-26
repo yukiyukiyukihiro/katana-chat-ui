@@ -158,71 +158,7 @@ impl MarkdownFileContent {
     }
 }
 
-struct MarkdownAttachment {
-    relative_path: String,
-    content: String,
-}
-
-impl MarkdownAttachment {
-    fn extract(cwd: &str, prompt: &str) -> Option<Self> {
-        let mut lines = prompt.lines();
-        while let Some(line) = lines.next() {
-            let Some(path) = line.trim().strip_prefix(ATTACHED_FILE_PREFIX) else {
-                continue;
-            };
-            let remaining = lines.collect::<Vec<_>>().join("\n");
-            return Self::from_path_and_content(cwd, path.trim(), &remaining);
-        }
-        None
-    }
-
-    fn from_path_and_content(cwd: &str, path: &str, content: &str) -> Option<Self> {
-        let relative_path = Self::relative_tmp_markdown_path(cwd, path)?;
-        let content = MarkdownFileContent::first_fenced_block(content)?;
-        Some(Self {
-            relative_path,
-            content,
-        })
-    }
-
-    fn relative_tmp_markdown_path(cwd: &str, absolute_path: &str) -> Option<String> {
-        let prefix = format!("{}/", cwd.trim_end_matches('/'));
-        let relative_path = absolute_path.strip_prefix(&prefix)?;
-        if !Self::is_safe_tmp_markdown_path(relative_path) {
-            return None;
-        }
-        Some(relative_path.to_string())
-    }
-
-    fn is_safe_tmp_markdown_path(path: &str) -> bool {
-        path.starts_with("tmp/")
-            && (path.ends_with(".md") || path.ends_with(".markdown"))
-            && path.split('/').all(|part| !part.is_empty() && part != "..")
-    }
-}
-
-pub(crate) struct MarkdownDiff;
-
-impl MarkdownDiff {
-    pub(crate) fn unified(target_path: &str, original: &str, updated: &str) -> String {
-        format!(
-            "--- a/{target_path}\n+++ b/{target_path}\n@@ -1,{} +1,{} @@\n{}{}",
-            Self::line_count(original),
-            Self::line_count(updated),
-            Self::removed_lines(original),
-            Self::added_lines(updated),
-        )
-    }
-
-    fn removed_lines(content: &str) -> String {
-        content.lines().map(|line| format!("-{line}\n")).collect()
-    }
-
-    fn added_lines(content: &str) -> String {
-        content.lines().map(|line| format!("+{line}\n")).collect()
-    }
-
-    fn line_count(content: &str) -> usize {
-        content.lines().count().max(1)
-    }
-}
+mod attachment;
+mod diff;
+use attachment::MarkdownAttachment;
+pub(crate) use diff::MarkdownDiff;

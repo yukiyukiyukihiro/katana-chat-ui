@@ -120,7 +120,7 @@ fn markdown_output_snapshot() -> katana_chat_ui::ChatSessionSnapshot {
     let mut snapshot = ChatSession::new().snapshot();
     snapshot.messages = vec![
         ChatMessage::new(7, MessageRole::Assistant, ""),
-        ChatMessage::new(9, MessageRole::Assistant, "edited"),
+        ChatMessage::new(EDITED_SOURCE, MessageRole::Assistant, "edited"),
     ];
     snapshot.outputs = vec![
         file_output(1, 7, "tmp/new.md", "generated <body>&"),
@@ -139,11 +139,13 @@ fn file_output(id: u64, source: u64, path: &str, content: &str) -> katana_chat_u
     )
 }
 
+const EDITED_SOURCE: u64 = 9;
+
 fn edited_output() -> katana_chat_ui::ChatOutput {
     use katana_chat_ui::{ChatOutput, ChatOutputKind, DiffCandidateOutput};
     ChatOutput::new(
         2,
-        9,
+        EDITED_SOURCE,
         ChatOutputKind::DiffCandidate(DiffCandidateOutput::new(
             "tmp/edited.md",
             "original",

@@ -27,16 +27,11 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@1.100.1
-        with:
-          components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@just
-      - uses: taiki-e/install-action@cargo-llvm-cov
+      - uses: ./.github/actions/release-mac-tools
       - name: Resolve version
         id: version
         shell: bash
@@ -58,16 +53,16 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft != true && startsWith(github.head_ref, 'release/v'))
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: tmp/recheck-code
           fetch-depth: 0
           persist-credentials: false
-      - uses: taiki-e/install-action@just
+      - uses: ./.github/actions/install-just
       - run: just release-verify-native-linux-aarch64
 
   release-preflight:

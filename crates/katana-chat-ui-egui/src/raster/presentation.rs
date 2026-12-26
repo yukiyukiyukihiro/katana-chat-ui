@@ -59,7 +59,8 @@ pub(super) fn ime(ui: &egui::Ui, rect: egui::Rect, frame: &ChatUiRuntimeFrame) {
 }
 
 fn color(pixel: u32) -> egui::Color32 {
-    egui::Color32::from_rgb((pixel >> 16) as u8, (pixel >> 8) as u8, pixel as u8)
+    let [_, red, green, blue] = pixel.to_be_bytes();
+    egui::Color32::from_rgb(red, green, blue)
 }
 
 #[cfg(test)]

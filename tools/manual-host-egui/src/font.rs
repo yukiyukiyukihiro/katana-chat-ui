@@ -31,8 +31,10 @@ impl ManualFontInstaller {
 
     fn load_font() -> Option<(String, Vec<u8>)> {
         for path in FONT_PATHS {
-            if let Ok(bytes) = fs::read(path) {
-                return Some((path.to_string(), bytes));
+            match fs::read(path) {
+                Ok(bytes) => return Some((path.to_string(), bytes)),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(error) => eprintln!("font {path}: {error}"),
             }
         }
         None

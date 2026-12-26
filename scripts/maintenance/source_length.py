@@ -18,6 +18,30 @@ def physical_lines(content: bytes) -> int:
     return content.count(b"\n") + int(bool(content) and not content.endswith(b"\n"))
 
 
+def verify_kal_inputs(root: Path, rows: list[dict]) -> None:
+    config = root / "kal.json"
+    if not config.is_file():
+        if (root / "crates/kcu-linter").exists():
+            raise ValueError("kal.json missing")
+        return
+    data = json.loads(config.read_text(encoding="utf-8"))
+    groups = {"source_roots": data.get("source_roots", [])}
+    for name, rule in data.get("rules", {}).items():
+        if rule.get("inputs"):
+            groups[name] = rule["inputs"]
+    rust = [Path(row["path"]) for row in rows if row["path"].endswith(".rs")]
+    for name, paths in groups.items():
+        if not isinstance(paths, list) or not paths:
+            raise ValueError(f"KAL {name}: expected input directories")
+        for path in paths:
+            if (not isinstance(path, str) or not path or Path(path).is_absolute()
+                    or ".." in Path(path).parts or not (root / path).is_dir()):
+                raise ValueError(f"KAL {name}: invalid directory {path}")
+        missing = [str(p) for p in rust if not any(p.is_relative_to(d) for d in paths)]
+        if missing:
+            raise ValueError(f"KAL {name}: uncovered Rust sources: {', '.join(missing)}")
+
+
 def inspect(root: Path, *, changed: bool, base: str) -> dict:
     rows = []
     excluded_data = 0
@@ -28,6 +52,7 @@ def inspect(root: Path, *, changed: bool, base: str) -> dict:
         if path.is_symlink() or not path.is_file():
             raise ValueError(f"implementation must be a regular file: {path.relative_to(root)}")
         rows.append({"path": str(path.relative_to(root)), "lines": physical_lines(path.read_bytes())})
+    verify_kal_inputs(root, rows)
     violations = [row for row in rows if row["lines"] > LIMIT]
     return {
         "schema": "kcu-source-length-v1", "limit": LIMIT,

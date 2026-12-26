@@ -16,7 +16,7 @@ const STORYBOOK_ATTACHMENT: &str = "storybook.md";
 #[cfg(test)]
 mod coverage_tests;
 
-pub(crate) fn run(args: StorybookArgs) -> eframe::Result<()> {
+pub(super) fn run(args: StorybookArgs) -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
             .with_inner_size([WINDOW_WIDTH, WINDOW_HEIGHT])

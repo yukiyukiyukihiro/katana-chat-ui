@@ -1,4 +1,5 @@
 """Pure state parsers retained from tracked probe; explicitly bounded private operations."""
+from contextlib import contextmanager
 import datetime
 import hashlib
 import json
@@ -10,6 +11,26 @@ import subprocess
 import time
 OUT = Path("/artifacts")
 _query_deadline = None
+_operations = None
+
+
+@contextmanager
+def operation_log():
+    """専用画面の一連の操作を、再オープンせず一行ずつ記録する。"""
+    global _operations
+    if _operations is not None:
+        raise RuntimeError("focus operation log already active")
+    path = OUT / "operations.jsonl"
+    with path.open("x", encoding="utf-8", buffering=1) as stream:
+        _operations = stream
+        try:
+            yield
+            stream.flush()
+            if not os.path.samestat(path.lstat(), os.fstat(stream.fileno())):
+                raise RuntimeError("focus operation log replaced")
+        finally:
+            _operations = None
+
 
 def view_input_point(chat,composer,window):
     if chat.get('geometry_source')!='compute-layout-window-origin':
@@ -32,6 +53,8 @@ def view_input_point(chat,composer,window):
     return x,y
 
 def command(argv, *, check=True, timeout=30, **kwargs):
+    if _operations is None:
+        raise RuntimeError("focus operation log required")
     remaining = 30 if _query_deadline is None else _query_deadline - time.monotonic()
     limit = min(timeout, remaining)
     if limit <= 0: raise TimeoutError("private operation deadline expired")
@@ -48,7 +71,7 @@ def command(argv, *, check=True, timeout=30, **kwargs):
         raise
     finally:
         record["finished_at"] = time.time()
-        with (OUT/"operations.jsonl").open("a") as stream: stream.write(json.dumps(record)+"\n")
+        _operations.write(json.dumps(record)+"\n")
 
 def run(*args):
     return command(list(args)).stdout.strip()

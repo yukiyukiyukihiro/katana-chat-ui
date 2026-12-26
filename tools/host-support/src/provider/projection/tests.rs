@@ -97,7 +97,9 @@ fn plan_and_nontext_updates_keep_processing_activity() {
     );
 }
 
-fn tool_kind_projections() -> [(ToolKind, AgentActivityKind); 9] {
+const TOOL_KIND_COUNT: usize = 9;
+
+fn tool_kind_projections() -> [(ToolKind, AgentActivityKind); TOOL_KIND_COUNT] {
     [
         (ToolKind::Read, AgentActivityKind::Reading),
         (ToolKind::Edit, AgentActivityKind::Editing),

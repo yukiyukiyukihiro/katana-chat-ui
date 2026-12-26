@@ -1,12 +1,12 @@
 use crate::request::Request;
 use anyhow::{Context, Result};
 
-// 「実行設定」の日本語グリフが異なるため、描画結果に依存せず実行環境から基準を一つ選ぶ。
-pub fn expected(request: &Request) -> Result<&str> {
+/* WHY: 「実行設定」の日本語グリフが異なるため、描画結果に依存せず実行環境から基準を一つ選ぶ。 */
+pub(super) fn expected(request: &Request) -> Result<&str> {
     if cfg!(all(target_os = "macos", target_arch = "aarch64"))
         && request.baseline_sha256_macos26_arm64.is_some()
     {
-        let output = std::process::Command::new("/usr/bin/sw_vers")
+        let output = crate::process::ProcessService::command("/usr/bin/sw_vers")
             .arg("-productVersion")
             .output()
             .context("failed to identify macOS screenshot environment")?;
@@ -23,8 +23,9 @@ pub fn expected(request: &Request) -> Result<&str> {
 }
 
 fn mac_arm_hash(request: &Request, major: u32) -> &str {
+    const MACOS_TAHOE: u32 = 26;
     match (major, &request.baseline_sha256_macos26_arm64) {
-        (26, Some(hash)) => hash,
+        (MACOS_TAHOE, Some(hash)) => hash,
         _ => &request.baseline_sha256,
     }
 }

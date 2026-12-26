@@ -20,6 +20,7 @@ use self::state::ManualGpuiState;
 
 const HARNESS_WINDOW_WIDTH: f32 = 1280.0;
 const HARNESS_WINDOW_HEIGHT: f32 = 900.0;
+const PROVIDER_POLL_INTERVAL_MS: u64 = 50;
 
 struct ManualGpuiHost {
     view: Entity<GpuiKucView>,
@@ -63,7 +64,7 @@ fn start_provider_poll(cx: &mut Context<ManualGpuiHost>) {
     cx.spawn(async move |host, cx| {
         loop {
             cx.background_executor()
-                .timer(Duration::from_millis(50))
+                .timer(Duration::from_millis(PROVIDER_POLL_INTERVAL_MS))
                 .await;
             if host.update(cx, |host, cx| host.poll_provider(cx)).is_err() {
                 break;
@@ -119,7 +120,7 @@ fn main() {
 }
 
 fn fixture_or_exit() -> Option<fixture::Fixture> {
-    match fixture::load_from_args() {
+    match fixture::Fixture::load_from_args("manual-host-gpui") {
         Ok(fixture) => fixture,
         Err(error) => fatal_fixture_startup(&error),
     }

@@ -87,7 +87,8 @@ fn focused_frame(
     runtime: &mut ChatUiRuntime,
     surface: &ChatUiSurface,
 ) -> Result<ChatUiRuntimeFrame, String> {
-    let viewport = ChatUiRuntimeViewport::new(640, 480, 1.0);
+    const SIZE: (u32, u32) = (640, 480);
+    let viewport = ChatUiRuntimeViewport::new(SIZE.0, SIZE.1, 1.0);
     let before = runtime
         .render(surface, viewport)
         .map_err(|error| error.to_string())?;

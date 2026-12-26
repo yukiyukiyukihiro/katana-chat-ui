@@ -93,7 +93,8 @@ class DocumentationScopeTests(unittest.TestCase):
         import shutil
         hook_dir = self.repo / "scripts" / "hooks"
         hook_dir.mkdir(parents=True)
-        for name in ("docs_scope.py", "docs_pre_commit.py", "dispatch.py", "push_snapshot.py", "issue_gate.py"):
+        for name in ("docs_scope.py", "docs_pre_commit.py", "dispatch.py", "push_snapshot.py", "issue_gate.py",
+                     "gate_git.py", "cargo_scopes.py", "dependency_contract.py"):
             shutil.copy(SCRIPT.with_name(name), hook_dir / name)
         # The fixture's base tracks the exact hook scripts and coverage baseline.
         self.write(".gitignore", "__pycache__/\n")

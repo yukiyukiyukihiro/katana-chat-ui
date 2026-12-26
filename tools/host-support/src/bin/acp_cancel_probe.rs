@@ -4,6 +4,7 @@ use katana_chat_ui::{ChatSession, ChatUiAction, MessageStatus};
 use kcu_host_support::{ChatHistoryStore, ChatHostState, ChatOutputExecutor, ProviderManager};
 use tokio::{runtime::Builder, time};
 
+const POLL_INTERVAL: Duration = Duration::from_millis(25);
 const CODEX: &str = "codex-cli";
 const DEADLINE: Duration = Duration::from_secs(90);
 
@@ -42,7 +43,7 @@ async fn wait_ready(
     host: &mut ChatHostState,
 ) -> Result<(), Box<dyn Error>> {
     time::timeout(DEADLINE, async {
-        let mut poll = time::interval(Duration::from_millis(25));
+        let mut poll = time::interval(POLL_INTERVAL);
         loop {
             poll.tick().await;
             providers.poll(host).await?;
@@ -129,7 +130,7 @@ async fn wait_complete(
     host: &mut ChatHostState,
 ) -> Result<(), Box<dyn Error>> {
     time::timeout(DEADLINE, async {
-        let mut poll = time::interval(Duration::from_millis(25));
+        let mut poll = time::interval(POLL_INTERVAL);
         while host.session().render_model().input.can_cancel {
             poll.tick().await;
             providers.poll(host).await?;

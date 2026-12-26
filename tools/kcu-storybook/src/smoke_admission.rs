@@ -1,7 +1,7 @@
 const NON_LINUX_ERROR: &str = "automated Storybook smoke must run in the isolated Linux/Xvfb container; use `just storybook-window-smoke`";
 const LINUX_DISPLAY_ERROR: &str = "automated Storybook smoke requires the isolated Linux/Xvfb display; use `just storybook-window-smoke`";
 
-pub(crate) fn validate(smoke: bool) -> eframe::Result<()> {
+pub(super) fn validate(smoke: bool) -> eframe::Result<()> {
     let rejection = rejection_reason(
         smoke,
         std::env::consts::OS,

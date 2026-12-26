@@ -22,7 +22,7 @@ pub(super) fn validate_png(path: &Path, expected: PngDimensions) -> Result<()> {
         "capture is missing PNG IHDR: {}",
         path.display()
     );
-    let actual = dimensions(&bytes);
+    let actual = dimensions(&bytes)?;
     anyhow::ensure!(
         actual == expected && actual.width > 0 && actual.height > 0,
         "PNG dimensions {}x{} do not match window {}x{}",
@@ -34,11 +34,14 @@ pub(super) fn validate_png(path: &Path, expected: PngDimensions) -> Result<()> {
     Ok(())
 }
 
-fn dimensions(bytes: &[u8]) -> PngDimensions {
-    PngDimensions {
-        width: u32::from_be_bytes([bytes[16], bytes[17], bytes[18], bytes[19]]),
-        height: u32::from_be_bytes([bytes[20], bytes[21], bytes[22], bytes[23]]),
-    }
+fn dimensions(bytes: &[u8]) -> Result<PngDimensions> {
+    const IHDR_DIMENSIONS: std::ops::Range<usize> = 16..24;
+    let dimensions = &bytes[IHDR_DIMENSIONS];
+    let (width, height) = dimensions.split_at(size_of::<u32>());
+    Ok(PngDimensions {
+        width: u32::from_be_bytes(width.try_into()?),
+        height: u32::from_be_bytes(height.try_into()?),
+    })
 }
 
 #[cfg(target_os = "linux")]

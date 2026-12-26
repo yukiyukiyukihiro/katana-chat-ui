@@ -31,7 +31,7 @@ rtk proxy python3 scripts/security/check-images.py \
 
 各containerには一意なowner/run labelとfresh CID fileを付ける。wrapperはCIDが64桁hexであることを検査し、`docker ps --all --quiet --no-trunc --filter id=<CID>` がexit 0かつ空を返した場合だけ消滅を認める。containerが残る場合は、CID、immutable image ID、owner/run labelがすべて一致する自分のcontainerに限り、forceなしの通常 `docker stop` を行い、同じ完全CID照会で消滅するまで確認する。SIGTERMを受けた場合は稼働中のDocker CLIを止めてから、CID fileにある完全CIDを同じ条件でcleanupし、終了値を失敗としてreceiptへ残す。cleanup中のSIGTERMはcleanupを中断しない。daemon照会に失敗した場合は未判定であり、他containerには触れない。
 
-containerは `--rm`、default network、read-only root filesystem、tmpfs `/tmp`、全capability drop、no-new-privilegesで起動する。唯一のbind mountは検査用Pythonファイルのread-only mountで、SSL環境変数overrideを渡さない。probe failureはcleanup成功で合格に変わらない。wrapper exit 0は、Docker実exit 0、probe exit 0、5ホストPASS、immutable image ID一致、CA inventory条件、所有CIDの消滅をすべて満たす場合だけ。
+containerは `--rm`、default network、read-only root filesystem、tmpfs `/tmp`、全capability drop、no-new-privilegesで起動する。検査本体と判定規則の2ファイルをそれぞれ記録済みのSHA-256と照合し、実行可能なZIPにまとめる。唯一のbind mountはこのZIPのread-only mountで、SSL環境変数overrideを渡さない。probe failureはcleanup成功で合格に変わらない。wrapper exit 0は、Docker実exit 0、probe exit 0、5ホストPASS、immutable image ID一致、CA inventory条件、所有CIDの消滅をすべて満たす場合だけ。
 
 ## Unit test
 

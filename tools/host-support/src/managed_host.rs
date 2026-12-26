@@ -64,6 +64,10 @@ impl ManagedChatHost {
     pub fn spawn(root: impl Into<PathBuf>) -> Result<Self, ChatHostError> {
         let root = absolute_root(root.into())?;
         let (host, initial_surface) = initial_host(&root)?;
+        Ok(Self::start_worker(root, host, initial_surface))
+    }
+
+    fn start_worker(root: PathBuf, host: ChatHostState, initial_surface: ChatUiSurface) -> Self {
         let (commands, command_receiver) = mpsc::channel(COMMAND_CAPACITY);
         let (update_sender, updates) = watch::channel(ManagedHostUpdate {
             ack_seq: 0,
@@ -81,7 +85,7 @@ impl ManagedChatHost {
             event_sender,
             shutdown_receiver,
         );
-        Ok(Self {
+        Self {
             commands: Mutex::new(CommandTransport {
                 sender: commands,
                 next_seq: 1,
@@ -91,7 +95,7 @@ impl ManagedChatHost {
             shutdown,
             worker: Some(worker),
             initial_surface,
-        })
+        }
     }
 
     pub fn initial_surface(&self) -> ChatUiSurface {

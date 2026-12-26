@@ -119,7 +119,8 @@ fn sample_surface() -> Result<ChatUiSurface, String> {
             .with_thinking(vec!["default".to_string()], "default")
             .with_permission_modes(vec!["default".to_string()], "default"),
     );
-    session.set_context_usage(ContextUsageSnapshot::new(20, 100));
+    const USED_TOKENS: u64 = 20;
+    session.set_context_usage(ContextUsageSnapshot::new(USED_TOKENS, 100));
     session.draft_mut().set_text("hello from egui adapter");
     session.submit_draft().map_err(|it| it.to_string())?;
     let assistant_id = session

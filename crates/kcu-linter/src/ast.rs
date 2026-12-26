@@ -24,10 +24,7 @@ impl AttributeMatcher {
         if !attr.path().is_ident("cfg") {
             return attr.path().is_ident("test");
         }
-        let Ok(syn::Meta::Path(path)) = attr.parse_args::<syn::Meta>() else {
-            return false;
-        };
-        path.is_ident("test")
+        matches!(attr.parse_args::<syn::Meta>(), Ok(syn::Meta::Path(path)) if path.is_ident("test"))
     }
 }
 

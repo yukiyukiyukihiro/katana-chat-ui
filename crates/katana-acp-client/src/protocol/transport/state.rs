@@ -158,11 +158,16 @@ pub(super) fn resolve_permission(
 }
 
 pub(super) fn cancel_permissions(pending: &PendingPermissions) {
-    let Ok(mut state) = pending.state.lock() else {
-        return;
+    /* WHY: 状態が破損しても承認待ちを残さず、ロックの外で取消を通知する。 */
+    let requests = {
+        let mut state = pending
+            .state
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        state.cancelling = true;
+        std::mem::take(&mut state.requests)
     };
-    state.cancelling = true;
-    for (_, sender) in std::mem::take(&mut state.requests) {
+    for (_, sender) in requests {
         let _ = sender.send(AcpPermissionDecision::Cancelled);
     }
 }

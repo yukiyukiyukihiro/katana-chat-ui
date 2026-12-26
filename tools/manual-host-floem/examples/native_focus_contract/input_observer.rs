@@ -127,7 +127,7 @@ fn observe_pointer(id: ViewId, pointer: &floem::pointer::PointerMoveEvent) {
         "sdk-pointer-move",
         object([("x", pointer.pos.x.into()), ("y", pointer.pos.y.into())]),
     );
-    // 実PointerMoveの配送後に、同じ公開Viewの実runtime描画だけを要求する。
+    /* WHY: 実PointerMoveの配送後に、同じ公開Viewの実runtime描画だけを要求する。 */
     id.request_paint();
 }
 

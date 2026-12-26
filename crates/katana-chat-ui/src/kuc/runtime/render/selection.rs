@@ -22,8 +22,7 @@ pub(super) fn synchronize(runtime: &mut ChatUiRuntime, surface: &ChatUiSurface) 
     } else if id == "chat.chrome.provider-selector" {
         !surface.vendor_bar.vendor_options.is_empty()
     } else {
-        id.strip_prefix("chat.composer.control.")
-            .and_then(|index| index.parse::<usize>().ok())
+        crate::kuc::node_id::control_index(id)
             .and_then(|index| surface.vendor_bar.controls.get(index))
             .is_some_and(|control| control.enabled && !control.options.is_empty())
     };

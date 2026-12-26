@@ -128,7 +128,7 @@ runs:
           --output "$artifact_dir/native-target/ime" \
           --cleanup-json "$artifact_dir/cleanup.json" \
           "${partial_flag[@]}"
-    - uses: actions/upload-artifact@v7
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
         name: native-ime-linux-${{ github.sha }}-${{ github.run_id }}

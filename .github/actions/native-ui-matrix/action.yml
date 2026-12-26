@@ -3,10 +3,10 @@ description: Run and publish the native UI matrix evidence
 runs:
   using: composite
   steps:
-    - uses: taiki-e/install-action@just
+    - uses: ./.github/actions/install-just
     - shell: bash
       run: just harness-native-linux-matrix-check
-    - uses: actions/upload-artifact@v7
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
         name: native-ui-matrix-linux-aarch64

@@ -65,7 +65,8 @@ class ReleaseCleanupCase1(ReleaseCleanupFixture):
                     self.assertIn("Unrecognized release source branch", result.stderr)
 
         def test_release_guard_rejects_missing_draft_and_invalid_states(self) -> None:
-            real_run = module.run
+            import release_git
+            real_run = release_git.run
             states = iter([("false", 0), ("true", 0), ("", 1), ("invalid", 0)])
 
             def run(args, repo, *, capture=True):
@@ -74,7 +75,7 @@ class ReleaseCleanupCase1(ReleaseCleanupFixture):
                     return subprocess.CompletedProcess(args, code, output, "")
                 return real_run(args, repo, capture=capture)
 
-            with patch.object(module, "run", side_effect=run):
+            with patch.object(release_git, "run", side_effect=run):
                 module.require_release_published(self.repo, "v1.2.3")
                 with self.assertRaisesRegex(module.CleanupError, "draft"):
                     module.require_release_published(self.repo, "v1.2.3")

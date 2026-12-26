@@ -57,8 +57,7 @@ fn measure_history_rows(
 }
 
 fn history_row_index(id: &str) -> Option<usize> {
-    let suffix = id.strip_prefix("chat.history.session.")?;
-    suffix.split('.').next()?.parse().ok()
+    crate::kuc::node_id::history_index(id)
 }
 
 fn update_history_row_bounds(

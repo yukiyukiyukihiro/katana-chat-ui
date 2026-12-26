@@ -9,7 +9,7 @@ pub struct PreparedNativeFixture {
     pub viewport: request::Viewport,
 }
 
-pub fn prepare(
+pub(super) fn prepare(
     request_path: Option<&Path>,
     output_dir: &Path,
 ) -> Result<Option<PreparedNativeFixture>> {

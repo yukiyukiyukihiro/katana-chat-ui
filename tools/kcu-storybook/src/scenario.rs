@@ -15,13 +15,23 @@ const SCROLL_FIXTURE_SECTIONS: &[&str] = &[
     "実providerとの通信はhost application側で明示的に設定した場合だけ開始されます。",
 ];
 
-pub(crate) fn seeded_session() -> StorybookResult<ChatSession> {
-    let mut session = ChatSession::new();
-    session.set_title("KCU Storybook");
+fn apply_fixture_settings(session: &mut ChatSession) -> StorybookResult<()> {
+    const STORYBOOK_TITLE: &str = "KCU Storybook";
+    const FIXTURE_TOKENS: u64 = 196_608;
+    const CONTEXT_WINDOW: u64 = 262_144;
+
+    if session.snapshot().title != STORYBOOK_TITLE {
+        session.set_title(STORYBOOK_TITLE);
+    }
     session.set_provider_configured("Storybook fixture");
     session.set_vendor_ui_state(vendor_state("claude-code")?);
-    session.set_context_usage(ContextUsageSnapshot::new(196_608, 262_144));
+    session.set_context_usage(ContextUsageSnapshot::new(FIXTURE_TOKENS, CONTEXT_WINDOW));
+    Ok(())
+}
 
+pub(super) fn seeded_session() -> StorybookResult<ChatSession> {
+    let mut session = ChatSession::new();
+    apply_fixture_settings(&mut session)?;
     session
         .draft_mut()
         .set_text("KCU Storybook では何を確認できますか？");
@@ -44,7 +54,7 @@ pub(crate) fn seeded_session() -> StorybookResult<ChatSession> {
     Ok(session)
 }
 
-pub(crate) fn vendor_state(vendor_id: &str) -> StorybookResult<VendorUiState> {
+pub(super) fn vendor_state(vendor_id: &str) -> StorybookResult<VendorUiState> {
     let available = VENDORS.iter().map(ToString::to_string).collect();
     let state = match vendor_id {
         "codex-cli" => VendorUiState::for_vendor(vendor_id)
@@ -61,7 +71,7 @@ pub(crate) fn vendor_state(vendor_id: &str) -> StorybookResult<VendorUiState> {
     Ok(state)
 }
 
-pub(crate) fn provider_label(vendor_id: &str) -> StorybookResult<&'static str> {
+pub(super) fn provider_label(vendor_id: &str) -> StorybookResult<&'static str> {
     match vendor_id {
         "codex-cli" => Ok("Codex CLI"),
         "claude-code" => Ok("Claude Code"),
@@ -79,6 +89,18 @@ fn unsupported_vendor(vendor_id: &str) -> String {
 mod tests {
     use super::{seeded_session, vendor_state};
     use katana_chat_ui::ChatUiSurface;
+
+    #[test]
+    fn reapplying_fixture_settings_preserves_conversation_and_draft() -> Result<(), String> {
+        let mut session = seeded_session()?;
+        session.draft_mut().set_text("書きかけの質問");
+        let before = session.snapshot();
+        assert_eq!(before.title, "KCU Storybook");
+        assert!(!before.messages.is_empty());
+        super::apply_fixture_settings(&mut session)?;
+        assert_eq!(session.snapshot(), before);
+        Ok(())
+    }
 
     #[test]
     fn invalid_vendor_state_is_rejected_and_known_provider_labels_are_exact() {

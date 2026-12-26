@@ -11,7 +11,13 @@ use katana_chat_ui::ChatSessionSnapshot;
 use serde::{Deserialize, Serialize};
 
 mod identifier;
+mod listing;
+mod persistence;
 use identifier::{safe_provider_id, validate_identifier};
+use listing::{newest_first, read_provider_records};
+#[cfg(test)]
+use persistence::restore_cache;
+use persistence::{create_parent, read_optional, stage_bytes};
 
 #[cfg(test)]
 mod tests;
@@ -64,7 +70,13 @@ impl ChatHistoryStore {
 
     pub fn new_session_id() -> String {
         let counter = SESSION_COUNTER.fetch_add(1, Ordering::Relaxed);
-        format!("session-{}-{counter}", unix_millis())
+        match unix_millis() {
+            Ok(timestamp) => format!("session-{timestamp}-{counter}"),
+            Err(before_epoch) => format!(
+                "session-before-{}-{counter}",
+                before_epoch.duration().as_millis()
+            ),
+        }
     }
 
     pub fn save(
@@ -84,7 +96,7 @@ impl ChatHistoryStore {
         snapshot: ChatSessionSnapshot,
     ) -> Result<PreparedHistorySave, String> {
         validate_identifier(session_id)?;
-        let record = ChatHistoryRecord::new(provider_id, session_id, snapshot);
+        let record = ChatHistoryRecord::new(provider_id, session_id, snapshot)?;
         let root = self.provider_root(provider_id);
         let session_path = root
             .join(SESSIONS_DIRECTORY)
@@ -171,187 +183,8 @@ impl ChatHistoryStore {
     }
 }
 
-impl PreparedHistorySave {
-    pub(crate) fn commit(self) -> Result<(), String> {
-        if let Err(error) = cache_matches(&self.cache_path, self.old_cache.as_deref()) {
-            return Err(format!("history commit refused: {error}"));
-        }
-        self.staged_cache
-            .persist(&self.cache_path)
-            .map_err(|error| error.error.to_string())?;
-        if let Err(error) = self.staged_session.persist(&self.session_path) {
-            let commit_error = error.error.to_string();
-            if let Err(rollback) = restore_cache(
-                &self.cache_path,
-                self.old_cache.as_deref(),
-                &self.expected_cache,
-            ) {
-                return Err(format!(
-                    "history commit failed: {commit_error}; cache rollback failed: {rollback}"
-                ));
-            }
-            return Err(format!("history commit failed: {commit_error}"));
-        }
-        Ok(())
-    }
-}
-
-fn cache_matches(path: &Path, expected: Option<&[u8]>) -> Result<(), String> {
-    match fs::read(path) {
-        Ok(actual) if expected.is_some_and(|expected| actual == expected) => Ok(()),
-        Ok(_) => Err("cache changed before commit; refusing overwrite".to_string()),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound && expected.is_none() => Ok(()),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            Err("cache changed before commit; refusing overwrite".to_string())
-        }
-        Err(error) => Err(format!(
-            "cache check failed before commit for {}: {error}",
-            path.display()
-        )),
-    }
-}
-
-fn read_optional(path: &Path) -> Result<Option<Vec<u8>>, String> {
-    match fs::read(path) {
-        Ok(content) => Ok(Some(content)),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
-        Err(error) => Err(error.to_string()),
-    }
-}
-
-fn restore_cache(
-    cache_path: &Path,
-    old_cache: Option<&[u8]>,
-    expected_cache: &[u8],
-) -> Result<(), String> {
-    let current = fs::read(cache_path).map_err(|error| error.to_string())?;
-    if current != expected_cache {
-        return Err("cache changed after commit; refusing overwrite".to_string());
-    }
-    match old_cache {
-        Some(content) => write_bytes(cache_path, content),
-        None => fs::remove_file(cache_path).map_err(|error| error.to_string()),
-    }
-}
-
-impl ChatHistoryRecord {
-    fn new(provider_id: &str, session_id: &str, snapshot: ChatSessionSnapshot) -> Self {
-        Self {
-            version: HISTORY_VERSION,
-            session_id: session_id.to_string(),
-            provider_id: provider_id.to_string(),
-            updated_at_unix_millis: unix_millis(),
-            snapshot,
-        }
-    }
-}
-
-fn create_parent(path: &Path) -> Result<(), String> {
-    let parent = path
-        .parent()
-        .ok_or_else(|| format!("history parent is unavailable: {}", path.display()))?;
-    fs::create_dir_all(parent).map_err(|error| error.to_string())
-}
-
-fn stage_bytes(path: &Path, content: &[u8]) -> Result<tempfile::NamedTempFile, String> {
-    let parent = path.parent().ok_or("history parent is missing")?;
-    let mut staged = tempfile::NamedTempFile::new_in(parent).map_err(|error| error.to_string())?;
-    staged
-        .write_all(content)
-        .map_err(|error| error.to_string())?;
-    Ok(staged)
-}
-
-fn write_bytes(path: &Path, content: &[u8]) -> Result<(), String> {
-    let staged = stage_bytes(path, content)?;
-    staged
-        .persist(path)
-        .map_err(|error| error.error.to_string())?;
-    Ok(())
-}
-
-fn read_provider_records(path: &Path) -> Result<ChatHistoryListing, String> {
-    let mut listing = ChatHistoryListing {
-        records: Vec::new(),
-        issues: Vec::new(),
-    };
-    for entry in fs::read_dir(path).map_err(|error| error.to_string())? {
-        let entry = entry.map_err(|error| error.to_string())?;
-        let provider = entry.path();
-        if !is_harness_root(&provider) {
-            continue;
-        }
-        let provider_listing = read_records(&provider.join(SESSIONS_DIRECTORY))?;
-        listing.records.extend(provider_listing.records);
-        listing.issues.extend(provider_listing.issues);
-    }
-    Ok(listing)
-}
-
-fn read_records(path: &Path) -> Result<ChatHistoryListing, String> {
-    if !path.is_dir() {
-        return Ok(ChatHistoryListing {
-            records: Vec::new(),
-            issues: Vec::new(),
-        });
-    }
-    let mut listing = ChatHistoryListing {
-        records: Vec::new(),
-        issues: Vec::new(),
-    };
-    for entry in fs::read_dir(path).map_err(|error| error.to_string())? {
-        let entry = entry.map_err(|error| error.to_string())?;
-        if entry.path().extension().is_none_or(|ext| ext != "json") {
-            continue;
-        }
-        match read_record(&entry.path()) {
-            Ok(record) => listing.records.push(record),
-            Err(issue) => listing.issues.push(issue),
-        }
-    }
-    Ok(listing)
-}
-
-fn read_record(path: &Path) -> Result<ChatHistoryRecord, ChatHistoryIssue> {
-    let path = path.to_path_buf();
-    let content = fs::read_to_string(&path).map_err(|error| ChatHistoryIssue {
-        path: path.clone(),
-        reason: error.to_string(),
-    })?;
-    let record: ChatHistoryRecord =
-        serde_json::from_str(&content).map_err(|error| ChatHistoryIssue {
-            path: path.clone(),
-            reason: error.to_string(),
-        })?;
-    if record.version != HISTORY_VERSION || record.snapshot.version != 1 {
-        return Err(ChatHistoryIssue {
-            path,
-            reason: "unsupported history version".to_string(),
-        });
-    }
-    validate_identifier(&record.session_id).map_err(|reason| ChatHistoryIssue { path, reason })?;
-    Ok(record)
-}
-
-fn is_harness_root(path: &Path) -> bool {
-    path.is_dir()
-        && path
-            .file_name()
-            .and_then(|name| name.to_str())
-            .is_some_and(|name| name.starts_with(HARNESS_PREFIX))
-}
-
-fn newest_first(left: &ChatHistoryRecord, right: &ChatHistoryRecord) -> std::cmp::Ordering {
-    right
-        .updated_at_unix_millis
-        .cmp(&left.updated_at_unix_millis)
-        .then_with(|| right.session_id.cmp(&left.session_id))
-        .then_with(|| right.provider_id.cmp(&left.provider_id))
-}
-
-fn unix_millis() -> u128 {
-    match SystemTime::now().duration_since(UNIX_EPOCH) {
-        Ok(duration) => duration.as_millis(),
-        Err(_) => 0,
-    }
+fn unix_millis() -> Result<u128, std::time::SystemTimeError> {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|time| time.as_millis())
 }

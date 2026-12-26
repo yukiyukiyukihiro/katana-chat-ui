@@ -2,7 +2,6 @@ use super::{ChatUiRuntime, ChatUiRuntimeEffect, ChatUiRuntimeFrame, hit};
 
 const PROVIDER_SELECTOR: &str = "chat.chrome.provider-selector";
 const SETTINGS_TRIGGER: &str = "chat.composer.settings";
-const CONTROL_PREFIX: &str = "chat.composer.control.";
 
 pub(super) fn toggle_dropdown(
     runtime: &mut ChatUiRuntime,
@@ -44,8 +43,5 @@ fn dropdown_node(frame: &ChatUiRuntimeFrame, x: f32, y: f32) -> Option<&str> {
 fn is_dropdown(node_id: &str) -> bool {
     node_id == PROVIDER_SELECTOR
         || node_id == SETTINGS_TRIGGER
-        || node_id
-            .strip_prefix(CONTROL_PREFIX)
-            .and_then(|index| index.parse::<usize>().ok())
-            .is_some()
+        || crate::kuc::node_id::control_index(node_id).is_some()
 }

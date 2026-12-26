@@ -17,12 +17,10 @@ use metadata::HostMetadata;
 use std::{
     path::{Path, PathBuf},
     process::Child,
-    thread,
-    time::{Duration, Instant},
 };
 
-const WINDOW_WAIT_SECONDS: u64 = 30;
-const WINDOW_POLL_MILLIS: u64 = 350;
+mod readiness;
+use readiness::wait_until;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, ValueEnum)]
 pub enum NativeHost {
@@ -31,7 +29,7 @@ pub enum NativeHost {
     Gpui,
 }
 
-pub fn run(
+pub(super) fn run(
     host: NativeHost,
     output_dir: &Path,
     expected_hash: Option<&str>,
@@ -154,43 +152,6 @@ fn image_hash(output_path: &Path) -> Result<String> {
     let bytes = std::fs::read(output_path)
         .with_context(|| format!("failed to read screenshot: {}", output_path.display()))?;
     Ok(sha256_hex(&bytes))
-}
-
-pub(super) fn wait_until<T>(
-    child: &mut Child,
-    label: &str,
-    query: impl FnMut(&mut Child) -> Result<Option<T>>,
-) -> Result<T> {
-    let deadline = Instant::now() + Duration::from_secs(WINDOW_WAIT_SECONDS);
-    poll_until(child, label, deadline, query)
-}
-
-fn poll_until<T>(
-    child: &mut Child,
-    label: &str,
-    deadline: Instant,
-    mut query: impl FnMut(&mut Child) -> Result<Option<T>>,
-) -> Result<T> {
-    loop {
-        ensure_child_running(child, label)?;
-        if let Some(value) = query(child)? {
-            return Ok(value);
-        }
-        if Instant::now() >= deadline {
-            bail!("timed out waiting for {label}");
-        }
-        thread::sleep(Duration::from_millis(WINDOW_POLL_MILLIS));
-    }
-}
-
-fn ensure_child_running(child: &mut Child, label: &str) -> Result<()> {
-    if let Some(status) = child
-        .try_wait()
-        .context("failed to inspect native host process")?
-    {
-        bail!("native host exited while waiting for {label}: {status}");
-    }
-    Ok(())
 }
 
 fn stop_child(child: &mut Child) {

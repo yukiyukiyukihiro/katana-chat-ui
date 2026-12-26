@@ -1,4 +1,4 @@
-"""UNEXECUTED private-display native focus diagnostic; no event injection."""
+"""専用画面で実 IME のフォーカス移動を観測する。"""
 import datetime
 import hashlib
 import json
@@ -24,15 +24,6 @@ from focus.observations import (
     SOURCE, run, logs, entries, window, click, geometry, fresh_marked,
     latest_clear_contract, text_input,
 )
-
-
-
-
-
-
-
-
-
 
 
 def case_environment(kind):
@@ -181,7 +172,8 @@ def case(kind):
 
 if __name__ == "__main__":
     assert os.environ.get("KCU_PRIVATE_FOCUS_PROBE") == "1", "private driver only"
-    results = [case(kind) for kind in FOCUS_CASES]
+    with shared.operation_log():
+        results = [case(kind) for kind in FOCUS_CASES]
     (OUT/"focus-results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2)+"\n")
     passed=all(r['status']=='passed' and r['normal_close'] is True and r['exit']==0 for r in results)
     if passed:

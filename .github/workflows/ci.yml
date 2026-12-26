@@ -29,7 +29,7 @@ jobs:
           RESULT: ${{ needs.validation-scope.result }}
           SCOPE: ${{ needs.validation-scope.outputs.scope }}
         run: '[[ "$RESULT" == success && ( "$SCOPE" == full || "$SCOPE" == documentation ) ]]'
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.validation-scope.outputs.scope == 'full'
         with:
           fetch-depth: 0
@@ -44,7 +44,7 @@ jobs:
     steps:
       - *scope-check
       - &full-checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.validation-scope.outputs.scope == 'full'
       - uses: ./.github/actions/rust-test-setup
         if: needs.validation-scope.outputs.scope == 'full'
@@ -81,7 +81,7 @@ jobs:
       source_head: ${{ steps.measure.outputs.source_head }}
     steps:
       - &source-checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 0
@@ -136,7 +136,7 @@ jobs:
     permissions: *producer-permissions
     steps:
       - *scope-check
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: needs.validation-scope.outputs.scope == 'full'
         with:
           ref: ${{ github.workflow_sha }}

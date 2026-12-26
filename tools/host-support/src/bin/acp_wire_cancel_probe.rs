@@ -1,6 +1,6 @@
 use katana_acp_client::protocol::{AcpStdioTransport, AcpStdioTransportConfig, AcpTransportEvent};
 use katana_acp_client::{AcpContentBlock, AcpTextContent};
-use kcu_host_support::acp_provider_profile;
+use kcu_host_support::AcpProviderProfile;
 use serde::Serialize;
 use serde_json::Value;
 use std::{error::Error, time::Duration};
@@ -25,7 +25,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 async fn run() -> Result<(), Box<dyn Error>> {
     let root = tempfile::tempdir()?;
-    let profile = acp_provider_profile("codex-cli", root.path())?;
+    let profile = AcpProviderProfile::for_vendor("codex-cli", root.path())?;
     let config = AcpStdioTransportConfig::new(profile.command, root.path())
         .args(profile.args)
         .envs(profile.env);
@@ -85,7 +85,7 @@ async fn next_event(transport: &mut AcpStdioTransport) -> Result<ProbeEvent, Box
 }
 
 fn update_is_generating(update: &impl Serialize) -> Result<bool, Box<dyn Error>> {
-    // 標準ACPの種別だけを判定し、chunk本文はログや証跡へ保存しない。
+    /* WHY: 標準ACPの種別だけを判定し、chunk本文はログや証跡へ保存しない。 */
     let value = serde_json::to_value(update)?;
     Ok(matches!(
         value.get("sessionUpdate").and_then(Value::as_str),
@@ -94,7 +94,7 @@ fn update_is_generating(update: &impl Serialize) -> Result<bool, Box<dyn Error>>
 }
 
 async fn send_prompt(transport: &AcpStdioTransport) -> Result<(), Box<dyn Error>> {
-    // 生成開始前の取消競合と区別するため、実chunkを受けてから取消す。
+    /* WHY: 生成開始前の取消競合と区別するため、実chunkを受けてから取消す。 */
     transport.prompt(vec![AcpContentBlock::Text(AcpTextContent::new(
         "Write a detailed explanation of how a compiler works. Do not use tools or access files.",
     ))]).await?;
@@ -102,7 +102,7 @@ async fn send_prompt(transport: &AcpStdioTransport) -> Result<(), Box<dyn Error>
 }
 
 fn require_cancelled(cancel_sent: bool, reason: &str) -> Result<(), Box<dyn Error>> {
-    // SDKの実PromptResponseを既存transportがDebug変換した値で、raw JSONの保存ではない。
+    /* WHY: SDKの実PromptResponseを既存transportがDebug変換した値で、raw JSONの保存ではない。 */
     println!("SDK stop reason={reason}");
     if cancel_sent && reason == "Cancelled" {
         Ok(())
