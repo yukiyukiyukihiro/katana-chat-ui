@@ -132,7 +132,7 @@ runs:
       if: always()
       with:
         name: native-ime-linux-${{ github.sha }}-${{ github.run_id }}
-        # run-background.pyの受入証跡はartifact直下に出力される。
+        # 初期化段階で失敗した場合にも工程別のログと標準エラーを残す。
         # hostごとの*-stateにはprivateな0600 session fileがあるため、
         # ownership/modeを変更せずupload対象から除外する。
         path: |
@@ -143,6 +143,8 @@ runs:
           ${{ github.workspace }}/tmp/verification/copilot-ime-acceptance/ime-linux-vello-native22-${{ github.run_id }}/*.txt
           ${{ github.workspace }}/tmp/verification/copilot-ime-acceptance/ime-linux-vello-native22-${{ github.run_id }}/*.textproto
           ${{ github.workspace }}/tmp/verification/copilot-ime-acceptance/ime-linux-vello-native22-${{ github.run_id }}/cleanup.json
+          ${{ github.workspace }}/tmp/verification/copilot-ime-acceptance/ime-linux-vello-native22-${{ github.run_id }}/ime-lifecycle/*.log
+          ${{ github.workspace }}/tmp/verification/copilot-ime-acceptance/ime-linux-vello-native22-${{ github.run_id }}/ime-lifecycle/*.stderr
           ${{ github.workspace }}/tmp/verification/copilot-ime-acceptance/ime-linux-vello-native22-${{ github.run_id }}/native-target/**
         if-no-files-found: error
     - name: Enforce Linux machine contract status
