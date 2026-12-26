@@ -1,0 +1,2382 @@
+{
+  "upstream_release": {
+    "url": "https://crates.io/crates/katana-ui-core/0.9.0",
+    "version": "0.9.0"
+  },
+  "api_migration_note": "KCU 0.4.0 は公開型を KUC 0.9 に統一する。利用側の直接依存も同時に更新する。詳細は docs/migration-0.4.md。ACP SDK 5.10.0 へ移行し v1 を維持する。v2 Preview の利用側の実装は #55。",
+  "verification": {
+    "strict_quality_gate": "just release-verify",
+    "commands": [
+      "just update-safe",
+      "just fmt-check",
+      "just lint",
+      "just unit-test",
+      "just ast-lint",
+      "just host-e2e",
+      "just release-verify"
+    ],
+    "status": "試作の独立利用側で KUC の公開型を照合し、公式 SDK の v2 サンプルと 2 往復を確認。最終版の行到達、画像、入力は通常の push と Actions で検査し、公開後に配布物を照合する。"
+  },
+  "scopes": [
+    {
+      "manifest": "Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "6097e13228da2a427e83cfd64fde8fa89d94e0000d3b859b92b70a2f3e98e782",
+      "lock_sha256": "2783ded2dfd56ca8f6edf2698e8d99505af8d40d6c93bab03700cf1d6ddae03c",
+      "changed_files": [
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "inventory",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.27#5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe",
+          "to": "0.3.29#788ca6fc4011e5807409aa60950a718845b4e834e6d6aa65163a23a576bc6a41"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "uuid-rng-internal",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "absent",
+          "to": "1.30.0#d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "webbrowser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.2.8#13b31216ad837f3f4062538be333d8431d37c11832ef86924a3d0ad50defdc2f",
+          "to": "1.2.9#8c39686b80869b46f4aae7bbd53eaf12c035e30dbc4b4f0840eb94241655f26e"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-inflate",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.55#486bacec05a987e052652dcf937e695b83e3920e19c02e01836b2d2dc561eac9",
+          "to": "0.2.56#f41c20b71bae2b388b396e3316503f6f3a02174633e33fa0f8bda9d8ecd3e7e1"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-acp-client/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "ce8e4af68a3b3e6ec78fd6727552fe71087ef2f6036d85e983fb6459c34ecb74",
+      "lock_sha256": "2783ded2dfd56ca8f6edf2698e8d99505af8d40d6c93bab03700cf1d6ddae03c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-acp-client/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "inventory",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.27#5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe",
+          "to": "0.3.29#788ca6fc4011e5807409aa60950a718845b4e834e6d6aa65163a23a576bc6a41"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "uuid-rng-internal",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "absent",
+          "to": "1.30.0#d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "webbrowser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.2.8#13b31216ad837f3f4062538be333d8431d37c11832ef86924a3d0ad50defdc2f",
+          "to": "1.2.9#8c39686b80869b46f4aae7bbd53eaf12c035e30dbc4b4f0840eb94241655f26e"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-inflate",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.55#486bacec05a987e052652dcf937e695b83e3920e19c02e01836b2d2dc561eac9",
+          "to": "0.2.56#f41c20b71bae2b388b396e3316503f6f3a02174633e33fa0f8bda9d8ecd3e7e1"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-egui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "fe7f5864659953b0b6f7bbc8a50548d5c67f368c074da7f36dbf135a18da0b79",
+      "lock_sha256": "2783ded2dfd56ca8f6edf2698e8d99505af8d40d6c93bab03700cf1d6ddae03c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-egui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "inventory",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.27#5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe",
+          "to": "0.3.29#788ca6fc4011e5807409aa60950a718845b4e834e6d6aa65163a23a576bc6a41"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "uuid-rng-internal",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "absent",
+          "to": "1.30.0#d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "webbrowser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.2.8#13b31216ad837f3f4062538be333d8431d37c11832ef86924a3d0ad50defdc2f",
+          "to": "1.2.9#8c39686b80869b46f4aae7bbd53eaf12c035e30dbc4b4f0840eb94241655f26e"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-inflate",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.55#486bacec05a987e052652dcf937e695b83e3920e19c02e01836b2d2dc561eac9",
+          "to": "0.2.56#f41c20b71bae2b388b396e3316503f6f3a02174633e33fa0f8bda9d8ecd3e7e1"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-floem/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "5c3d5bb34cf302a5f496b8fc282e7491c015a540f1fd2db367e229d4892a860c",
+      "lock_sha256": "2783ded2dfd56ca8f6edf2698e8d99505af8d40d6c93bab03700cf1d6ddae03c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-floem/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "inventory",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.27#5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe",
+          "to": "0.3.29#788ca6fc4011e5807409aa60950a718845b4e834e6d6aa65163a23a576bc6a41"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "uuid-rng-internal",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "absent",
+          "to": "1.30.0#d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "webbrowser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.2.8#13b31216ad837f3f4062538be333d8431d37c11832ef86924a3d0ad50defdc2f",
+          "to": "1.2.9#8c39686b80869b46f4aae7bbd53eaf12c035e30dbc4b4f0840eb94241655f26e"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-inflate",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.55#486bacec05a987e052652dcf937e695b83e3920e19c02e01836b2d2dc561eac9",
+          "to": "0.2.56#f41c20b71bae2b388b396e3316503f6f3a02174633e33fa0f8bda9d8ecd3e7e1"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-gpui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "351e4351a56c7226602475b9535eb7ac41d4078cdb2bac6cdb63979082ecc5b5",
+      "lock_sha256": "2783ded2dfd56ca8f6edf2698e8d99505af8d40d6c93bab03700cf1d6ddae03c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-gpui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "inventory",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.27#5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe",
+          "to": "0.3.29#788ca6fc4011e5807409aa60950a718845b4e834e6d6aa65163a23a576bc6a41"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "uuid-rng-internal",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "absent",
+          "to": "1.30.0#d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "webbrowser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.2.8#13b31216ad837f3f4062538be333d8431d37c11832ef86924a3d0ad50defdc2f",
+          "to": "1.2.9#8c39686b80869b46f4aae7bbd53eaf12c035e30dbc4b4f0840eb94241655f26e"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-inflate",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.55#486bacec05a987e052652dcf937e695b83e3920e19c02e01836b2d2dc561eac9",
+          "to": "0.2.56#f41c20b71bae2b388b396e3316503f6f3a02174633e33fa0f8bda9d8ecd3e7e1"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "e31c6f889f85804dd3534e4a65e37ee8140dd95573c631f9b5d5fb4b5f40468f",
+      "lock_sha256": "2783ded2dfd56ca8f6edf2698e8d99505af8d40d6c93bab03700cf1d6ddae03c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "inventory",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.27#5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe",
+          "to": "0.3.29#788ca6fc4011e5807409aa60950a718845b4e834e6d6aa65163a23a576bc6a41"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "uuid-rng-internal",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "absent",
+          "to": "1.30.0#d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "webbrowser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.2.8#13b31216ad837f3f4062538be333d8431d37c11832ef86924a3d0ad50defdc2f",
+          "to": "1.2.9#8c39686b80869b46f4aae7bbd53eaf12c035e30dbc4b4f0840eb94241655f26e"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-inflate",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.55#486bacec05a987e052652dcf937e695b83e3920e19c02e01836b2d2dc561eac9",
+          "to": "0.2.56#f41c20b71bae2b388b396e3316503f6f3a02174633e33fa0f8bda9d8ecd3e7e1"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "scripts/screenshot/Cargo.toml",
+      "lockfile": "scripts/screenshot/Cargo.lock",
+      "manifest_sha256": "0ba26f5d621c6d3f8c710ed98c8ffdaff892d68a286e9376b41c499bcf3b835f",
+      "lock_sha256": "b253822fd7e12faf451c76b46ee7be016555a7c6d66fccb4a03405f65ed24b7b",
+      "changed_files": [
+        "scripts/screenshot/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "webbrowser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.2.8#13b31216ad837f3f4062538be333d8431d37c11832ef86924a3d0ad50defdc2f",
+          "to": "1.2.9#8c39686b80869b46f4aae7bbd53eaf12c035e30dbc4b4f0840eb94241655f26e"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/e2e-host-app/Cargo.toml",
+      "lockfile": "tools/e2e-host-app/Cargo.lock",
+      "manifest_sha256": "34372a86857d480fd145ea140c01f4b4b9697f62c6f2dc1ecaa0e87ab8ba4824",
+      "lock_sha256": "f29894bfbc0b1bf4efc2897f28b1299a1ddd7e648f6715bbb7a36fc6ef8503f6",
+      "changed_files": [
+        "tools/e2e-host-app/Cargo.lock",
+        "tools/e2e-host-app/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/host-support/Cargo.toml",
+      "lockfile": "tools/host-support/Cargo.lock",
+      "manifest_sha256": "6db27af77d1258f0c4e96b2c0165c3e8b6a2c2bbf67fa1976b49c946162405d7",
+      "lock_sha256": "6407b5ac0e87e91db156ae6cd499aefa4d1c22e7c1089abf27163d2b781c196c",
+      "changed_files": [
+        "tools/host-support/Cargo.lock",
+        "tools/host-support/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-egui/Cargo.toml",
+      "lockfile": "tools/manual-host-egui/Cargo.lock",
+      "manifest_sha256": "3f1fc0b1fa86c1acadeab00d94851d1c0c73f0e9dbf55e8fdfe27651dd304209",
+      "lock_sha256": "4f949716d48d31f7c31e79759bb267b66fdf7e243196655b3caf3d0d137688dd",
+      "changed_files": [
+        "tools/manual-host-egui/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "webbrowser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.2.8#13b31216ad837f3f4062538be333d8431d37c11832ef86924a3d0ad50defdc2f",
+          "to": "1.2.9#8c39686b80869b46f4aae7bbd53eaf12c035e30dbc4b4f0840eb94241655f26e"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-floem/Cargo.toml",
+      "lockfile": "tools/manual-host-floem/Cargo.lock",
+      "manifest_sha256": "3c0253ed1d401153e7be22ae8f3d869fcfa1cbcbb2f2396db03260950740f776",
+      "lock_sha256": "736fcb4f5b2c04d268f17fc260d56cc691f5d0d3aba4a3ba56956051a7834a9d",
+      "changed_files": [
+        "tools/manual-host-floem/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "clipboard-win",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.0#9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f",
+          "to": "3.1.1#9fdf5e01086b6be750428ba4a40619f847eb2e95756eee84b18e06e5f0b50342,5.5.1#6972a9d60fcd316c19fb3fd476a164a844692b6941f705552e4787a66217f44c"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "0.38.44#fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154,1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.4.12#3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a,0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.4.21#29ce2c8a9384ad323cf564b67da86e21d3cfdff87908bc1223ed5c99bc792713,0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-gpui/Cargo.toml",
+      "lockfile": "tools/manual-host-gpui/Cargo.lock",
+      "manifest_sha256": "e00edeaae867492fc1f0ce2cae4d051d175d7f4730068084ac856b6506a8da8e",
+      "lock_sha256": "4038dbc16d95f42330018a51410efd97277089964528ee3f609da5347997a720",
+      "changed_files": [
+        "tools/manual-host-gpui/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "agent-client-protocol",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
+          "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "agent-client-protocol-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.9.0#4449c5848f8e9145d027ec92f4bd88dd37c4861dce46c873cb693a9acdfa1669",
+          "to": "5.10.0#c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
+        },
+        {
+          "name": "agent-client-protocol-schema",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
+          "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "cc",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
+          "to": "1.16.0#7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+        },
+        {
+          "name": "cipher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.2#e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c",
+          "to": "0.5.3#45b4c992923b8e9b6bbf40cbc26a6e531c07c128d8baf2ec9ff67fddbfaf88b5"
+        },
+        {
+          "name": "fearless_simd",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.3.0#6a7107516a8be9a4ffe92495f3dbfe04348be0ad18f17c67a1d846511f99e599",
+          "to": "1.4.0#f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+        },
+        {
+          "name": "inventory",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.27#5e1441be27a32db5bbd5cc938e6f105fb6b3b89a00b89640c85faed43d1287fe",
+          "to": "0.3.29#788ca6fc4011e5807409aa60950a718845b4e834e6d6aa65163a23a576bc6a41"
+        },
+        {
+          "name": "js-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+          "to": "0.3.108#33915f1f0a132c7128a9498205a2a52446ad796544e3e3b95dda059c48b7a849"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.3.1",
+          "to": "0.4.0"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.8.5#dc1b32f9e2a938ac2672b912f1cd9a5c90aae1018648045c41fa3e86a8a92b3a",
+          "to": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+        },
+        {
+          "name": "pastey",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.1#35fb2e5f958ec131621fdd531e9fc186ed768cbe395337403ae56c17a74c68ec,0.2.3#2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4",
+          "to": "0.1.1#35fb2e5f958ec131621fdd531e9fc186ed768cbe395337403ae56c17a74c68ec,0.2.4#7a28d003a040eac4d70a6c40185593e79451f27a6e870dcdfb90b53fa7b2083b"
+        },
+        {
+          "name": "proc-macro2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+        },
+        {
+          "name": "pxfm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.2#9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f",
+          "to": "0.2.4#26c301690eb006f320690710c034b16ae9951e083276b5c0adc6dce26be3d1ae"
+        },
+        {
+          "name": "rustix",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.1.6#e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+          "to": "1.1.7#78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+        },
+        {
+          "name": "siphasher",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.5#54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e",
+          "to": "1.0.6#cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.21#09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e",
+          "to": "1.0.69#b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52,2.0.24#c21300cb2a837045128c2d4c73955e9e85128ad08d789c1b41c24ee1b116d8d6"
+        },
+        {
+          "name": "thiserror-impl",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.21#fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524",
+          "to": "1.0.69#4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1,2.0.24#a34eeede7ab47a68da2c8682932c532f95f05d48040854615b1abea0beb3f2a1"
+        },
+        {
+          "name": "uuid",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.29.3#3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+          "to": "1.30.0#22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
+        },
+        {
+          "name": "uuid-rng-internal",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "absent",
+          "to": "1.30.0#d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
+        },
+        {
+          "name": "wasm-bindgen",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+          "to": "0.2.131#18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.4.80#5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+          "to": "0.4.81#251b574f4957d9436b8af2536b4a26570593b4d752187881b07d9e231d5e608c"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9",
+          "to": "0.2.131#d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a",
+          "to": "0.2.131#7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.130#3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e",
+          "to": "0.2.131#dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+        },
+        {
+          "name": "web-sys",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.107#d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88",
+          "to": "0.3.108#9c9d4be7b2cd23cc3846041f92aad9858065ac34a8c384770c82e5f6a5a2f937"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.0#5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907,6.8.0#9aefdaeb64fd23280fd64bb0a13426ee68489806517c05b2702156b0c7199882",
+          "to": "5.19.0#5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907,6.9.0#e4adc72f1c326825fe21d3f56b348c70f0c300910f33154204b9b661f0803142"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.0#2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40,6.8.0#1dfa059ddc1df07102fa4990cce0fa04b784ed11da0633e4ef77b0fdf088b9e8",
+          "to": "5.19.0#2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40,6.9.0#20a1d9475002d1c9c4384c132dc115c530a26780472885d271202e1c7366e375"
+        },
+        {
+          "name": "zune-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.5#3514e5fd6f1c692bc739bae3db0800e91556c305919b06c4d757f69be1da4453",
+          "to": "0.5.6#7a0c9618cb48dd637f299644aee840956c4e0a4c758e53740bed4f0a780c595a"
+        },
+        {
+          "name": "zune-inflate",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.55#486bacec05a987e052652dcf937e695b83e3920e19c02e01836b2d2dc561eac9",
+          "to": "0.2.56#f41c20b71bae2b388b396e3316503f6f3a02174633e33fa0f8bda9d8ecd3e7e1"
+        },
+        {
+          "name": "zune-jpeg",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.5.17#6eb1cee40a2340f6da285a47e41ff72a40a3a62b23ded56a1612683014489165",
+          "to": "0.5.19#e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
+        }
+      ]
+    }
+  ]
+}

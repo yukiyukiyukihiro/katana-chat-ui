@@ -11,10 +11,10 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "0.3.1"
+version = "0.4.0"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/HiroyukiFuruno/katana-chat-ui"
+repository = "https://github.com/yukiyukiyukihiro/katana-chat-ui"
 rust-version = "1.95.0"
 authors = ["Hiroyuki Furuno"]
 
@@ -31,4 +31,4 @@ proc-macro2 = { version = "1", features = ["span-locations"] }
 quote = "1"
 syn = { version = "3", features = ["full", "visit"] }
 katana-ast-lint = "0.6.0"
-katana-ui-core = { version = "0.8.5", default-features = false }
+katana-ui-core = { version = "0.9.0", default-features = false }
