@@ -22,12 +22,18 @@
       "manifest": "Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "a26125efef9249eae2aeaa597a3b540be61441fd0fff6d4e700821f8208a3375",
-      "lock_sha256": "70cb4f847076bffb1029e7ddde72399f51bf3ebbaa87be2c3400409badaea7df",
+      "lock_sha256": "e1526b144bce6df27dbe0e8eecf1f08fac7f3aa17b1384e1abe781277d4d6312",
       "changed_files": [
         "Cargo.lock",
         "Cargo.toml"
       ],
       "direct_changes": [
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
+        },
         {
           "name": "katana-ast-lint",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
@@ -44,7 +50,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "thiserror",
@@ -246,7 +252,7 @@
       "manifest": "crates/katana-acp-client/Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "ce8e4af68a3b3e6ec78fd6727552fe71087ef2f6036d85e983fb6459c34ecb74",
-      "lock_sha256": "70cb4f847076bffb1029e7ddde72399f51bf3ebbaa87be2c3400409badaea7df",
+      "lock_sha256": "e1526b144bce6df27dbe0e8eecf1f08fac7f3aa17b1384e1abe781277d4d6312",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-acp-client/Cargo.toml"
@@ -257,6 +263,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "5.9.0#850c00c4b4b8c11da040463d1ccffa079e2714e19179c3d859a4fdb9c662e186",
           "to": "5.10.0#66ced73f124af0757e04b871b75ab9496d1f14a7e49e6c56cab77eeb5283daa2"
+        },
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
         },
         {
           "name": "thiserror",
@@ -366,7 +378,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -470,7 +482,7 @@
       "manifest": "crates/katana-chat-ui-egui/Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "fe7f5864659953b0b6f7bbc8a50548d5c67f368c074da7f36dbf135a18da0b79",
-      "lock_sha256": "70cb4f847076bffb1029e7ddde72399f51bf3ebbaa87be2c3400409badaea7df",
+      "lock_sha256": "e1526b144bce6df27dbe0e8eecf1f08fac7f3aa17b1384e1abe781277d4d6312",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-chat-ui-egui/Cargo.toml"
@@ -501,6 +513,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
         },
         {
           "name": "cc",
@@ -584,7 +602,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -694,7 +712,7 @@
       "manifest": "crates/katana-chat-ui-floem/Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "5c3d5bb34cf302a5f496b8fc282e7491c015a540f1fd2db367e229d4892a860c",
-      "lock_sha256": "70cb4f847076bffb1029e7ddde72399f51bf3ebbaa87be2c3400409badaea7df",
+      "lock_sha256": "e1526b144bce6df27dbe0e8eecf1f08fac7f3aa17b1384e1abe781277d4d6312",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-chat-ui-floem/Cargo.toml"
@@ -725,6 +743,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
         },
         {
           "name": "cc",
@@ -808,7 +832,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -918,7 +942,7 @@
       "manifest": "crates/katana-chat-ui-gpui/Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "351e4351a56c7226602475b9535eb7ac41d4078cdb2bac6cdb63979082ecc5b5",
-      "lock_sha256": "70cb4f847076bffb1029e7ddde72399f51bf3ebbaa87be2c3400409badaea7df",
+      "lock_sha256": "e1526b144bce6df27dbe0e8eecf1f08fac7f3aa17b1384e1abe781277d4d6312",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-chat-ui-gpui/Cargo.toml"
@@ -949,6 +973,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
         },
         {
           "name": "cc",
@@ -1032,7 +1062,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -1142,7 +1172,7 @@
       "manifest": "crates/katana-chat-ui/Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "e31c6f889f85804dd3534e4a65e37ee8140dd95573c631f9b5d5fb4b5f40468f",
-      "lock_sha256": "70cb4f847076bffb1029e7ddde72399f51bf3ebbaa87be2c3400409badaea7df",
+      "lock_sha256": "e1526b144bce6df27dbe0e8eecf1f08fac7f3aa17b1384e1abe781277d4d6312",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-chat-ui/Cargo.toml"
@@ -1185,6 +1215,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
         },
         {
           "name": "cc",
@@ -1262,7 +1298,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -1366,7 +1402,7 @@
       "manifest": "scripts/screenshot/Cargo.toml",
       "lockfile": "scripts/screenshot/Cargo.lock",
       "manifest_sha256": "0ba26f5d621c6d3f8c710ed98c8ffdaff892d68a286e9376b41c499bcf3b835f",
-      "lock_sha256": "b253822fd7e12faf451c76b46ee7be016555a7c6d66fccb4a03405f65ed24b7b",
+      "lock_sha256": "97f45dd249aa7faacec49df2bb39345f362f6b5c727b8a175bc72f9a995866a7",
       "changed_files": [
         "scripts/screenshot/Cargo.lock"
       ],
@@ -1402,6 +1438,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
         },
         {
           "name": "cc",
@@ -1443,7 +1485,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -1541,7 +1583,7 @@
       "manifest": "tools/e2e-host-app/Cargo.toml",
       "lockfile": "tools/e2e-host-app/Cargo.lock",
       "manifest_sha256": "34372a86857d480fd145ea140c01f4b4b9697f62c6f2dc1ecaa0e87ab8ba4824",
-      "lock_sha256": "f29894bfbc0b1bf4efc2897f28b1299a1ddd7e648f6715bbb7a36fc6ef8503f6",
+      "lock_sha256": "572f9389a26b4cab01b294b909281dbf31edf9903da20276c42124ec7e75415d",
       "changed_files": [
         "tools/e2e-host-app/Cargo.lock",
         "tools/e2e-host-app/Cargo.toml"
@@ -1586,6 +1628,12 @@
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
         },
         {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
+        },
+        {
           "name": "cc",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
@@ -1619,7 +1667,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -1711,7 +1759,7 @@
       "manifest": "tools/host-support/Cargo.toml",
       "lockfile": "tools/host-support/Cargo.lock",
       "manifest_sha256": "6db27af77d1258f0c4e96b2c0165c3e8b6a2c2bbf67fa1976b49c946162405d7",
-      "lock_sha256": "6407b5ac0e87e91db156ae6cd499aefa4d1c22e7c1089abf27163d2b781c196c",
+      "lock_sha256": "eb46b92066013dd368a89f81c60b8a15ae017df31eae17dc73b56ff4eaec275e",
       "changed_files": [
         "tools/host-support/Cargo.lock",
         "tools/host-support/Cargo.toml"
@@ -1756,6 +1804,12 @@
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
         },
         {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
+        },
+        {
           "name": "cc",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
@@ -1783,7 +1837,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -1869,7 +1923,7 @@
       "manifest": "tools/manual-host-egui/Cargo.toml",
       "lockfile": "tools/manual-host-egui/Cargo.lock",
       "manifest_sha256": "3f1fc0b1fa86c1acadeab00d94851d1c0c73f0e9dbf55e8fdfe27651dd304209",
-      "lock_sha256": "4f949716d48d31f7c31e79759bb267b66fdf7e243196655b3caf3d0d137688dd",
+      "lock_sha256": "0312e7971969f531c462adc0649943ea265a235b4eb89d38316cd4f9bf77e268",
       "changed_files": [
         "tools/manual-host-egui/Cargo.lock"
       ],
@@ -1905,6 +1959,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
         },
         {
           "name": "cc",
@@ -1946,7 +2006,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -2044,7 +2104,7 @@
       "manifest": "tools/manual-host-floem/Cargo.toml",
       "lockfile": "tools/manual-host-floem/Cargo.lock",
       "manifest_sha256": "3c0253ed1d401153e7be22ae8f3d869fcfa1cbcbb2f2396db03260950740f776",
-      "lock_sha256": "736fcb4f5b2c04d268f17fc260d56cc691f5d0d3aba4a3ba56956051a7834a9d",
+      "lock_sha256": "742d4aeaedb27d1331c4bed52cd8818c65022b9640f5d7d33405d2736ea17d91",
       "changed_files": [
         "tools/manual-host-floem/Cargo.lock"
       ],
@@ -2088,6 +2148,12 @@
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
         },
         {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
+        },
+        {
           "name": "cc",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.15.0#6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
@@ -2121,7 +2187,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -2213,7 +2279,7 @@
       "manifest": "tools/manual-host-gpui/Cargo.toml",
       "lockfile": "tools/manual-host-gpui/Cargo.lock",
       "manifest_sha256": "e00edeaae867492fc1f0ce2cae4d051d175d7f4730068084ac856b6506a8da8e",
-      "lock_sha256": "4038dbc16d95f42330018a51410efd97277089964528ee3f609da5347997a720",
+      "lock_sha256": "7ca85bd6e2f6d818ae92a31972ebde124ef3c5ed5c6959744533d2afe0af2476",
       "changed_files": [
         "tools/manual-host-gpui/Cargo.lock"
       ],
@@ -2249,6 +2315,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.25.0#8da5b5b7c498fc876f75aa003443fb4b54874685079833a92917e99815ffafb7",
           "to": "1.26.1#b4bc17cc5ef7b062a8c228d97758de7564a1e0c9695e40c1afeee5c71ca1223a"
+        },
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.92#82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+          "to": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a"
         },
         {
           "name": "cc",
@@ -2302,7 +2374,7 @@
           "name": "proc-macro2",
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.0.107#985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
-          "to": "1.0.109#34611df00ec4384840ce3db3961b9140195898b223594a99760834a95c39a2b0"
+          "to": "1.0.112#98498feb02bb59e43915480cf71e8e2f2fa2e787c29705f563aab7b4a7916263"
         },
         {
           "name": "pxfm",
@@ -2393,6 +2465,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "5.19.0#2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40,6.8.0#1dfa059ddc1df07102fa4990cce0fa04b784ed11da0633e4ef77b0fdf088b9e8",
           "to": "5.19.0#2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40,6.9.0#20a1d9475002d1c9c4384c132dc115c530a26780472885d271202e1c7366e375"
+        },
+        {
+          "name": "zocket",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.1#5c1011bb7a399425406a26c6f596feccb54832e0aa26faec7281561a5c514cc1",
+          "to": "0.2.2#17f93525a9098423fbb5e6106aec63a65c00ef72ead7e25b8c494b68ba6ce66c"
         },
         {
           "name": "zune-core",
