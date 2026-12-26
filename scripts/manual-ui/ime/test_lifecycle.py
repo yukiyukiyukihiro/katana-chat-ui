@@ -1,3 +1,4 @@
+import glob
 import os
 import subprocess
 import tempfile
@@ -43,6 +44,31 @@ class LifecycleLogTests(unittest.TestCase):
             anomaly = (Path(directory) / "first-anomaly.log").read_text()
             self.assertIn("stage=first exit=1", anomaly)
             self.assertNotIn("stage=second", anomaly)
+
+    def test_linux_artifact_selects_failure_logs_without_host_state(self):
+        action = ROOT.parents[2] / ".github/actions/verify-native-ime-linux/action.yml"
+        upload = action.read_text().split("- uses: actions/upload-artifact@", 1)[1]
+        self.assertIn("if: always()", upload.split("with:", 1)[0])
+        paths = upload.split("path: |", 1)[1].split("if-no-files-found:", 1)[0]
+        prefix = ("${{ github.workspace }}/tmp/verification/copilot-ime-acceptance/"
+                  "ime-linux-vello-native22-${{ github.run_id }}/")
+        patterns = []
+        for path in paths.splitlines():
+            if path.strip():
+                self.assertTrue(path.strip().startswith(prefix))
+                patterns.append(path.strip().removeprefix(prefix))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = self.run_helper("ime_lifecycle_run driver false", root / "ime-lifecycle")
+            self.assertEqual(result.returncode, 1)
+            (root / "gpui-state").mkdir()
+            (root / "gpui-state/session.json").touch()
+            selected = {p for pattern in patterns
+                        for p in glob.glob(pattern, root_dir=root, recursive=True)}
+            self.assertIn("ime-lifecycle/events.log", selected)
+            self.assertIn("ime-lifecycle/first-anomaly.log", selected)
+            self.assertIn("ime-lifecycle/driver.stderr", selected)
+            self.assertNotIn("gpui-state/session.json", selected)
 
 
 if __name__ == "__main__":
