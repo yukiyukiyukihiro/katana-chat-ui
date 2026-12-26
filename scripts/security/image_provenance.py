@@ -103,19 +103,22 @@ def parse_request(description: str):
     return args, output
 
 
-def record_invocation(args, output, source_identity, owner_token, run_id, bundle):
-    probe_sha = source_identity["source_sha256"][str(PROBE.relative_to(ROOT))]
-    save(output / "invocation.json", json.dumps({
-        "image_refs": args.images,
-        "probe_path": str(PROBE),
-        "probe_sha256": probe_sha,
+def record_invocation(args, output, source_identity, owner_token, run_id, bundle) -> dict[str, Any]:
+    identity = {
+        "probe_sha256": source_identity["source_sha256"][str(PROBE.relative_to(ROOT))],
         "bundle_sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
         "source_checkout_identity": source_identity,
+        "ssl_environment_overrides": "none",
+    }
+    save(output / "invocation.json", json.dumps({
+        **identity,
+        "image_refs": args.images,
+        "probe_path": str(PROBE),
         "docker_cli_prefix": DOCKER_CMD,
         "container_policy": ["--pull=never", "--platform linux/arm64", "--network default",
                              "--read-only", "--tmpfs /tmp", "--cap-drop ALL",
                              "--entrypoint /bin/sh", "--rm", "one read-only probe-file mount"],
-        "ssl_environment_overrides": "none",
         "owner_token_sha256": hashlib.sha256(owner_token.encode()).hexdigest(),
         "run_id": run_id,
     }, indent=2) + "\n")
+    return identity

@@ -48,7 +48,7 @@ def main() -> int:
     bundle = bundle_probe(output, source_identity["source_sha256"])
     owner_token = uuid.uuid4().hex
     run_id = uuid.uuid4().hex
-    record_invocation(args, output, source_identity, owner_token, run_id, bundle)
+    identity = record_invocation(args, output, source_identity, owner_token, run_id, bundle)
     results: list[dict[str, Any]] = []
     all_pass = True
     for index, image_ref in enumerate(args.images, start=1):
@@ -180,10 +180,9 @@ def main() -> int:
 
     if runtime.SHUTDOWN_SIGNAL is not None:
         all_pass = False
-    receipt = {"schema_version": 3, "probe_sha256": probe_sha,
-        "bundle_sha256": hashlib.sha256(bundle.read_bytes()).hexdigest(),
-               "source_checkout_identity": source_identity,
-               "ssl_environment_overrides": "none", "results": results,
+    if hashlib.sha256(bundle.read_bytes()).hexdigest() != identity["bundle_sha256"]:
+        raise RuntimeError("probe bundle changed during inspection")
+    receipt = {"schema_version": 3, **identity, "results": results,
                "shutdown_signal": runtime.SHUTDOWN_SIGNAL,
                "all_images_passed": all_pass}
     payload = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
