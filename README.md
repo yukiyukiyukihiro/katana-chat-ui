@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/status-v0.2.2%20released-brightgreen" alt="Status: v0.2.2 released">
+  <img src="https://img.shields.io/badge/crates/v/katana-chat-ui" alt="Latest katana-chat-ui on crates.io">
 </p>
 
 <p align="center">
@@ -17,30 +17,18 @@
 
 ## Status
 
-Published [v0.2.2](https://github.com/HiroyukiFuruno/katana-chat-ui/releases/tag/v0.2.2)
-provides the framework-neutral chat state, render model, input draft, attachment
-contract, safe Markdown subset, theme tokens, SVG icon override, i18n-ready text
-catalog, vendor UI capability surface, output handoff contract, and repository
-maintenance checks for release hooks, Docker cache ownership, and system CA validation.
+See the [published packages](https://crates.io/crates/katana-chat-ui) and
+[release history](https://github.com/yukiyukiyukihiro/katana-chat-ui/releases).
+KCU shares a single KUC chat surface across egui, Floem, and GPUI. It includes
+the chat state, input draft, attachments, safe Markdown subset, theme tokens,
+icon overrides, text catalog, vendor capabilities, and output handoff.
 
-The public release uses KUC 0.6 and the shared egui,
-Floem, and GPUI adapters. `ChatUiTree::tree()` exposes a KUC type, so consumers
-must use the matching KUC 0.6 dependency. ACP transport uses SDK 3.6.0. The
-published registry artifacts were verified against the release source and built
-in a registry-only consumer. Public app and provider-free Storybook scenarios
-were captured and reviewed; their fixed replies do not demonstrate live SDK
-communication. The earlier three-provider suite passed five of six
-response/cancel-resume scenarios; Claude's ordinary response timed out, and that
-failure remains recorded. Separate v0.2.2 Codex consumer-copy response and
-cancel/resume scenarios are accepted after correcting a verification-consumer
-expectation against the ACP contract. The original wrapper failure remains
-recorded; Claude's timeout and IME Issues #7/#11 remain unresolved. See
-[the ACP acceptance evidence](docs/acp-compatibility.md).
-Public Linux IME input mechanics passed, while two visible
-defects remain unresolved: GPUI/Linux/X11 preedit duplication (Issue #7) and
-egui/Floem candidate-window overlap (Issue #11). See the
-[requirements audit](docs/release-requirements-audit.md) for the scoped evidence
-and remaining work.
+KCU 0.4 uses KUC 0.9. Applications that name KUC types in their own code
+should update both dependencies together, including when using
+`ChatUiTree::tree()`. The [migration guide](docs/migration-0.4.md) lists
+the affected types and the opt-in ACP v2 Preview API.
+Existing provider connections continue to use ACP v1. See the
+[compatibility record](docs/acp-compatibility.md) for provider-specific checks.
 
 ## Why
 
@@ -60,7 +48,7 @@ connector boundary that does not store secrets in plain settings files.
 ## Crates
 
 - `katana-acp-client` — provider-neutral client types, ACP v1 stdio transport,
-  explicit content encoding, and a direct Ollama provider. No UI dependency.
+  opt-in ACP v2 Preview text sessions, explicit content encoding, and a direct Ollama provider. No UI dependency.
 - `katana-chat-ui` — framework-neutral chat state, input contract, Markdown
   subset, theme/icon tokens, i18n text catalog, vendor UI capability surface,
   usage surface, output handoff contract, and render model. No UI framework
@@ -88,23 +76,15 @@ documented in [docs/acp-compatibility.md](docs/acp-compatibility.md).
 
 Manual LLM checks use local Ollama. Automated checks do not call paid LLM APIs.
 
-## Known Linux IME limitations
+## Linux IME
 
-The following Linux/X11 display issues remain open. The user explicitly approved
-deferring them for the v0.2.1 release. The maintenance and dependency updates
-leave them unresolved:
-
-- [#7](https://github.com/HiroyukiFuruno/katana-chat-ui/issues/7): GPUI can display
-  duplicated Japanese preedit text while composing. The measured committed text
-  is applied once.
-- [#11](https://github.com/HiroyukiFuruno/katana-chat-ui/issues/11): the egui and
-  Floem candidate window can overlap the preedit text.
-
-These are known defects, not successful visual acceptance results. The deferral
-does not cover lost input, duplicate commits, accidental submission, cancellation
-failures, other rendering failures, or any new failure. Input regression checks,
-the existing quality gates, and background acceptance of the published app and
-interactive Storybook remain required.
+The GPUI duplicate preedit issue was verified on the 0.3.0 release and
+[closed](https://github.com/yukiyukiyukihiro/katana-chat-ui/issues/7).
+On Linux/X11, the egui and Floem candidate windows can still cover text being
+composed ([#11](https://github.com/yukiyukiyukihiro/katana-chat-ui/issues/11)).
+This display issue is tracked separately. Acceptance still requires a single
+commit, no accidental submission, correct cancellation and draft preservation,
+and checks of the published apps and interactive Storybook.
 
 ## Non-Scope
 

@@ -1,0 +1,30 @@
+{
+  "upstream_release": {
+    "url": "https://crates.io/crates/agent-client-protocol/5.10.0",
+    "version": "5.10.0"
+  },
+  "api_migration_note": "公式 SDK の v2 Preview を専用 feature と明示的な接続 API に限定。既存の v1 接続はそのまま。詳細は docs/migration-0.4.md。SDK 版・lock の変更なし。",
+  "verification": {
+    "strict_quality_gate": "just release-verify",
+    "commands": [
+      "just fmt-check",
+      "just lint",
+      "just unit-test",
+      "just ast-lint",
+      "just release-verify"
+    ]
+  },
+  "scopes": [
+    {
+      "manifest": "crates/katana-acp-client/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "c8afd8dd71402047dfcfca562afd7db71b486cb0a9c879b6387d988b03cd758e",
+      "lock_sha256": "e1526b144bce6df27dbe0e8eecf1f08fac7f3aa17b1384e1abe781277d4d6312",
+      "changed_files": [
+        "crates/katana-acp-client/Cargo.toml"
+      ],
+      "direct_changes": [],
+      "transitive_changes": []
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 mod commands;
 mod config_state;
 mod connection;
+#[cfg(feature = "acp-v2-preview")]
+pub mod preview;
 mod runtime;
 mod session_config;
 mod state;
