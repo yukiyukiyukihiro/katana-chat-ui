@@ -14,6 +14,7 @@ fn assert_production_markdown_geometry() -> Result<(), Box<dyn std::error::Error
     let (linked_frame, plain_frame) = production_frame_pair_with_theme(default_theme)?;
     let default_pixel_bounds = production_frame_evidence(&linked_frame, &plain_frame);
     let default_hit = frame_link_hit(&linked_frame)?;
+    assert!(frame_link_hit(&plain_frame).is_err());
     let (default_min_x, default_min_y, default_max_x, default_max_y) = default_pixel_bounds
         .ok_or("default linked Markdown must render visible glyph and underline pixels")?;
     assert!(default_max_y > default_min_y);
@@ -29,6 +30,7 @@ fn assert_monochrome_underline_geometry(
         production_frame_pair_with_theme(theme_with_link_color_matching_text()?)?;
     let bounds = production_frame_evidence(&linked_frame, &plain_frame);
     let hit = frame_link_hit(&linked_frame)?;
+    assert!(frame_link_hit(&plain_frame).is_err());
     assert_eq!(default_hit, hit.rect);
     let (min_x, min_y, max_x, max_y) =
         bounds.ok_or("monochrome linked Markdown must retain an underline delta")?;

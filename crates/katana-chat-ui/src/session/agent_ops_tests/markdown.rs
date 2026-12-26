@@ -35,6 +35,24 @@ fn markdown_file_generation_output_is_handoff_not_body() -> Result<(), ChatSessi
     Ok(())
 }
 
+#[test]
+fn markdown_text_output_can_only_be_copied() -> Result<(), ChatSessionError> {
+    let mut session = submitted_session()?;
+    session.start_assistant_stream(String::new())?;
+    let kind = ChatOutputKind::Text(crate::TextOutput::new("# Sample\n"));
+    session.apply_agent_event(ChatAgentEvent::Output { kind: kind.clone() })?;
+    session.apply_agent_event(ChatAgentEvent::Complete)?;
+
+    let model = session.render_model();
+    assert_eq!(model.outputs.len(), 1);
+    let output = &model.outputs[0];
+    assert_eq!(output.kind, kind);
+    assert!(file_candidate_output(&output.kind).is_none());
+    assert_eq!(output.actions.len(), 1);
+    assert_eq!(output.actions[0].kind, HostActionKind::Copy);
+    Ok(())
+}
+
 fn apply_markdown_generation_events(session: &mut ChatSession) -> Result<(), ChatSessionError> {
     session.start_assistant_stream(String::new())?;
     session.apply_agent_event(ChatAgentEvent::Chunk {
