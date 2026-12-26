@@ -85,6 +85,25 @@ class SourceLengthTests(unittest.TestCase):
             self.write(name, 500)
         self.assertEqual(self.inspect()["implementation_files"], 0)
 
+    def test_rust_outside_kal_inputs_fails_even_below_length_limit(self):
+        (self.root / "kal.json").write_text(json.dumps({"source_roots": ["crates"]}))
+        self.write("crates/visible.rs", 2)
+        self.write("tools/invisible.rs", 2)
+        with self.assertRaisesRegex(ValueError, "tools/invisible.rs"):
+            self.inspect()
+        (self.root / "kal.json").write_text(json.dumps({"source_roots": ["crates", "tools"]}))
+        self.assertTrue(self.inspect()["admission"])
+
+    def test_rule_specific_input_cannot_shrink_rust_scope(self):
+        self.write("crates/visible.rs", 1)
+        self.write("tools/another.rs", 1)
+        (self.root / "kal.json").write_text(json.dumps({
+            "source_roots": ["crates", "tools"],
+            "rules": {"function-length": {"inputs": ["crates"]}},
+        }))
+        with self.assertRaisesRegex(ValueError, "function-length.*tools/another.rs"):
+            self.inspect()
+
     def test_changes_include_commits_worktree_and_untracked_files(self):
         self.write("legacy.rs", 201)
         self.git("add", "legacy.rs")

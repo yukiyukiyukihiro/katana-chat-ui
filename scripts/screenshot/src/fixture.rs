@@ -5,16 +5,19 @@ use katana_chat_ui::{
     ThinkingLog, VendorUiState,
 };
 
-pub fn surface(scenario: &Scenario) -> Result<ChatUiSurface> {
+pub(super) fn surface(scenario: &Scenario) -> Result<ChatUiSurface> {
     let mut session = ChatSession::new();
-    session.set_title(scenario.title.clone());
     session.set_provider_configured(provider_label(&scenario.provider_id));
     session.set_vendor_ui_state(vendor_state(&scenario.provider_id));
-    session.set_context_usage(ContextUsageSnapshot::new(196_608, 262_144));
+    const FIXTURE_TOKENS: u64 = 196_608;
+    const CONTEXT_WINDOW: u64 = 262_144;
+    session.set_context_usage(ContextUsageSnapshot::new(FIXTURE_TOKENS, CONTEXT_WINDOW));
 
     add_scenario_messages(&mut session, scenario.kind)?;
     session.draft_mut().set_text(scenario.draft.clone());
-    Ok(ChatUiSurface::from_render_model(&session.render_model()))
+    let mut model = session.render_model();
+    model.title.clone_from(&scenario.title);
+    Ok(ChatUiSurface::from_render_model(&model))
 }
 
 fn add_scenario_messages(session: &mut ChatSession, kind: ScenarioKind) -> Result<()> {

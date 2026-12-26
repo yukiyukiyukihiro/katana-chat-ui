@@ -4,6 +4,8 @@ mod fixture;
 mod hash;
 mod native_capture;
 mod native_fixture;
+#[path = "../../../tools/host-support/src/system/process.rs"]
+mod process;
 mod request;
 
 use anyhow::{Context, Result};

@@ -15,6 +15,10 @@ use std::{
 const WINDOW_SIZE: [f32; 2] = [1280.0, 900.0];
 const COMPOSER_SIZE: Vec2 = Vec2::new(560.0, 88.0);
 const TRACE_PATH_ENV: &str = "KCU_TRACE_PATH";
+const COMPOSER_BOTTOM_MARGIN: f32 = 80.0;
+const PLACEHOLDER_FONT_SIZE: f32 = 18.0;
+const REPAINT_INTERVAL_MS: u64 = 50;
+const PLACEHOLDER_TEXT: &str = "Ask anything";
 
 fn main() {
     if let Err(error) = run() {
@@ -128,14 +132,14 @@ impl eframe::App for ReferenceApp {
         let available = ui.available_rect_before_wrap();
         let composer_position = Pos2::new(
             available.center().x - COMPOSER_SIZE.x / 2.0,
-            available.max.y - 80.0 - COMPOSER_SIZE.y,
+            available.max.y - COMPOSER_BOTTOM_MARGIN - COMPOSER_SIZE.y,
         );
         let response = ui.put(
             egui::Rect::from_min_size(composer_position, COMPOSER_SIZE),
             egui::TextEdit::multiline(&mut self.text).hint_text(
-                egui::RichText::new("Ask anything")
+                egui::RichText::new(PLACEHOLDER_TEXT)
                     .color(egui::Color32::BLACK)
-                    .size(18.0),
+                    .size(PLACEHOLDER_FONT_SIZE),
             ),
         );
         let ime = ui.ctx().output(|output| output.ime);
@@ -148,7 +152,8 @@ impl eframe::App for ReferenceApp {
         text_edit.insert("buffer".into(), Value::String(self.text.as_str().into()));
         text_edit.insert("focused".into(), Value::Bool(response.has_focus()));
         self.record(Value::Object(text_edit));
-        ui.ctx().request_repaint_after(Duration::from_millis(50));
+        ui.ctx()
+            .request_repaint_after(Duration::from_millis(REPAINT_INTERVAL_MS));
     }
 }
 

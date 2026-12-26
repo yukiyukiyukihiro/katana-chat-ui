@@ -126,15 +126,11 @@ impl AiProvider for OllamaProvider {
     }
 
     async fn is_available(&self) -> bool {
-        match self
-            .client
+        self.client
             .get(format!("{}/api/tags", self.endpoint))
             .send()
             .await
-        {
-            Ok(response) => response.status().is_success(),
-            Err(_) => false,
-        }
+            .is_ok_and(|response| response.status().is_success())
     }
 
     fn capabilities(&self) -> Vec<AiCapability> {

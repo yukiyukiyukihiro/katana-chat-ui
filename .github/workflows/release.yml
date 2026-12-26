@@ -51,7 +51,7 @@ jobs:
       source_sha: ${{ steps.admission.outputs.source_sha }}
       version: ${{ steps.admission.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.merge_commit_sha || github.sha }}
           fetch-depth: 0
@@ -85,7 +85,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/verify-native-ime-macos
 
   verify-native-ime-linux:
@@ -95,7 +95,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -107,7 +107,7 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -126,14 +126,11 @@ jobs:
     if: needs.release-admission.result == 'success'
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release-admission.outputs.source_sha }}
           fetch-depth: 0
-      - uses: ./.github/actions/rust-quality-setup
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-llvm-cov@0.9.4
+      - uses: ./.github/actions/release-mac-tools
       - uses: ./.github/actions/release-coverage-checkouts
         with:
           source-ref: ${{ needs.release-admission.outputs.source_sha }}
@@ -148,17 +145,17 @@ jobs:
     if: needs.release-admission.result == 'success'
     runs-on: ubuntu-24.04-arm
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release-admission.outputs.source_sha }}
           fetch-depth: 0
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: tmp/recheck-code
           fetch-depth: 0
           persist-credentials: false
-      - uses: taiki-e/install-action@just
+      - uses: ./.github/actions/install-just
       - name: Run native Linux release verification
         env:
           RELEASE_VERSION: ${{ needs.release-admission.outputs.version }}
@@ -169,11 +166,13 @@ jobs:
     if: needs.release-admission.result == 'success' && needs.release-verify-macos.result == 'success' && needs.release-verify-native-linux-aarch64.result == 'success'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release-admission.outputs.source_sha }}
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@1.100.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.1
       - uses: ./.github/actions/release-publication
         with:
           version: ${{ needs.release-admission.outputs.version }}
@@ -188,7 +187,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release-admission.outputs.source_sha }}
           fetch-depth: 0

@@ -12,7 +12,7 @@ const HARNESS_WINDOW_WIDTH: f32 = 1280.0;
 const HARNESS_WINDOW_HEIGHT: f32 = 900.0;
 
 fn main() -> eframe::Result<()> {
-    let fixture = match fixture::load_from_args() {
+    let fixture = match fixture::Fixture::load_from_args("manual-host-egui") {
         Ok(fixture) => fixture,
         Err(error) => fatal_fixture_startup(&error),
     };

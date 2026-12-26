@@ -4,6 +4,8 @@ use std::{error::Error, time::Duration};
 #[path = "acp_probe/prompt.rs"]
 mod prompt;
 
+const STAGE_TIMEOUT: Duration = Duration::from_secs(90);
+
 fn main() -> Result<(), Box<dyn Error>> {
     tokio::runtime::Runtime::new()?.block_on(run())
 }
@@ -15,9 +17,9 @@ async fn run() -> Result<(), Box<dyn Error>> {
         .ok_or("usage: acp_probe <command> [args...]")?;
     let config = AcpStdioTransportConfig::new(command, std::env::current_dir()?).args(arguments);
     let mut transport = AcpStdioTransport::spawn(config)?;
-    tokio::time::timeout(Duration::from_secs(90), handshake(&mut transport)).await??;
+    tokio::time::timeout(STAGE_TIMEOUT, handshake(&mut transport)).await??;
     if std::env::var_os("KCU_ACP_PROBE_PROMPTS").is_some() {
-        tokio::time::timeout(Duration::from_secs(90), prompt::verify(&mut transport)).await??;
+        tokio::time::timeout(STAGE_TIMEOUT, prompt::verify(&mut transport)).await??;
     }
     transport.close().await?;
     Ok(())

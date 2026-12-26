@@ -4,10 +4,7 @@ use super::{
     wait_until,
 };
 use anyhow::{Context, Result};
-use std::{
-    path::Path,
-    process::{Child, Command},
-};
+use std::{path::Path, process::Child};
 
 const WINDOW_QUERY_SCRIPT: &str = r#"
 import sys
@@ -50,7 +47,7 @@ pub(super) fn capture(
 }
 
 fn query_window(title: &str, child_pid: u32) -> Result<Option<Window>> {
-    let output = Command::new("python3")
+    let output = crate::process::ProcessService::command("python3")
         .args(["-c", WINDOW_QUERY_SCRIPT, &child_pid.to_string(), title])
         .output()
         .context("failed to query macOS windows")?;
@@ -61,7 +58,7 @@ fn query_window(title: &str, child_pid: u32) -> Result<Option<Window>> {
 }
 
 fn capture_window(window: Window, output_path: &Path) -> Result<()> {
-    let output = Command::new("screencapture")
+    let output = crate::process::ProcessService::command("screencapture")
         .args(["-x", "-o", "-l", &window.id.to_string()])
         .arg(output_path)
         .output()

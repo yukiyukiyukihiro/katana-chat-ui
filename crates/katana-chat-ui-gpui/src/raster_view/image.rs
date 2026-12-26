@@ -14,9 +14,10 @@ pub(super) fn render_image(rgba: &ChatUiRuntimeRgba) -> Result<Arc<RenderImage>,
 }
 
 fn bgra_bytes(pixels: &[u32]) -> Vec<u8> {
+    const OPAQUE_ALPHA: u32 = 0xff00_0000;
     pixels
         .iter()
-        .flat_map(|pixel| (pixel | 0xff00_0000).to_le_bytes())
+        .flat_map(|pixel| (pixel | OPAQUE_ALPHA).to_le_bytes())
         .collect()
 }
 

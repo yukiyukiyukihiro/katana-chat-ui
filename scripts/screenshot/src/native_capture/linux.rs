@@ -1,18 +1,12 @@
-use super::{
-    metadata::HostMetadata,
-    png::{PngDimensions, remove_stale, validate_png},
-    wait_until,
-};
+use super::{metadata::HostMetadata, wait_until};
 use anyhow::{Context, Result};
 
 mod readiness;
+mod window_capture;
+use window_capture::capture_window;
 
 use readiness::visible_pixels;
-use std::{
-    env,
-    path::Path,
-    process::{Child, Command},
-};
+use std::{env, path::Path, process::Child};
 
 const HEADLESS_ENV: &str = "KCU_X11_HEADLESS";
 
@@ -25,7 +19,7 @@ pub(super) fn capture(
     let window = wait_until(child, "Linux X11 native window", |_| {
         find_window(metadata.window_title, child_pid)
     })?;
-    // 非単色は描画開始の判定だけで、品質は呼出側のhash gateに委ねる。
+    /* WHY: 非単色は描画開始の判定だけで、品質は呼出側のhash gateに委ねる。 */
     wait_until(
         child,
         "Linux X11 native frame with non-uniform pixels",
@@ -46,7 +40,7 @@ pub(super) fn confirm_headless_display() -> Result<()> {
         !display.is_empty(),
         "Linux native capture requires a non-empty DISPLAY"
     );
-    let status = Command::new("xdpyinfo")
+    let status = crate::process::ProcessService::command("xdpyinfo")
         .arg("-display")
         .arg(display)
         .status()
@@ -56,7 +50,7 @@ pub(super) fn confirm_headless_display() -> Result<()> {
 }
 
 fn find_window(title: &str, child_pid: u32) -> Result<Option<Window>> {
-    let output = Command::new("xdotool")
+    let output = crate::process::ProcessService::command("xdotool")
         .args(["search", "--name", title])
         .output()
         .context("failed to query X11 windows with xdotool")?;
@@ -94,7 +88,7 @@ fn parse_ids(output: &[u8]) -> Result<Vec<u64>> {
 }
 
 fn title_matches(id: u64, title: &str) -> Result<bool> {
-    let output = Command::new("xdotool")
+    let output = crate::process::ProcessService::command("xdotool")
         .args(["getwindowname", &id.to_string()])
         .output()
         .context("failed to read X11 window title")?;
@@ -102,21 +96,24 @@ fn title_matches(id: u64, title: &str) -> Result<bool> {
 }
 
 fn window_pid(id: u64) -> Result<Option<u32>> {
-    let output = Command::new("xprop")
+    let output = crate::process::ProcessService::command("xprop")
         .args(["-id", &id.to_string(), "_NET_WM_PID"])
         .output()
         .context("failed to read X11 window PID")?;
     if !output.status.success() {
         return Ok(None);
     }
-    Ok(String::from_utf8_lossy(&output.stdout)
-        .split('=')
-        .nth(1)
-        .and_then(|value| value.trim().parse().ok()))
+    parse_window_pid(&String::from_utf8_lossy(&output.stdout))
+}
+
+pub(super) fn parse_window_pid(text: &str) -> Result<Option<u32>> {
+    text.split_once('=')
+        .map(|(_, value)| value.trim().parse().context("invalid X11 window PID"))
+        .transpose()
 }
 
 fn window_details(id: u64) -> Result<Option<Window>> {
-    let output = Command::new("xwininfo")
+    let output = crate::process::ProcessService::command("xwininfo")
         .args(["-id", &id.to_string()])
         .output()
         .context("failed to read X11 window dimensions")?;
@@ -124,8 +121,8 @@ fn window_details(id: u64) -> Result<Option<Window>> {
         return Ok(None);
     }
     let text = String::from_utf8_lossy(&output.stdout);
-    let width = field(&text, "Width:");
-    let height = field(&text, "Height:");
+    let width = field(&text, "Width:")?;
+    let height = field(&text, "Height:")?;
     let viewable = text
         .lines()
         .any(|line| line.trim() == "Map State: IsViewable");
@@ -134,62 +131,16 @@ fn window_details(id: u64) -> Result<Option<Window>> {
     }))
 }
 
-fn field(text: &str, name: &str) -> Option<u32> {
+fn field(text: &str, name: &str) -> Result<Option<u32>> {
     text.lines()
-        .find_map(|line| line.trim().strip_prefix(name)?.trim().parse().ok())
-}
-
-fn capture_window(child_pid: u32, window: Window, output_path: &Path) -> Result<()> {
-    anyhow::ensure!(
-        window.width > 0 && window.height > 0,
-        "X11 window has invalid dimensions"
-    );
-    let xwd_path = output_path.with_extension(format!("{child_pid}.xwd"));
-    let png_path = output_path.with_extension(format!("{child_pid}.png"));
-    remove_stale(&xwd_path)?;
-    remove_stale(&png_path)?;
-    run_xwd(window.id, &xwd_path)?;
-    run_convert(&xwd_path, &png_path)?;
-    validate_png(
-        &png_path,
-        PngDimensions {
-            width: window.width,
-            height: window.height,
-        },
-    )?;
-    std::fs::rename(&png_path, output_path)
-        .with_context(|| format!("failed to publish screenshot: {}", output_path.display()))?;
-    std::fs::remove_file(&xwd_path)
-        .with_context(|| format!("failed to remove capture data: {}", xwd_path.display()))
-}
-
-fn run_xwd(window_id: u64, output_path: &Path) -> Result<()> {
-    let output = Command::new("xwd")
-        .args(["-silent", "-id", &window_id.to_string(), "-out"])
-        .arg(output_path)
-        .output()
-        .context("failed to launch xwd")?;
-    anyhow::ensure!(
-        output.status.success(),
-        "xwd failed for window {window_id}: {}",
-        String::from_utf8_lossy(&output.stderr).trim()
-    );
-    Ok(())
-}
-
-fn run_convert(xwd_path: &Path, png_path: &Path) -> Result<()> {
-    let output = Command::new("convert")
-        .arg(xwd_path)
-        .arg("-strip")
-        .arg(png_path)
-        .output()
-        .context("failed to launch ImageMagick convert")?;
-    anyhow::ensure!(
-        output.status.success(),
-        "ImageMagick convert failed: {}",
-        String::from_utf8_lossy(&output.stderr).trim()
-    );
-    Ok(())
+        .find_map(|line| line.trim().strip_prefix(name))
+        .map(|value| {
+            value
+                .trim()
+                .parse()
+                .with_context(|| format!("invalid window {name}"))
+        })
+        .transpose()
 }
 
 #[derive(Clone, Copy)]

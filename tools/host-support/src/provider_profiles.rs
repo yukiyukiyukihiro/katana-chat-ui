@@ -6,23 +6,25 @@ use std::{
 
 use crate::{AcpProviderProfile, ChatHostError};
 
-/// ACP vendor ID と host root から stdio 起動 profile を作る。
-pub fn acp_provider_profile(
-    vendor_id: &str,
-    root: impl Into<PathBuf>,
-) -> Result<AcpProviderProfile, ChatHostError> {
-    let spec = launch_spec(vendor_id)?;
-    let command = command_on_path(spec.command).ok_or_else(|| {
-        ChatHostError::Provider(format!(
-            "ACP command `{}` is missing or not executable on PATH for vendor `{vendor_id}`",
-            spec.command
-        ))
-    })?;
-    let profile = AcpProviderProfile::new(vendor_id, command, root).args(spec.args.iter().copied());
-    if vendor_id == "claude-code" {
-        Ok(profile.envs(claude_ollama_environment_from_process()))
-    } else {
-        Ok(profile)
+impl AcpProviderProfile {
+    pub fn for_vendor(
+        vendor_id: &str,
+        root: impl Into<PathBuf>,
+    ) -> Result<AcpProviderProfile, ChatHostError> {
+        let spec = launch_spec(vendor_id)?;
+        let command = command_on_path(spec.command).ok_or_else(|| {
+            ChatHostError::Provider(format!(
+                "ACP command `{}` is missing or not executable on PATH for vendor `{vendor_id}`",
+                spec.command
+            ))
+        })?;
+        let profile =
+            AcpProviderProfile::new(vendor_id, command, root).args(spec.args.iter().copied());
+        if vendor_id == "claude-code" {
+            Ok(profile.envs(claude_ollama_environment_from_process()))
+        } else {
+            Ok(profile)
+        }
     }
 }
 
@@ -92,10 +94,12 @@ fn claude_ollama_environment(
 
 #[cfg(unix)]
 fn is_executable(path: &Path) -> bool {
+    const EXECUTE_BITS: u32 = 0o111;
     use std::os::unix::fs::PermissionsExt;
 
     path.is_file()
-        && fs::metadata(path).is_ok_and(|metadata| metadata.permissions().mode() & 0o111 != 0)
+        && fs::metadata(path)
+            .is_ok_and(|metadata| metadata.permissions().mode() & EXECUTE_BITS != 0)
 }
 
 #[cfg(not(unix))]

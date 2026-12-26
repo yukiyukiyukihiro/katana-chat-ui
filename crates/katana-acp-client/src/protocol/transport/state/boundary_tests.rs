@@ -16,7 +16,13 @@ fn invalid_json_keys_show_the_section_name_without_leaking_input() {
 
 #[test]
 fn poisoned_permission_state_reports_errors_and_cancel_remains_safe() -> TestResult {
-    let pending = PermissionFixture::poisoned();
+    let pending = PendingPermissions::default();
+    let (waiting, mut decision) = oneshot::channel();
+    assert!(matches!(
+        insert_permission(&pending, 2, waiting)?,
+        PermissionRegistration::Registered
+    ));
+    PermissionFixture::poison(&pending);
     let (sender, _receiver) = oneshot::channel();
     assert!(insert_permission(&pending, 1, sender).is_err());
     assert_eq!(
@@ -28,6 +34,7 @@ fn poisoned_permission_state_reports_errors_and_cancel_remains_safe() -> TestRes
         Err("permission state poisoned".into())
     );
     cancel_permissions(&pending);
+    assert_eq!(decision.try_recv()?, AcpPermissionDecision::Cancelled);
     Ok(())
 }
 
@@ -36,6 +43,11 @@ pub(crate) struct PermissionFixture;
 impl PermissionFixture {
     pub(crate) fn poisoned() -> PendingPermissions {
         let pending = PendingPermissions::default();
+        Self::poison(&pending);
+        pending
+    }
+
+    fn poison(pending: &PendingPermissions) {
         let poisoned = pending.clone();
         assert!(
             std::thread::spawn(move || {
@@ -47,7 +59,6 @@ impl PermissionFixture {
             .join()
             .is_err()
         );
-        pending
     }
 }
 

@@ -4,6 +4,7 @@ mod composer;
 mod content;
 mod markdown;
 mod node;
+mod node_id;
 mod output;
 mod permission;
 mod runtime;

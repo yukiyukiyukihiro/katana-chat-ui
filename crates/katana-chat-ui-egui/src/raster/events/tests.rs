@@ -39,15 +39,16 @@ fn pointer_event(pos: egui::Pos2, button: egui::PointerButton, pressed: bool) ->
 }
 
 fn assert_response_pointer(response: &egui::Response) {
-    let position = response.rect.min + egui::vec2(3.0, 4.0);
+    const OFFSET: egui::Vec2 = egui::vec2(3.0, 4.0);
+    let position = response.rect.min + OFFSET;
     assert_eq!(
         super::pointer(
             &pointer_event(position, egui::PointerButton::Primary, true),
             response
         ),
         Some(Input::PointerPress {
-            x: 3.0,
-            y: 4.0,
+            x: OFFSET.x,
+            y: OFFSET.y,
             extend_selection: true
         })
     );
@@ -58,6 +59,10 @@ fn assert_response_pointer(response: &egui::Response) {
         ),
         Some(Input::PointerRelease)
     );
+    assert_ignored_pointer_events(response, position);
+}
+
+fn assert_ignored_pointer_events(response: &egui::Response, position: egui::Pos2) {
     assert_eq!(
         super::pointer(
             &pointer_event(position, egui::PointerButton::Secondary, true),

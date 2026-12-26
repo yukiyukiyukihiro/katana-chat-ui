@@ -2,8 +2,8 @@ use katana_chat_ui::{ChatUiHistorySessionSurface, ChatUiSurface, HostActionKind}
 
 use crate::ChatHistoryRecord;
 
-pub(crate) fn restrict_output_actions(surface: &mut ChatUiSurface) {
-    // 外部host向けのintentは維持し、標準hostが処理できる操作だけを提示する。
+pub(super) fn restrict_output_actions(surface: &mut ChatUiSurface) {
+    /* WHY: 外部host向けのintentは維持し、標準hostが処理できる操作だけを提示する。 */
     for output in surface
         .messages
         .iter_mut()
@@ -20,7 +20,7 @@ pub(crate) fn restrict_output_actions(surface: &mut ChatUiSurface) {
     }
 }
 
-pub(crate) fn history_entry(record: &ChatHistoryRecord) -> ChatUiHistorySessionSurface {
+pub(super) fn history_entry(record: &ChatHistoryRecord) -> ChatUiHistorySessionSurface {
     ChatUiHistorySessionSurface {
         session_id: record.session_id.clone(),
         title: history_title(record),

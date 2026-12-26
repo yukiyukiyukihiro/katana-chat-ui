@@ -3,7 +3,7 @@ use crate::native_fixture::PreparedNativeFixture;
 use anyhow::{Context, Result};
 use std::{
     path::{Path, PathBuf},
-    process::{Child, Command, Stdio},
+    process::{Child, Stdio},
 };
 
 #[derive(Clone, Copy)]
@@ -71,7 +71,7 @@ impl HostMetadata {
     }
 
     pub(super) fn build(self, root: &Path) -> Result<()> {
-        let status = Command::new("cargo")
+        let status = crate::process::ProcessService::command("cargo")
             .current_dir(root)
             .args(["build", "--release", "--manifest-path"])
             .arg(root.join(self.manifest_path))
@@ -92,7 +92,7 @@ impl HostMetadata {
         root: &Path,
         fixture: Option<&PreparedNativeFixture>,
     ) -> Result<Child> {
-        let mut command = Command::new(self.binary_path(root));
+        let mut command = crate::process::ProcessService::command(self.binary_path(root));
         command
             .current_dir(root)
             .stdout(Stdio::null())

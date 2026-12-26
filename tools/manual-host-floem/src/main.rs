@@ -104,7 +104,7 @@ impl ManualFloemHost {
             | ChatHostEffect::Submitted { .. }
             | ChatHostEffect::OutputApplied { .. }
             | ChatHostEffect::OutputReverted { .. } => {
-                // KUC surface update already contains the visible state for these effects.
+                /* WHY: この操作の表示状態はKUCの更新に含まれる。 */
             }
         }
     }
@@ -115,7 +115,7 @@ fn main() {
         Ok(enabled) => enabled,
         Err(error) => fatal_fixture_startup(&error),
     };
-    let fixture = match fixture::load_from_args() {
+    let fixture = match fixture::Fixture::load_from_args("manual-host-floem") {
         Ok(fixture) => fixture,
         Err(error) => fatal_fixture_startup(&error),
     };

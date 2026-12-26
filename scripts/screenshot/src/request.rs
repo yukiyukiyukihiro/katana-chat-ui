@@ -40,7 +40,8 @@ pub struct Viewport {
 
 impl Viewport {
     fn validate(&self) -> Result<()> {
-        if self.width < 320 || self.height < 240 {
+        const MINIMUM: (u32, u32) = (320, 240);
+        if self.width < MINIMUM.0 || self.height < MINIMUM.1 {
             bail!("viewport must be at least 320x240");
         }
         Ok(())
@@ -49,9 +50,10 @@ impl Viewport {
 
 impl Default for Viewport {
     fn default() -> Self {
+        const STANDARD: (u32, u32) = (1440, 900);
         Self {
-            width: 1440,
-            height: 900,
+            width: STANDARD.0,
+            height: STANDARD.1,
         }
     }
 }
@@ -97,7 +99,7 @@ pub enum ScenarioKind {
     Thinking,
 }
 
-pub fn load(path: &Path) -> Result<Request> {
+pub(super) fn load(path: &Path) -> Result<Request> {
     let text = std::fs::read_to_string(path)
         .with_context(|| format!("cannot read request: {}", path.display()))?;
     let request: Request = serde_json::from_str(&text)
@@ -106,7 +108,7 @@ pub fn load(path: &Path) -> Result<Request> {
     Ok(request)
 }
 
-pub fn supported_provider_ids() -> Vec<&'static str> {
+pub(super) fn supported_provider_ids() -> Vec<&'static str> {
     vec!["claude-code", "codex-cli", "github-copilot", "opencode"]
 }
 
@@ -127,7 +129,8 @@ fn default_draft() -> String {
 }
 
 fn validate_sha256(value: &str) -> Result<()> {
-    if value.len() != 64 || !value.chars().all(|it| it.is_ascii_hexdigit()) {
+    const HEX_DIGITS: usize = 64;
+    if value.len() != HEX_DIGITS || !value.chars().all(|it| it.is_ascii_hexdigit()) {
         bail!("baseline_sha256 must be a 64-character hex digest");
     }
     Ok(())

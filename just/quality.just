@@ -41,7 +41,7 @@ fmt:
     cargo fmt --manifest-path {{SCREENSHOT_MANIFEST}} --all
 
 source-length-check:
-    {{RTK_CMD}}python3 -B scripts/maintenance/source_length.py --changed
+    {{RTK_CMD}}python3 -B scripts/maintenance/source_length.py
 
 source-length-inventory:
     {{RTK_CMD}}python3 -B scripts/maintenance/source_length.py

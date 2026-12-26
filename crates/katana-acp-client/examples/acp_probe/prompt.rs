@@ -59,7 +59,7 @@ async fn receive_turn(transport: &mut AcpStdioTransport) -> Result<String, Box<d
 }
 
 fn validate_reply(body: &str) -> Result<(), Box<dyn Error>> {
-    // ACP agent は回答前に診断通知も text chunk として流すため、回答の終端を検証する。
+    /* WHY: ACP agent は回答前に診断通知も text chunk として流すため、回答の終端を検証する。 */
     if body.trim().lines().last() != Some("KCU_ACP_OK") {
         return Err(format!("unexpected streamed response: {body:?}").into());
     }

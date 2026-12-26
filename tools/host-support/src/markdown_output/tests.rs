@@ -1,11 +1,11 @@
 use katana_acp_client::{AiIntent, AiRequest, DocumentContext};
 use katana_chat_ui::ChatOutputKind;
 
-use super::{MarkdownOutputError, from_ai_response, markdown_content, unified_diff};
+use super::{MarkdownOutput, MarkdownOutputError, markdown_content, unified_diff};
 
 #[test]
 fn creates_candidate_from_actual_tmp_file_context() -> Result<(), String> {
-    let output = from_ai_response(
+    let output = MarkdownOutput::from_ai_response(
         &request(AiIntent::Create, "", "tmp/new-note.md"),
         "```markdown\n# Note\n```",
     )
@@ -22,9 +22,12 @@ fn creates_candidate_from_actual_tmp_file_context() -> Result<(), String> {
 
 #[test]
 fn creates_diff_from_original_context_content() -> Result<(), String> {
-    let output = from_ai_response(&request(AiIntent::Modify, "before", "tmp/note.md"), "after")
-        .map_err(|error| error.to_string())?
-        .ok_or_else(|| "candidate was missing".to_string())?;
+    let output = MarkdownOutput::from_ai_response(
+        &request(AiIntent::Modify, "before", "tmp/note.md"),
+        "after",
+    )
+    .map_err(|error| error.to_string())?
+    .ok_or_else(|| "candidate was missing".to_string())?;
     match output {
         ChatOutputKind::DiffCandidate(diff) => (diff.original_content == "before"
             && diff.updated_content == "after"
@@ -39,7 +42,8 @@ fn creates_diff_from_original_context_content() -> Result<(), String> {
 
 #[test]
 fn rejects_path_outside_tmp() -> Result<(), String> {
-    let result = from_ai_response(&request(AiIntent::Create, "", "notes/readme.md"), "body");
+    let result =
+        MarkdownOutput::from_ai_response(&request(AiIntent::Create, "", "notes/readme.md"), "body");
     matches!(result, Err(MarkdownOutputError::UnsafePath(_)))
         .then_some(())
         .ok_or_else(|| "unsafe path was accepted".to_string())
@@ -47,7 +51,7 @@ fn rejects_path_outside_tmp() -> Result<(), String> {
 
 #[test]
 fn ignores_non_file_context() -> Result<(), String> {
-    from_ai_response(&request(AiIntent::Create, "", ""), "body")
+    MarkdownOutput::from_ai_response(&request(AiIntent::Create, "", ""), "body")
         .map_err(|error| error.to_string())?
         .is_none()
         .then_some(())
@@ -80,7 +84,7 @@ fn preserves_unclosed_markdown_fence() -> Result<(), String> {
 
 #[test]
 fn non_markdown_file_context_does_not_make_a_candidate() -> Result<(), String> {
-    from_ai_response(&request(AiIntent::Create, "", "tmp/data.txt"), "body")
+    MarkdownOutput::from_ai_response(&request(AiIntent::Create, "", "tmp/data.txt"), "body")
         .map_err(|error| error.to_string())?
         .is_none()
         .then_some(())

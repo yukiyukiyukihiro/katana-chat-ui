@@ -33,13 +33,8 @@ fn managed_dispatch_persists_and_removes_programmatic_markdown_attachment()
         &mut host,
         &mut providers,
     ))?;
-    assert!(
-        load_host(root.path())?
-            .session()
-            .draft()
-            .attachments
-            .is_empty()
-    );
+    let restored = load_host(root.path())?;
+    assert!(restored.session().draft().attachments.is_empty());
     Ok(())
 }
 
@@ -120,11 +115,12 @@ fn binding_restored_history_preserves_model_without_provider_connection()
 }
 
 fn markdown_attachment() -> Attachment {
+    const SOURCE: &str = "# source";
     Attachment::file(FileResource::new(
         "file:///workspace/tmp/source.md",
         "text/markdown",
-        "# source",
-        8,
+        SOURCE,
+        SOURCE.len() as _,
     ))
 }
 

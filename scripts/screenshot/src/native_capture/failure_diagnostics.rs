@@ -1,10 +1,8 @@
+mod collector;
 use super::metadata::HostMetadata;
 use anyhow::{Context, Result, anyhow, ensure};
-use std::{
-    fs,
-    path::{Path, PathBuf},
-    process::{Child, Command},
-};
+use collector::Collector;
+use std::{fs, path::Path, process::Child};
 
 const COMMAND_TIMEOUT_SECONDS: &str = "5";
 
@@ -167,68 +165,8 @@ fn capture_root(diagnostic_dir: &Path) -> Result<String> {
     Ok(png.display().to_string())
 }
 
-struct Collector {
-    directory: PathBuf,
-    failures: Vec<String>,
-}
-
-impl Collector {
-    fn record(&mut self, name: &str, operation: impl FnOnce() -> Result<String>) {
-        let path = self.directory.join(name);
-        let content = match operation() {
-            Ok(value) => format!("status=ok\n{value}\n"),
-            Err(error) => {
-                self.failures.push(format!("{name}: {error:#}"));
-                format!("status=error\nerror={error:#}\n")
-            }
-        };
-        if let Err(error) = fs::write(&path, content) {
-            self.failures
-                .push(format!("{name}: failed to write result: {error}"));
-        }
-    }
-
-    fn find_window(&mut self, metadata: &HostMetadata, child_pid: u32) -> Option<String> {
-        let result = (|| -> Result<Option<String>> {
-            let output = command("xdotool", &["search", "--name", metadata.window_title])?;
-            for id in output.lines().map(str::trim).filter(|id| !id.is_empty()) {
-                let title = command("xdotool", &["getwindowname", id])?;
-                let pid = command("xprop", &["-id", id, "_NET_WM_PID"])?;
-                if title.trim() == metadata.window_title
-                    && pid
-                        .split('=')
-                        .nth(1)
-                        .and_then(|value| value.trim().parse().ok())
-                        == Some(child_pid)
-                {
-                    return Ok(Some(id.to_string()));
-                }
-            }
-            Ok(None)
-        })();
-        match result {
-            Ok(window) => window,
-            Err(error) => {
-                self.failures.push(format!("window search: {error:#}"));
-                None
-            }
-        }
-    }
-
-    fn finish(self) -> Result<()> {
-        if self.failures.is_empty() {
-            Ok(())
-        } else {
-            Err(anyhow!(
-                "failure diagnostics had errors: {}",
-                self.failures.join("; ")
-            ))
-        }
-    }
-}
-
 fn command(program: &str, args: &[&str]) -> Result<String> {
-    let output = Command::new("timeout")
+    let output = crate::process::ProcessService::command("timeout")
         .args([COMMAND_TIMEOUT_SECONDS, program])
         .args(args)
         .output()

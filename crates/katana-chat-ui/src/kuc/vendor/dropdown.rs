@@ -1,9 +1,9 @@
 use super::{ChatUiActionError, node};
+use crate::kuc::node_id::control_index;
 use crate::{ChatUiAction, ChatUiVendorBarSurface, ChatUiVendorControlSurface};
 use katana_ui_core::render_model::{UiDimension, UiNode, UiNodeKind};
 
 const PROVIDER_SELECTOR: &str = "chat.chrome.provider-selector";
-const CONTROL_PREFIX: &str = "chat.composer.control.";
 
 pub(in crate::kuc) fn options(
     surface: &ChatUiVendorBarSurface,
@@ -91,11 +91,4 @@ fn option_node(
 ) -> Result<UiNode, ChatUiActionError> {
     node::action(UiNodeKind::Button, label, node_id, &action)
         .map(|node| node.width(UiDimension::px(width)).disabled(!enabled))
-}
-
-fn control_index(dropdown_id: &str) -> Option<usize> {
-    dropdown_id
-        .strip_prefix(CONTROL_PREFIX)?
-        .parse::<usize>()
-        .ok()
 }

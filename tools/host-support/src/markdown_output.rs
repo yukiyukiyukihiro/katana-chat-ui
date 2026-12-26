@@ -14,30 +14,34 @@ pub enum MarkdownOutputError {
     UnsafePath(String),
 }
 
-pub fn from_ai_response(
-    request: &AiRequest,
-    response: &str,
-) -> Result<Option<ChatOutputKind>, MarkdownOutputError> {
-    let Some(path) = relative_markdown_path(&request.context.uri)? else {
-        return Ok(None);
-    };
-    let content = markdown_content(response);
-    let output = match request.intent {
-        AiIntent::Create => ChatOutputKind::FileCandidate(FileCandidateOutput::new(
-            path,
-            MARKDOWN_MIME_TYPE,
-            content,
-        )),
-        AiIntent::Modify => ChatOutputKind::DiffCandidate(DiffCandidateOutput::new(
-            &path,
-            &request.context.content,
-            &content,
-            unified_diff(&path, &request.context.content, &content),
-            format!("{path} を更新"),
-        )),
-        AiIntent::Autofix => return Ok(None),
-    };
-    Ok(Some(output))
+pub struct MarkdownOutput;
+
+impl MarkdownOutput {
+    pub fn from_ai_response(
+        request: &AiRequest,
+        response: &str,
+    ) -> Result<Option<ChatOutputKind>, MarkdownOutputError> {
+        let Some(path) = relative_markdown_path(&request.context.uri)? else {
+            return Ok(None);
+        };
+        let content = markdown_content(response);
+        let output = match request.intent {
+            AiIntent::Create => ChatOutputKind::FileCandidate(FileCandidateOutput::new(
+                path,
+                MARKDOWN_MIME_TYPE,
+                content,
+            )),
+            AiIntent::Modify => ChatOutputKind::DiffCandidate(DiffCandidateOutput::new(
+                &path,
+                &request.context.content,
+                &content,
+                unified_diff(&path, &request.context.content, &content),
+                format!("{path} を更新"),
+            )),
+            AiIntent::Autofix => return Ok(None),
+        };
+        Ok(Some(output))
+    }
 }
 
 fn relative_markdown_path(uri: &str) -> Result<Option<String>, MarkdownOutputError> {
@@ -84,7 +88,8 @@ fn markdown_fence(line: &str) -> Option<usize> {
         .take_while(|character| *character == '`')
         .count();
     let language = line[fence..].trim();
-    (fence >= 3 && matches!(language, "markdown" | "md")).then_some(fence)
+    const MIN_FENCE: usize = 3;
+    (fence >= MIN_FENCE && matches!(language, "markdown" | "md")).then_some(fence)
 }
 
 fn closing_fence(line: &str, minimum_length: usize) -> bool {

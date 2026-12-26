@@ -14,7 +14,9 @@ rtk proxy python3 scripts/manual-ui/ime/run-background.py tmp/verification/ime-n
 
 macOSの`macos-probe.swift`はGitHub Actionsの専用runnerでだけ実行する。Release workflowの`verify_native_ime=true`は公開処理を無効にして診断だけを実行する。権限不足はexit77で未検証を記録する。ローカルではtypecheck/compileだけを行い、実行しない。
 
-OCRは初期placeholderから本文行の位置を取得し、以降の完全一致結果は診断として保存する。入力の意味と確定・取消契約はfreshなnative callbackとhost traceで検査し、画像の表示はagentが別途目視する。純粋な行選択・重複拒否の単体検査は`macos-ocr.swift`と`test-macos-ocr.swift`を一緒にcompileして実行でき、アプリ・IME・入力ソースには触れない。native probeのtypecheck/compileには`macos-ocr.swift`、`macos-native-ack.swift`、`macos-native-text.swift`、`macos-render-gate.swift`、`macos-input-menu.swift`、`macos-probe.swift`を渡す。
+OCRは初期placeholderから本文行の位置を取得し、以降の完全一致結果は診断として保存する。入力の意味と確定・取消契約はfreshなnative callbackとhost traceで検査し、画像の表示はagentが別途目視する。純粋な行選択・重複拒否の単体検査は`macos-ocr.swift`と`test-macos-ocr.swift`を一緒にcompileして実行でき、アプリ・IME・入力ソースには触れない。
+
+プローブ、比較用アプリ、入力の監視処理を分割したため、コンパイル時は[専用のmacOS検証アクション](../../../.github/actions/verify-native-ime-macos/action.yml)の各 `swiftc`・`clang` コマンドと同じ入力ファイルを使用する。実行は上記の専用runnerに限定する。
 
 `macos-reference.swift`は標準`NSTextView`を同じrunner・入力列で操作する比較器。実際の`setMarkedText`・`insertText`・`unmarkText`を記録し、runner/入力手順とKCU adapterの境界を切り分ける。比較器の成功をKCUの受入として数えない。これもローカルでは起動せず、CIでKCU各hostと同じ試験を行う。
 

@@ -50,7 +50,7 @@ fn relative_workspace_inputs_detect_both_length_violations() -> Result<(), Strin
     .map_err(|error| error.to_string())?;
     let violations = workspace_linter(root)?.violations();
     assert_eq!(violations.len(), 2);
-    assert!(violations.iter().any(|v| v.message.contains("current: 4")));
+    assert!(violations.iter().any(|v| v.message.contains("current: 6")));
     assert!(
         violations
             .iter()

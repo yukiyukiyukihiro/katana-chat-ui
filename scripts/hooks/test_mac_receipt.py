@@ -44,7 +44,12 @@ class ToolchainTests(TestCase):
         expected = mac_ui.expected_payload(1, "base", "head", "tree")
         self.assertEqual(channel, expected["rust"])
         setup = (root / ".github/actions/rust-test-setup/action.yml").read_text().splitlines()
-        self.assertIn(f"- uses: dtolnay/rust-toolchain@{channel}", [line.strip() for line in setup])
+        step = [line.strip() for line in setup if "dtolnay/rust-toolchain@" in line]
+        self.assertEqual(len(step), 1)
+        self.assertRegex(step[0], r"^- uses: dtolnay/rust-toolchain@[0-9a-f]{40} # v1$")
+        index = [line.strip() for line in setup].index(step[0])
+        self.assertEqual([line.strip() for line in setup[index+1:index+3]],
+                         ["with:", f"toolchain: {channel}"])
 
 
 class ReceiptTests(CheckoutCase):

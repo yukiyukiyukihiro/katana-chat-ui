@@ -2,6 +2,7 @@
 
 mod actions;
 mod error;
+pub mod fixture;
 mod history;
 mod history_output;
 mod managed_host;
@@ -14,6 +15,7 @@ mod provider_manager;
 mod provider_profiles;
 mod state;
 mod surface;
+pub mod system;
 
 #[cfg(test)]
 mod control_tests;
@@ -29,7 +31,7 @@ pub use katana_acp_client::protocol::AcpPermissionDecision;
 pub use managed_host::{
     ManagedChatHost, ManagedHostCommand, ManagedHostTransportError, ManagedHostUpdate,
 };
-pub use markdown_output::{MarkdownOutputError, from_ai_response};
+pub use markdown_output::{MarkdownOutput, MarkdownOutputError};
 pub use ollama_provider::{KatanAgentOllamaEvent, KatanAgentOllamaExecutor, KatanAgentOllamaModel};
 pub use output::ChatOutputExecutor;
 pub use provider::{
@@ -37,5 +39,5 @@ pub use provider::{
 };
 pub use provider_integration::AcpHostBridge;
 pub use provider_manager::{ProviderManager, ProviderPollEvent, ProviderPollKind};
-pub use provider_profiles::acp_provider_profile;
+
 pub use state::{ChatHostEffect, ChatHostState, ChatProviderPoll};

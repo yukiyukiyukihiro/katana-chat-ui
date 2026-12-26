@@ -48,9 +48,7 @@ pub(super) fn project(event: AcpTransportEvent) -> AcpProviderProjection {
         AcpTransportEvent::Initialized { .. } => AcpProviderProjection::Connecting,
         AcpTransportEvent::SessionStarted { config_options, .. }
         | AcpTransportEvent::SessionConfigOptionsUpdated { config_options, .. } => {
-            AcpProviderProjection::Ready {
-                models: models(config_options),
-            }
+            ready(config_options)
         }
         AcpTransportEvent::SessionUpdate { update, .. } => project_update(*update),
         AcpTransportEvent::PromptCompleted { .. } => AcpProviderProjection::Finished,
@@ -85,6 +83,12 @@ fn project_permission(
         request_id,
         context,
         options,
+    }
+}
+
+fn ready(options: Vec<AcpSessionConfig>) -> AcpProviderProjection {
+    AcpProviderProjection::Ready {
+        models: models(options),
     }
 }
 

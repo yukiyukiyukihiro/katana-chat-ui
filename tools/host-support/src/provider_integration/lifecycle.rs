@@ -3,16 +3,18 @@ use katana_chat_ui::{VendorUiOption, VendorUiState};
 
 use super::permission;
 
-pub(crate) fn ready(
-    host: &mut ChatHostState,
-    vendor_id: &str,
-    models: &[AcpProviderModel],
-    preserve_selected_model: bool,
-) {
-    let mut vendor = vendor_state(host, vendor_id);
-    apply_models(&mut vendor, models, preserve_selected_model);
-    host.session.set_vendor_ui_state(vendor);
-    host.session.set_provider_configured(vendor_id);
+impl ChatHostState {
+    pub(crate) fn provider_ready(
+        &mut self,
+        vendor_id: &str,
+        models: &[AcpProviderModel],
+        preserve_selected_model: bool,
+    ) {
+        let mut vendor = vendor_state(self, vendor_id);
+        apply_models(&mut vendor, models, preserve_selected_model);
+        self.session.set_vendor_ui_state(vendor);
+        self.session.set_provider_configured(vendor_id);
+    }
 }
 
 pub(super) fn connecting(host: &mut ChatHostState) {
@@ -54,7 +56,7 @@ pub(super) fn config_rejected(
     host: &mut ChatHostState,
     message: String,
 ) -> Result<(), ChatHostError> {
-    // 同じpollで先に確定した設定を、拒否の報告で保存し損ねないようにする。
+    /* WHY: 同じpollで先に確定した設定を、拒否の報告で保存し損ねないようにする。 */
     host.persist()?;
     Err(ChatHostError::Provider(format!(
         "ACP session configuration rejected: {message}"

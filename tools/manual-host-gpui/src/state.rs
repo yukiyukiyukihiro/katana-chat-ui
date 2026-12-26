@@ -5,6 +5,8 @@ use crate::trace::TraceWriter;
 
 mod synchronization;
 
+const POLL_BATCH_SIZE: usize = 32;
+
 pub struct ManualGpuiState {
     worker: ManagedChatHost,
     surface: ChatUiSurface,
@@ -43,7 +45,7 @@ impl ManualGpuiState {
 
     pub fn poll(&mut self) -> Result<bool, String> {
         let mut changed = false;
-        for _ in 0..32 {
+        for _ in 0..POLL_BATCH_SIZE {
             let Some(update) = self.worker.try_recv().map_err(|error| error.to_string())? else {
                 break;
             };

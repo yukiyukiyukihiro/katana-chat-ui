@@ -2,7 +2,7 @@ use crate::raster_view::GpuiKucView;
 use gpui::{Context, MouseMoveEvent, MouseUpEvent, Window};
 use katana_chat_ui::kuc::ChatUiRuntimeInput;
 
-pub(crate) fn drag(
+pub(in crate::raster_view) fn drag(
     view: &mut GpuiKucView,
     event: &MouseMoveEvent,
     window: &mut Window,
@@ -21,7 +21,7 @@ pub(crate) fn drag(
     );
 }
 
-pub(crate) fn release(
+pub(in crate::raster_view) fn release(
     view: &mut GpuiKucView,
     _: &MouseUpEvent,
     window: &mut Window,

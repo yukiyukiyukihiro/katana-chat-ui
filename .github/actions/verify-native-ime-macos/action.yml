@@ -11,19 +11,21 @@ runs:
         "$RUNNER_TEMP/kcu-ime/ocr-tests" --result="$RUNNER_TEMP/kcu-ime/ocr-test-result.json"
         swiftc scripts/manual-ui/ime/macos-ime-state.swift scripts/manual-ui/ime/test-macos-ime-state.swift -o "$RUNNER_TEMP/kcu-ime/commit-observer-tests"
         "$RUNNER_TEMP/kcu-ime/commit-observer-tests" --result="$RUNNER_TEMP/kcu-ime/commit-observer-test-result.json"
-        swiftc scripts/manual-ui/ime/macos-native-ack.swift scripts/manual-ui/ime/test-macos-native-ack.swift -o "$RUNNER_TEMP/kcu-ime/native-ack-tests"
+        swiftc scripts/manual-ui/ime/macos-native-ack.swift scripts/manual-ui/ime/test-macos-native-ack.swift scripts/manual-ui/ime/test-macos-native-ack-cases.swift -o "$RUNNER_TEMP/kcu-ime/native-ack-tests"
         "$RUNNER_TEMP/kcu-ime/native-ack-tests" --result="$RUNNER_TEMP/kcu-ime/native-ack-test-result.json"
         swiftc scripts/manual-ui/ime/macos-native-ack.swift scripts/manual-ui/ime/macos-native-text.swift scripts/manual-ui/ime/test-macos-native-text.swift -o "$RUNNER_TEMP/kcu-ime/native-text-tests"
         "$RUNNER_TEMP/kcu-ime/native-text-tests" --result="$RUNNER_TEMP/kcu-ime/native-text-test-result.json"
         swiftc scripts/manual-ui/ime/macos-render-gate.swift scripts/manual-ui/ime/test-macos-render-gate.swift -o "$RUNNER_TEMP/kcu-ime/render-gate-tests"
         "$RUNNER_TEMP/kcu-ime/render-gate-tests" --result="$RUNNER_TEMP/kcu-ime/render-gate-test-result.json"
-        clang -Wall -Wextra -Werror -dynamiclib -fobjc-arc scripts/manual-ui/ime/macos-native-observer.m -framework AppKit -framework Foundation -o "$RUNNER_TEMP/kcu-ime/native-observer.dylib"
-        swiftc scripts/manual-ui/ime/macos-ocr.swift scripts/manual-ui/ime/macos-native-ack.swift scripts/manual-ui/ime/macos-native-text.swift scripts/manual-ui/ime/macos-render-gate.swift scripts/manual-ui/ime/macos-input-menu.swift scripts/manual-ui/ime/macos-probe.swift -o "$RUNNER_TEMP/kcu-ime/probe"
+        clang -Wall -Wextra -Werror -dynamiclib -fobjc-arc scripts/manual-ui/ime/macos-native-observer.m scripts/manual-ui/ime/native-observer-text-client.m scripts/manual-ui/ime/native-observer-lifecycle.m scripts/manual-ui/ime/native-observer-events.m -framework AppKit -framework Foundation -o "$RUNNER_TEMP/kcu-ime/native-observer.dylib"
+        swiftc scripts/manual-ui/ime/macos-ocr.swift scripts/manual-ui/ime/macos-native-ack.swift scripts/manual-ui/ime/macos-native-text.swift scripts/manual-ui/ime/macos-render-gate.swift scripts/manual-ui/ime/macos-input-menu.swift scripts/manual-ui/ime/input-menu-select.swift scripts/manual-ui/ime/macos-probe.swift scripts/manual-ui/ime/probe-lifecycle.swift scripts/manual-ui/ime/probe-native.swift scripts/manual-ui/ime/probe-input-window.swift scripts/manual-ui/ime/probe-input-events.swift scripts/manual-ui/ime/probe-render.swift scripts/manual-ui/ime/probe-phase.swift scripts/manual-ui/ime/probe-trace.swift scripts/manual-ui/ime/probe-entry.swift -o "$RUNNER_TEMP/kcu-ime/probe"
     - name: Check runner permissions before building
       shell: bash
       run: '"$RUNNER_TEMP/kcu-ime/probe" --preflight "$RUNNER_TEMP/kcu-ime/preflight.json"'
-    - uses: dtolnay/rust-toolchain@1.100.1
-    - uses: Swatinem/rust-cache@v2
+    - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+      with:
+        toolchain: 1.100.1
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         cache-on-failure: true
     - name: Build actual native hosts
@@ -35,7 +37,7 @@ runs:
         for host in egui floem gpui; do
           cargo build --locked --manifest-path "tools/manual-host-$host/Cargo.toml"
         done
-        swiftc -parse-as-library scripts/manual-ui/ime/macos-ime-state.swift scripts/manual-ui/ime/macos-reference.swift -o "$GITHUB_WORKSPACE/target/debug/manual-host-appkit"
+        swiftc -parse-as-library scripts/manual-ui/ime/macos-ime-state.swift scripts/manual-ui/ime/macos-reference-trace.swift scripts/manual-ui/ime/macos-reference-view.swift scripts/manual-ui/ime/macos-reference.swift -o "$GITHUB_WORKSPACE/target/debug/manual-host-appkit"
         shasum -a 256 "$GITHUB_WORKSPACE/target/debug/manual-host-egui" "$GITHUB_WORKSPACE/target/debug/manual-host-floem" "$GITHUB_WORKSPACE/target/debug/manual-host-gpui" > "$RUNNER_TEMP/kcu-ime/native-host-binary-sha256.txt"
         cargo tree --locked --manifest-path tools/manual-host-floem/Cargo.toml --edges features --invert floem > "$RUNNER_TEMP/kcu-ime/floem-selected-feature-tree.txt"
     - name: Exercise real Japanese IME in each host
@@ -69,7 +71,7 @@ runs:
         全体受入とReady for reviewへの昇格前に、agentが原phase PNGを確認し、このsourceに対する受入結果を記録する。
         この診断はrepository読取権限だけを使い、結果にかかわらず公開admission・publishへ進まない。既定rendererの失敗は比較条件の成功で置き換えない。
         MARKDOWN
-    - uses: actions/upload-artifact@v7
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:
         name: native-ime-macos-${{ github.sha }}

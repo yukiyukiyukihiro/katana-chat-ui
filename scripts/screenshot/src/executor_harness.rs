@@ -10,7 +10,7 @@ const WARMUP_FRAMES: usize = 10;
 const PIXELS_PER_POINT: f32 = 2.0;
 const HEADLESS_MAX_TEXTURE_SIDE: usize = 4096;
 
-pub fn run(request: &Request, output_dir: &Path) -> Result<()> {
+pub(super) fn run(request: &Request, output_dir: &Path) -> Result<()> {
     validate_texture_capacity(request)?;
     let surface = fixture::surface(&request.scenario)?;
     let mut harness = Harness::builder()
@@ -89,7 +89,7 @@ impl ScreenshotApp {
 
 impl eframe::App for ScreenshotApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        // Harness の初回描画は build_eframe 内で走るため、そのフレームにも上限を渡す。
+        /* WHY: Harness の初回描画は build_eframe 内で走るため、そのフレームにも上限を渡す。 */
         ui.ctx().input_mut(|input| {
             input.max_texture_side = HEADLESS_MAX_TEXTURE_SIDE;
         });

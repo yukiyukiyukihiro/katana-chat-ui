@@ -1,7 +1,7 @@
 use katana_chat_ui::{AgentActivityKind, ChatAgentEvent};
 
 use crate::{
-    AcpProviderModel, ChatHostError, ChatHostState, KatanAgentOllamaEvent, from_ai_response,
+    AcpProviderModel, ChatHostError, ChatHostState, KatanAgentOllamaEvent, MarkdownOutput,
 };
 
 use super::{
@@ -146,7 +146,7 @@ impl ProviderManager {
         request: &katana_acp_client::AiRequest,
         response: &str,
     ) -> Result<(), ChatHostError> {
-        match from_ai_response(request, response) {
+        match MarkdownOutput::from_ai_response(request, response) {
             Ok(Some(kind)) => host
                 .session_mut()
                 .apply_agent_event(ChatAgentEvent::Output { kind })?,
@@ -186,17 +186,4 @@ fn model_options(models: Vec<crate::KatanAgentOllamaModel>) -> Vec<AcpProviderMo
 }
 
 #[cfg(test)]
-mod tests {
-    use super::model_options;
-    use crate::KatanAgentOllamaModel;
-
-    #[test]
-    fn direct_catalog_models_do_not_select_a_model_implicitly() {
-        let models = model_options(vec![KatanAgentOllamaModel {
-            id: "llama3".into(),
-            name: "Llama 3".into(),
-        }]);
-        assert_eq!(models[0].id, "llama3");
-        assert!(!models[0].selected);
-    }
-}
+mod tests;
