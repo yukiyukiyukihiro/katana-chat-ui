@@ -7,3 +7,6 @@ pub use transport::{
     AcpSessionConfig, AcpSessionConfigCategory, AcpStdioTransport, AcpStdioTransportConfig,
     AcpTransportEvent,
 };
+
+#[cfg(feature = "acp-v2-preview")]
+pub use transport::preview;

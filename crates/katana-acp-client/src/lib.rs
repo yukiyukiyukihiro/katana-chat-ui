@@ -7,6 +7,7 @@
 //! provider without per-vendor UI code.
 //!
 //! `protocol` provides ACP v1 stdio sessions with negotiated capabilities.
+//! Enable `acp-v2-preview` to use `protocol::preview` for ACP v2 text sessions.
 //! `ollama` provides a direct HTTP provider for local models.
 
 pub mod ollama;

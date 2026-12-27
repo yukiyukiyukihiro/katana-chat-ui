@@ -1,0 +1,147 @@
+{
+  "upstream_release": {
+    "url": "https://crates.io/crates/async-trait/0.1.95",
+    "version": "0.1.95"
+  },
+  "api_migration_note": "公開候補の検査時に追加で公開された async-trait 0.1.95 を 7 構成で同期。マクロの依存先と KCU の API は変更なし。公開用の ACP v2 Preview 機能は #55 で検証。",
+  "verification": {
+    "strict_quality_gate": "just release-verify",
+    "commands": [
+      "just update-safe",
+      "just source-length-check",
+      "just fmt-check",
+      "just lint",
+      "just ast-lint",
+      "just unit-test",
+      "just release-verify"
+    ]
+  },
+  "scopes": [
+    {
+      "manifest": "Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "a26125efef9249eae2aeaa597a3b540be61441fd0fff6d4e700821f8208a3375",
+      "lock_sha256": "c2e395949533c909a986372c498184cc3659c601173a01f49df32b1645158067",
+      "changed_files": [
+        "Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a",
+          "to": "0.1.95#1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+        }
+      ],
+      "transitive_changes": []
+    },
+    {
+      "manifest": "scripts/screenshot/Cargo.toml",
+      "lockfile": "scripts/screenshot/Cargo.lock",
+      "manifest_sha256": "0ba26f5d621c6d3f8c710ed98c8ffdaff892d68a286e9376b41c499bcf3b835f",
+      "lock_sha256": "e6ab865ce700c7d86e0f905f314111dd9d3b4ec5cc628252441cc67ef03ce8da",
+      "changed_files": [
+        "scripts/screenshot/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a",
+          "to": "0.1.95#1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/e2e-host-app/Cargo.toml",
+      "lockfile": "tools/e2e-host-app/Cargo.lock",
+      "manifest_sha256": "34372a86857d480fd145ea140c01f4b4b9697f62c6f2dc1ecaa0e87ab8ba4824",
+      "lock_sha256": "428fa61f4af8fa731ab5807e4185bada5c1102c41bd579d965954aaea9cb22c2",
+      "changed_files": [
+        "tools/e2e-host-app/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a",
+          "to": "0.1.95#1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/host-support/Cargo.toml",
+      "lockfile": "tools/host-support/Cargo.lock",
+      "manifest_sha256": "6db27af77d1258f0c4e96b2c0165c3e8b6a2c2bbf67fa1976b49c946162405d7",
+      "lock_sha256": "a968a6abeec4560a13eeb143a588ff54fb5a9c0ed57d41cb4d6e1b2556f9f736",
+      "changed_files": [
+        "tools/host-support/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a",
+          "to": "0.1.95#1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-egui/Cargo.toml",
+      "lockfile": "tools/manual-host-egui/Cargo.lock",
+      "manifest_sha256": "3f1fc0b1fa86c1acadeab00d94851d1c0c73f0e9dbf55e8fdfe27651dd304209",
+      "lock_sha256": "22d33cd101224892ba42fd5e4b6b6852e403e3291f999838d1e5c9945646e0b1",
+      "changed_files": [
+        "tools/manual-host-egui/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a",
+          "to": "0.1.95#1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-floem/Cargo.toml",
+      "lockfile": "tools/manual-host-floem/Cargo.lock",
+      "manifest_sha256": "3c0253ed1d401153e7be22ae8f3d869fcfa1cbcbb2f2396db03260950740f776",
+      "lock_sha256": "94331119c28b7944ce9f3209bb533fcec9a107c06d3dd18dad7e019a3ecbd5fd",
+      "changed_files": [
+        "tools/manual-host-floem/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a",
+          "to": "0.1.95#1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-gpui/Cargo.toml",
+      "lockfile": "tools/manual-host-gpui/Cargo.lock",
+      "manifest_sha256": "e00edeaae867492fc1f0ce2cae4d051d175d7f4730068084ac856b6506a8da8e",
+      "lock_sha256": "4ee5177d5f8f27c328e57e5c5264f8f7b3bd55eca985109a474645da2ca1c046",
+      "changed_files": [
+        "tools/manual-host-gpui/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "async-trait",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.94#194a8d183835329f39147f88da0e3c5ef20ede9034be0354e340b6fdd8ec539a",
+          "to": "0.1.95#1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
+        }
+      ]
+    }
+  ]
+}
