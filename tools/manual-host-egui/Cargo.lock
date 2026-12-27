@@ -1343,9 +1343,9 @@ dependencies = [
 
 [[package]]
 name = "error-code"
-version = "3.4.0"
+version = "3.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7"
+checksum = "95ed5e28ad74ffc073f621053b6e5e3e71a105add6990d4a060a455a52a53057"
 
 [[package]]
 name = "euclid"
@@ -2559,9 +2559,9 @@ dependencies = [
 
 [[package]]
 name = "katana-ui-core"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6"
+checksum = "c4f9760e340c6aec5e3e8a1c6ad93e3da4c4df9b570829d3cc943ac87dd7a993"
 dependencies = [
  "cosmic-text",
  "image",
