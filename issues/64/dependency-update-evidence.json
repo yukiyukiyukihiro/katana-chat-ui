@@ -1,0 +1,179 @@
+{
+  "upstream_release": {
+    "url": "https://crates.io/crates/katana-ui-core/0.9.1",
+    "version": "0.9.1"
+  },
+  "api_migration_note": "KCU 0.4.0 の統合後に公開された KUC 0.9.1 を全 7 構成、間接依存 error-code 3.4.1 を該当する 5 構成へ反映。公開 API と依存条件の変更なし。公開版に KUC 0.9.0 と 0.9.1 を組み合わせた利用側の型検査、3 ホスト、Storybook、実 IME を確認した。詳細は #51。",
+  "verification": {
+    "strict_quality_gate": "just release-verify",
+    "commands": [
+      "just update-safe",
+      "just source-length-check",
+      "just fmt-check",
+      "just lint",
+      "just ast-lint",
+      "just unit-test",
+      "just release-verify"
+    ]
+  },
+  "scopes": [
+    {
+      "manifest": "Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "a26125efef9249eae2aeaa597a3b540be61441fd0fff6d4e700821f8208a3375",
+      "lock_sha256": "fb878be01b93ee7508fb2c3b91c0349dbc0c6ff6a4c76aa287f861d171704918",
+      "changed_files": [
+        "Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6",
+          "to": "0.9.1#c4f9760e340c6aec5e3e8a1c6ad93e3da4c4df9b570829d3cc943ac87dd7a993"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "error-code",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.4.0#0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7",
+          "to": "3.4.1#95ed5e28ad74ffc073f621053b6e5e3e71a105add6990d4a060a455a52a53057"
+        }
+      ]
+    },
+    {
+      "manifest": "scripts/screenshot/Cargo.toml",
+      "lockfile": "scripts/screenshot/Cargo.lock",
+      "manifest_sha256": "0ba26f5d621c6d3f8c710ed98c8ffdaff892d68a286e9376b41c499bcf3b835f",
+      "lock_sha256": "b2ff0f299bb50c3e25b6678949b2f8872ad41cc7dcfcf1fc7cf723297cf938dd",
+      "changed_files": [
+        "scripts/screenshot/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "error-code",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.4.0#0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7",
+          "to": "3.4.1#95ed5e28ad74ffc073f621053b6e5e3e71a105add6990d4a060a455a52a53057"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6",
+          "to": "0.9.1#c4f9760e340c6aec5e3e8a1c6ad93e3da4c4df9b570829d3cc943ac87dd7a993"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/e2e-host-app/Cargo.toml",
+      "lockfile": "tools/e2e-host-app/Cargo.lock",
+      "manifest_sha256": "34372a86857d480fd145ea140c01f4b4b9697f62c6f2dc1ecaa0e87ab8ba4824",
+      "lock_sha256": "53a0970bcfc319218bf4d6efe1a651ad4184225e808663820f9650a31734eb8f",
+      "changed_files": [
+        "tools/e2e-host-app/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6",
+          "to": "0.9.1#c4f9760e340c6aec5e3e8a1c6ad93e3da4c4df9b570829d3cc943ac87dd7a993"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "error-code",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.4.0#0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7",
+          "to": "3.4.1#95ed5e28ad74ffc073f621053b6e5e3e71a105add6990d4a060a455a52a53057"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/host-support/Cargo.toml",
+      "lockfile": "tools/host-support/Cargo.lock",
+      "manifest_sha256": "6db27af77d1258f0c4e96b2c0165c3e8b6a2c2bbf67fa1976b49c946162405d7",
+      "lock_sha256": "a2c694f1f43a8fab46375e50c1db8aaef797d16679dfeb54831b05c9f4fee7bb",
+      "changed_files": [
+        "tools/host-support/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6",
+          "to": "0.9.1#c4f9760e340c6aec5e3e8a1c6ad93e3da4c4df9b570829d3cc943ac87dd7a993"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-egui/Cargo.toml",
+      "lockfile": "tools/manual-host-egui/Cargo.lock",
+      "manifest_sha256": "3f1fc0b1fa86c1acadeab00d94851d1c0c73f0e9dbf55e8fdfe27651dd304209",
+      "lock_sha256": "ce75e563d568f36eb2c26326c53bf0b3bff1ce797e918d76f99d0cffb846ad40",
+      "changed_files": [
+        "tools/manual-host-egui/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "error-code",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.4.0#0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7",
+          "to": "3.4.1#95ed5e28ad74ffc073f621053b6e5e3e71a105add6990d4a060a455a52a53057"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6",
+          "to": "0.9.1#c4f9760e340c6aec5e3e8a1c6ad93e3da4c4df9b570829d3cc943ac87dd7a993"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-floem/Cargo.toml",
+      "lockfile": "tools/manual-host-floem/Cargo.lock",
+      "manifest_sha256": "3c0253ed1d401153e7be22ae8f3d869fcfa1cbcbb2f2396db03260950740f776",
+      "lock_sha256": "91a52f90f8937cf33298bcfe76d05a0b08ba13b639a8da831cc5f9572ff412c9",
+      "changed_files": [
+        "tools/manual-host-floem/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "error-code",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "3.4.0#0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7",
+          "to": "3.4.1#95ed5e28ad74ffc073f621053b6e5e3e71a105add6990d4a060a455a52a53057"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6",
+          "to": "0.9.1#c4f9760e340c6aec5e3e8a1c6ad93e3da4c4df9b570829d3cc943ac87dd7a993"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-gpui/Cargo.toml",
+      "lockfile": "tools/manual-host-gpui/Cargo.lock",
+      "manifest_sha256": "e00edeaae867492fc1f0ce2cae4d051d175d7f4730068084ac856b6506a8da8e",
+      "lock_sha256": "e63db53da1bde902fedcc12ecbde20d1231c80868b1dde2a1511f715b40ca421",
+      "changed_files": [
+        "tools/manual-host-gpui/Cargo.lock"
+      ],
+      "direct_changes": [],
+      "transitive_changes": [
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.0#78c64200386432c34f7f7bfb5aa9e80d301bd0af3a15d6878297ba818512f9a6",
+          "to": "0.9.1#c4f9760e340c6aec5e3e8a1c6ad93e3da4c4df9b570829d3cc943ac87dd7a993"
+        }
+      ]
+    }
+  ]
+}
