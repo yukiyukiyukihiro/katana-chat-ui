@@ -29,12 +29,14 @@ def main():
     offline = measure(dest, True)
     cold = measure(temp / 'empty-home', False)
     warm = measure(dest, True)
-    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as report:
-        print(f'### {platform.system()} {platform.machine()} — {count} crates', file=report)
-        print(f'Image {archive.stat().st_size} bytes, transfer {download:.2f}s, '
+    timing = (f'Image {archive.stat().st_size} bytes, transfer {download:.2f}s, '
               f'restore {restore:.2f}s, offline fetch {offline:.2f}s, '
               f'total {download + restore + offline:.2f}s. '
-              f'Cold fetch {cold:.2f}s, warm fetch {warm:.2f}s.', file=report)
+              f'Cold fetch {cold:.2f}s, warm fetch {warm:.2f}s.')
+    print(timing)
+    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as report:
+        print(f'### {platform.system()} {platform.machine()} — {count} crates', file=report)
+        print(timing, file=report)
 
 
 if __name__ == '__main__':

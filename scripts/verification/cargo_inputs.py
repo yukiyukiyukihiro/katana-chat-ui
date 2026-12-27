@@ -11,7 +11,13 @@ import urllib.request
 
 
 REGISTRY = 'registry+https://github.com/rust-lang/crates.io-index'
-GIT = {'https://github.com/lapce/floem', 'https://github.com/HiroyukiFuruno/KatanA.git'}
+GIT = {
+    'https://github.com/lapce/floem',
+    'https://github.com/lapce/vger-rs',
+    'https://github.com/lapce/winit',
+    'https://github.com/jrmoulton/understory',
+    'https://github.com/HiroyukiFuruno/KatanA.git',
+}
 
 
 def sha(path):
@@ -29,9 +35,11 @@ def inventory(locks):
             if source.startswith('git+'):
                 url, _, commit = source[4:].partition('?rev=')
                 rev, _, resolved = commit.partition('#')
-                if url not in GIT or not re.fullmatch('[a-f0-9]{40}', rev) or rev != resolved:
+                # revは短縮形でも、取得と検証にはlockの完全なコミットIDだけを使う。
+                if (url not in GIT or not re.fullmatch('[a-f0-9]{12,40}', rev)
+                        or not re.fullmatch('[a-f0-9]{40}', resolved) or not resolved.startswith(rev)):
                     raise ValueError('only reviewed public Git revisions can be shared')
-                commits.add((url, rev))
+                commits.add((url, resolved))
                 continue
             name, version, checksum = row['name'], row['version'], row['checksum']
             if (source != REGISTRY or not re.fullmatch('[A-Za-z0-9_-]+', name)

@@ -57,6 +57,21 @@ version = "0.1.0"
         with self.assertRaises(ValueError):
             git_source(self.home, 'katana')
 
+    def test_short_revision_must_match_the_full_locked_commit(self):
+        url = 'https://github.com/jrmoulton/understory'
+        commit = '2c2abb8c4bd9bcca1168e51cbc614d8cfd2d3910'
+        other = self.root / 'git.lock'
+        for requested, resolved, expected in ((commit[:12], commit, True), (commit, commit, True),
+                                              ('a' * 12, commit, False), (commit[:12], commit[:12], False),
+                                              ('master', commit, False)):
+            source = f'git+{url}?rev={requested}#{resolved}'
+            other.write_text(f'[[package]]\nsource = "{source}"\n')
+            if expected:
+                self.assertEqual(inventory([self.lock, other])[1], {(url, commit)})
+            else:
+                with self.assertRaises(ValueError):
+                    inventory([self.lock, other])
+
     def test_portable_layer_restores_only_local_lock(self):
         layer = tar([(self.cache + self.key, b'archive'), (self.cache + 'other-4.crate', b'other')])
         file = self.root / 'inputs.tar'

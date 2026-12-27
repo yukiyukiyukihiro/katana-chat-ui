@@ -42,13 +42,15 @@ def fetch(manifest, home, scratch, offline=False):
 
 def prepare(scratch, seed):
     home = scratch / 'cargo'
-    hashes, locks, builds = {}, [], []
+    hashes, commits_by_repo, locks, builds = {}, {}, [], []
     for name in ('katana-chat-ui', *PROJECTS):
         root = ROOT if name == 'katana-chat-ui' else scratch / name
         if root != ROOT:
             url = f'https://github.com/yukiyukiyukihiro/{name}.git'
             subprocess.run(['git', 'clone', '--depth=1', '--no-tags', url, root], check=True)
         paths = project(root)
+        commits_by_repo[name] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+        print(f'{name} {commits_by_repo[name]} ({len(paths)} locks)', flush=True)
         inventory(paths)
         hashes[name] = {str(p.relative_to(root)): sha(p) for p in paths}
         locks.extend(paths)
@@ -58,7 +60,7 @@ def prepare(scratch, seed):
         fetch(manifest, home, scratch)
     collect(home, seed, crates)
     git_objects(home, seed, commits)
-    report = dict(locks=hashes, archives=len(crates), git_revisions=sorted(commits),
+    report = dict(locks=hashes, projects=commits_by_repo, archives=len(crates), git_revisions=sorted(commits),
                   manifests=len(builds), bytes=sum(p.stat().st_size for p in seed.rglob('*') if p.is_file()))
     check = scratch / 'check'
     # 展開済みソースを二重に保持しない。新しいCargo homeで配布対象だけを検査する。
