@@ -13,6 +13,7 @@ from unittest.mock import patch
 from scripts.verification.records import digest, source_identity
 from scripts.verification.test_support import CheckoutCase
 from scripts.hooks import mac_ui, mac_receipt
+from scripts.hooks.native_receipt_fixture import native_rows
 
 
 class ToolchainTests(TestCase):
@@ -74,8 +75,9 @@ class ReceiptTests(CheckoutCase):
         (mac_ui.EXAMPLES / 'chat.json').write_text(json.dumps(request))
         row = dict(original='/target/harness-screenshots/chat.png', saved=str(self.image),
                    sha256=digest(self.image))
-        (self.folder / 'target-evidence.json').write_text(json.dumps([row]))
         source = source_identity(self.root)
+        rows = [row, *native_rows(self, source)]
+        (self.folder / 'target-evidence.json').write_text(json.dumps(rows))
         command = ['just', 'VERSION=0.3.1', '_release-verify']
         phase = dict(argv=command, exit=0, signals=[], descendants_active=False)
         self.run = dict(schema='kcu-verification-run-v1', state='finished', root=str(self.root),
@@ -104,13 +106,13 @@ class ReceiptTests(CheckoutCase):
             (self.comment, dict(self.pr, state='closed'), False)
         ]:
             with patch.object(mac_ui, 'api', side_effect=[[self.comment], live, [last]]):
-                self.assertEqual(mac_ui.reusable(self.event), expected)
+                self.assertEqual(mac_ui.classify(self.event), 'both' if expected else 'execute')
 
     def test_missing_superseded_untrusted_or_modified(self):
         for comments in ([], [dict(self.comment, user=dict(id=22))],
                           [self.comment, dict(self.comment, id=45, body=mac_ui.MARKER + '{}')]):
             with patch.object(mac_ui, 'api', return_value=comments):
-                self.assertFalse(mac_ui.reusable(self.event))
+                self.assertEqual(mac_ui.classify(self.event), 'execute')
         for change in (dict(updated_at='edited'), dict(user=dict(id=12, type='Bot')),
                        dict(body=self.body.replace('{"arch"', '{"pr":14,"arch"'))):
             self.assertFalse(mac_ui.valid(dict(self.comment, **change), 12, self.expected, time.time()))
@@ -124,10 +126,10 @@ class ReceiptTests(CheckoutCase):
                            ({'body': self.body + ' '}, False)]:
             with self.subTest(change=change), patch.object(
                     mac_ui, 'api', side_effect=[[listed], self.pr, [dict(refreshed, **change)]]):
-                self.assertEqual(mac_ui.reusable(self.event), ok)
+                self.assertEqual(mac_ui.classify(self.event), 'both' if ok else 'execute')
         for last in ([], [listed, dict(listed, id=45, body=mac_ui.MARKER + '{}')]):
             with patch.object(mac_ui, 'api', side_effect=[[listed], self.pr, last]):
-                self.assertFalse(mac_ui.reusable(self.event))
+                self.assertEqual(mac_ui.classify(self.event), 'execute')
 
     def test_scope_revision_result_and_age_are_mandatory(self):
         data = json.loads(self.body[len(mac_ui.MARKER):])
@@ -146,6 +148,32 @@ class ReceiptTests(CheckoutCase):
             mac_receipt.prepare(self.folder, 14, self.pr)
         with patch.object(mac_ui, 'EXAMPLES', self.folder / 'empty'):
             self.assertFalse(mac_ui.valid(self.comment, 12, self.expected, time.time()))
+
+    def test_native_requires_linux_receipt_and_all_fifteen_hashes(self):
+        with patch.object(mac_ui, 'api', side_effect=[[self.comment], self.pr, [self.comment]]):
+            self.assertEqual(mac_ui.classify(self.event), 'both')
+        data = json.loads(self.body[len(mac_ui.MARKER):])
+        native = data.pop('native')
+        partial = dict(native['images'])
+        partial.pop('empty-chat/gpui')
+        for value in (None, dict(native, os='Darwin'), dict(native, arch='amd64'),
+                      dict(native, images=partial), dict(native, image_id='latest')):
+            receipt = dict(data, native=value) if value else data
+            comment = dict(self.comment, body=mac_ui.MARKER + json.dumps(receipt))
+            self.assertTrue(mac_ui.valid(comment, 12, self.expected, time.time()))
+            self.assertFalse(mac_ui.valid(comment, 12, self.expected, time.time(), native=True))
+            with patch.object(mac_ui, 'api', side_effect=[[comment], self.pr, [comment]]):
+                self.assertEqual(mac_ui.classify(self.event), 'verified')
+
+    def test_native_rejects_old_cohort_and_modified_saved_image(self):
+        inventory = self.folder / 'target-evidence.json'
+        rows = json.loads(inventory.read_bytes())
+        with self.assertRaises(ValueError):
+            mac_receipt.native_receipt(dict(self.run, run_id='777-8'), rows)
+        image = self.folder / 'native/tall-chat/egui/native-egui.png'
+        image.write_bytes(b'changed')
+        with self.assertRaises(ValueError):
+            mac_receipt.prepare(self.folder, 14, self.pr)
 
     def test_cannot_submit_changed_logs_failed_or_interrupted_commands(self):
         self.log.write_text('modified')

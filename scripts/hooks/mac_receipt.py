@@ -9,6 +9,7 @@ import time
 
 from scripts.verification.records import digest, save_json, source_identity
 from .mac_ui import AGE, MARKER, REPO, api, baselines, expected_payload, git
+from .native_receipt import native_receipt
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -31,7 +32,8 @@ def verify_run(folder, root):
 
 
 def hashes(folder, major):
-    target = Path(json.loads((folder / 'run.json').read_bytes())['target']['path'])
+    run = json.loads((folder / 'run.json').read_bytes())
+    target = Path(run['target']['path'])
     rows = json.loads((folder / 'target-evidence.json').read_bytes())
     images = {}
     for row in rows:
@@ -45,7 +47,7 @@ def hashes(folder, major):
     if images != baselines(major):
         raise ValueError('screenshot set differs from macOS references')
     return dict(log_sha256=digest(folder / 'phase-0.log'), run_sha256=digest(folder / 'run.json'),
-                macos_major=major, images=images)
+                macos_major=major, images=images, native=native_receipt(run, rows))
 
 
 def record(folder, root):

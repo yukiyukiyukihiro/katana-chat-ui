@@ -51,7 +51,7 @@ class RunTests(CheckoutCase):
         code, receipt, output = self.run_command(
             'import os,pathlib; p=pathlib.Path(os.environ["CARGO_TARGET_DIR"]); '
             '(p/"result.profraw").write_bytes(b"profile"); print("finished")')
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 0, receipt)
         self.assertEqual(receipt['state'], 'finished')
         self.assertEqual(receipt['cleanup'], 'owned-target-removed')
         self.assertFalse(Path(receipt['target']['path']).exists())

@@ -75,7 +75,7 @@ def execute(mode, output):
     lifecycle.mkdir()
     before = {'identity': source_identity(ROOT), 'files': snapshot(ROOT)}
     state = {'schema': 'kcu-matrix-lifecycle-v1', 'mode': mode, 'source_before': before,
-             'cohort': cohort, 'phases': []}
+             'cohort': cohort, 'phases': [], 'verification_id': os.getenv('KCU_VERIFY_RUN_ID')}
     save_json(lifecycle/'started.json', {'source': before, 'mode': mode})
     exported = False
     export_attempted = False
