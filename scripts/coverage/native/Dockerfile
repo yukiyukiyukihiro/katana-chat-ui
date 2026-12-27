@@ -25,6 +25,7 @@ RUN set -eu; for tool in python3 Xvfb dbus-run-session dbus-monitor ibus-daemon 
     test -x /usr/lib/ibus-mozc/ibus-engine-mozc
 RUN mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix \
     && useradd --create-home --uid 10002 kcu-coverage
+RUN install -d -m 0700 -o 10002 -g 10002 /var/cache/katana-rust
 ENV LIBGL_ALWAYS_SOFTWARE=1
 ENV RUSTUP_TOOLCHAIN=1.100.1 CARGO_HOME=/cov-cargo CARGO_TARGET_DIR=/cov-target \
     CARGO_BUILD_JOBS=2 CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0 \

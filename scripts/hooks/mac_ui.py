@@ -13,6 +13,7 @@ MARKER = '<!-- kcu-mac-ui-v1 -->\n'
 SCOPE = ['manual-ui-check', 'storybook-check', 'host-e2e', 'harness-screenshot-check']
 AGE = 24 * 60 * 60
 EXAMPLES = Path('scripts/screenshot/examples')
+NATIVE = Path('scripts/screenshot/linux/baselines/aarch64.json')
 
 
 def api(path):
@@ -53,7 +54,34 @@ def baselines(major):
     return images
 
 
-def valid(comment, owner, expected, now):
+def native_baselines():
+    data = json.loads(NATIVE.read_bytes(), object_pairs_hook=unique)
+    scenarios = data['scenarios']
+    required = {s + '-chat' for s in ('empty', 'standard', 'thinking', 'narrow', 'tall')}
+    if data['architecture'] != 'aarch64' or set(scenarios) != required:
+        raise ValueError('incomplete Linux scenarios')
+    images = {}
+    for name, case in scenarios.items():
+        size = [case['viewport'][k] for k in ('width', 'height')]
+        if set(case['sha256']) != {'egui', 'floem', 'gpui'} or not all(type(v) is int and v > 0 for v in size):
+            raise ValueError('invalid Linux hosts or viewport')
+        for host, sha in case['sha256'].items():
+            if not re.fullmatch('[0-9a-f]{64}', sha):
+                raise ValueError('invalid Linux image reference')
+            images[name + '/' + host] = dict(dimensions=size, sha256=sha)
+    return images
+
+
+def valid_native(data):
+    return (isinstance(data, dict)
+            and set(data) == {'os', 'arch', 'image_id', 'run_sha256', 'images'}
+            and data['os'] == 'linux' and data['arch'] == 'arm64'
+            and re.fullmatch('sha256:[0-9a-f]{64}', data['image_id'])
+            and re.fullmatch('[0-9a-f]{64}', data['run_sha256'])
+            and data['images'] == native_baselines())
+
+
+def valid(comment, owner, expected, now, native=False):
     try:
         body = comment['body']
         if (comment['user']['id'] != owner or comment['user']['type'] != 'User'
@@ -68,7 +96,9 @@ def valid(comment, owner, expected, now):
         run = data.pop('run_sha256')
         images = data.pop('images')
         major = data.pop('macos_major')
+        linux = data.pop('native', None)
         return (type(completed) is int and now - AGE <= completed <= submitted.timestamp() <= now
+                and (not native or valid_native(linux))
                 and all(re.fullmatch('[0-9a-f]{64}', value) for value in (log, run))
                 and type(data['pr']) is int and data == expected and images == baselines(major))
     except (KeyError, AttributeError, TypeError, ValueError, RecursionError):
@@ -89,7 +119,7 @@ def latest(number, owner):
     return max(matches, key=lambda row: row['id'])
 
 
-def reusable(event):
+def classify(event):
     repo = event['repository']
     number = event['number']
     pr = event['pull_request']
@@ -97,29 +127,31 @@ def reusable(event):
     if (repo['full_name'] != REPO or repo['fork'] or type(number) is not int or number < 1
             or any(pr[key]['repo']['full_name'] != REPO for key in ('head', 'base'))
             or not all(re.fullmatch('[0-9a-f]{40}', ref) for ref in (base, head))):
-        return False
+        return 'execute'
     git('merge-base', '--is-ancestor', base, head)
     tree = git('rev-parse', head + '^{tree}')
     if git('rev-parse', 'HEAD^{tree}') != tree:
-        return False
+        return 'execute'
     expected = expected_payload(number, base, head, tree)
     owner = repo['owner']['id']
     current = latest(number, owner)
     if not current or not valid(current, owner, expected, time.time()):
-        return False
+        return 'execute'
     live = api(f'pulls/{number}')
     # 投稿の同一性と有効性を再検査する。GitHub の表示用フィールドは取得ごとに異なる。
     again = latest(number, owner)
-    return (again is not None and valid(again, owner, expected, time.time())
+    if not (again is not None and valid(again, owner, expected, time.time())
             and all(again[k] == current[k] for k in ('id', 'created_at', 'updated_at', 'body'))
             and live['state'] == 'open'
-            and all(live[key]['sha'] == pr[key]['sha'] for key in ('base', 'head')))
+            and all(live[key]['sha'] == pr[key]['sha'] for key in ('base', 'head'))):
+        return 'execute'
+    return 'both' if valid(again, owner, expected, time.time(), native=True) else 'verified'
 
 
 if __name__ == '__main__':
     try:
-        confirmed = reusable(json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes()))
+        result = classify(json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes()))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:
         print('Mac evidence unavailable, running UI on macOS:', type(error).__name__, file=sys.stderr)
-        confirmed = False
-    print('verified' if confirmed else 'execute')
+        result = 'execute'
+    print(result)

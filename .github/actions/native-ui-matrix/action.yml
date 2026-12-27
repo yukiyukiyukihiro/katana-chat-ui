@@ -1,11 +1,26 @@
 name: Native UI matrix
 description: Run and publish the native UI matrix evidence
+inputs:
+  verified:
+    description: Result from the base revision validator
+    default: execute
 runs:
   using: composite
   steps:
     - uses: ./.github/actions/install-just
     - shell: bash
+      if: inputs.verified != 'verified'
       run: just harness-native-linux-matrix-check
+    - shell: bash
+      if: inputs.verified == 'verified'
+      run: |
+        echo 'Verified Linux arm64 matrix from this PR and revision (15 images)' >> "$GITHUB_STEP_SUMMARY"
+        python3 -B -m scripts.verification.space
+        python3 -B -m unittest discover -s scripts/screenshot/linux -p 'test_*.py'
+        docker build --platform linux/arm64 --file scripts/screenshot/linux/Dockerfile \
+          --tag kcu-screenshot-linux-arm64:local scripts/screenshot/linux
+        just docker-cache-check
+        just container-tls-check
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: always()
       with:

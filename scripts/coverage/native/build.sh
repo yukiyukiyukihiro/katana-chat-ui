@@ -9,8 +9,13 @@ sysroot=$(rustc --print sysroot)
 : "${KCU_COVERAGE_CANONICAL_WORKSPACE:?reviewed canonical workspace required}"
 : "${KCU_COVERAGE_CANONICAL_CARGO:?reviewed canonical cargo prefix required}"
 export RUSTFLAGS="--remap-path-prefix=/workspace=${KCU_COVERAGE_CANONICAL_WORKSPACE} --remap-path-prefix=/cov-cargo=${KCU_COVERAGE_CANONICAL_CARGO}"
+inner=${RUSTC_WRAPPER:-}
+[[ -z "$inner" || "$inner" == /tools/scripts/verification/registry-rustc.sh ]]
 cargo llvm-cov show-env --sh --target aarch64-unknown-linux-gnu --dep-coverage manual-host-floem > /artifacts/coverage-env.sh
 source /artifacts/coverage-env.sh
+# キャッシュの有無にかかわらず、先に計測対象を決定するのは cargo-llvm-cov。
+[[ $RUSTC_WRAPPER == /usr/local/bin/cargo-llvm-cov &&
+   ${__CARGO_LLVM_COV_RUSTC_WRAPPER_PRE_EXISTING:-} == "$inner" ]]
 case ",${__CARGO_LLVM_COV_RUSTC_WRAPPER_CRATE_NAMES:-}," in
   *,ui_document_extent_contracts,*) ;;
   *) echo "document extent omitted from coverage wrapper" >&2; exit 1 ;;

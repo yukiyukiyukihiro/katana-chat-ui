@@ -1,5 +1,8 @@
 """UNIT source-binding recipes for default and code-root native stages."""
+import os
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 from native_roles import FOCUS_BINARY, ROLE_NAMES, build_argv, focus_paths
 from native_stages import execution_paths, stage_argv
 
@@ -76,3 +79,39 @@ class NativeBuildJobsTests(unittest.TestCase):
             with self.subTest(role=role):
                 args = build_argv(role)
                 self.assertFalse(any(arg.startswith(('-j', '--jobs')) for arg in args))
+
+
+class NativeRegistryTests(unittest.TestCase):
+    def test_only_local_build_uses_pinned_cache(self):
+        from local_registry import local_archive, NATIVE_VOLUME, ARCHIVE_SHA
+        root = str(Path(__file__).resolve().parents[2])
+        paths = execution_paths(root, '/out', '1-1', root)
+        with patch('local_registry.archive', return_value=Path('/verified.tar.gz')):
+            self.assertIsNone(local_archive(execution_paths('/other', '/out', '1-1', root)))
+            self.assertIsNone(local_archive(execution_paths(root, '/out', '1-1')))
+            archive = local_archive(paths)
+        self.assertEqual(archive, Path('/verified.tar.gz'))
+        for stage in ('init', 'fetch', 'build', 'focus', 'probe', 'export', 'recover'):
+            regular = stage_argv(stage, paths, IMAGE, root, '/cargo', seal=SEAL, source_sha=SOURCE)
+            cached = stage_argv(stage, paths, IMAGE, root, '/cargo', archive=archive, seal=SEAL, source_sha=SOURCE)
+            if stage != 'build':
+                self.assertEqual(regular, cached)
+                continue
+            self.assertNotIn(NATIVE_VOLUME, str(regular))
+            self.assertIn('type=volume,src='+NATIVE_VOLUME+',dst=/var/cache/katana-rust', cached)
+            self.assertIn('type=bind,src=/verified.tar.gz,dst=/tmp/sccache.tar.gz,readonly', cached)
+            self.assertIn('KCU_ARCHIVE_SHA='+ARCHIVE_SHA, cached)
+            self.assertEqual(cached[cached.index('--network')+1], 'none')
+            self.assertEqual(cached[cached.index('--user')+1], '10002:10002')
+            self.assertEqual(cached[-2:], regular[-2:])
+            self.assertIn('type=volume,src='+paths['target_volume']+',dst=/cov-target', cached)
+            self.assertIn('CARGO_BUILD_JOBS=3', cached)
+
+    def test_ci_and_preconfigured_compilers_do_not_use_native_cache(self):
+        from local_registry import local_archive
+        root = str(Path(__file__).resolve().parents[2])
+        paths = execution_paths(root, '/out', '1-1', root)
+        for key in ('CI', 'GITHUB_EVENT_NAME', 'GITHUB_ACTIONS', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER'):
+            env = {'KCU_TRUSTED_LOCAL_CACHE': '1', 'KCU_SCCACHE_ARCHIVE': '/missing', key: 'true'}
+            with self.subTest(key=key), patch.dict(os.environ, env, clear=True):
+                self.assertIsNone(local_archive(paths))

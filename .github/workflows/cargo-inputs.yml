@@ -1,0 +1,64 @@
+name: Shared Cargo inputs
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['**/Cargo.lock', 'rust-toolchain.toml', 'scripts/verification/*inputs.py', 'scripts/verification/prepare_image.py', '.github/workflows/cargo-inputs.yml']
+  pull_request:
+    types: [ready_for_review, synchronize]
+    branches: [master]
+    paths: ['scripts/verification/*inputs.py', 'scripts/verification/prepare_image.py', '.github/workflows/cargo-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: 1.100.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          version: v0.39.1
+      - id: build
+        run: |
+          python3 -B -m scripts.verification.prepare_image
+          jq -r '"digest=" + .sha256' "$RUNNER_TEMP/distribution/inventory.json" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/distribution/inventory.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: katana-cargo-inputs-${{ github.sha }}
+          path: ${{ runner.temp }}/distribution
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: ${{ github.event_name == 'pull_request' && 1 || 14 }}
+  consume:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - *checkout
+      - *rust
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - shell: bash
+        run: python -c 'import time; print("START_NS=" + str(time.time_ns()))' >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: katana-cargo-inputs-${{ github.sha }}
+          path: ${{ runner.temp }}/distribution
+      - env:
+          IMAGE_SHA: ${{ needs.package.outputs.digest }}
+        run: python -B -m scripts.verification.benchmark_inputs

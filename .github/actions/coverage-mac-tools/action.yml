@@ -4,6 +4,14 @@ runs:
   using: composite
   steps:
     - uses: ./.github/actions/coverage-toolchain
+    - name: Reuse the locked Cargo registry without build outputs
+      if: hashFiles('.coverage-source/Cargo.lock') != '' && hashFiles('.coverage-source/rust-toolchain.toml') != ''
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.cargo/registry/index
+          ~/.cargo/registry/cache
+        key: kcu-mac-registry-v1-${{ hashFiles('.coverage-source/Cargo.lock', '.coverage-source/rust-toolchain.toml') }}
     - uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2.91.10
       with:
         tool: cargo-llvm-cov@0.9.4

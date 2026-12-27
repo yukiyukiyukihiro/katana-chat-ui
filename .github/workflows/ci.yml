@@ -194,3 +194,5 @@ jobs:
       - *full-checkout
       - uses: ./.github/actions/native-ui-matrix
         if: needs.validation-scope.outputs.scope == 'full'
+        with:
+          verified: ${{ needs.validation-scope.outputs.native_ui }}

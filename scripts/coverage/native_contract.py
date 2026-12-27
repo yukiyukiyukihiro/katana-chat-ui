@@ -9,6 +9,7 @@ from artifacts import check_artifact,checked_json,require
 from io_paths import io_operation
 from native_roles import ROLE_NAMES,ROLE_SPECS,FOCUS_CASES,FOCUS_BINARY,spec,role_sources,focus_paths,select_artifact,validate_metadata,validate_build_roles,metadata_argv
 from native_process_contract import (image_id, interval, normal, docker_run, validate_image_receipt, profiles)
+from local_registry import local_archive
 from native_input_contract import (validate_focus_bindings, focus_case, input_geometry, clipboard_case, storybook_cases)
 
 
@@ -117,6 +118,7 @@ def validate_four_role_contract(producer,plan,evidence,records,builds,*,io=None)
     from native_stages import execution_paths,stage_argv
     paths=checked_json(records['execution-paths.json'],io=io)
     require(paths==execution_paths(paths['workspace'],paths['output'],paths['cohort'],paths.get('code_root')),'native execution path descriptor differs')
+    archive=None
     if paths['schema']=='native-execution-paths-v2':
         source=checked_json(records['execution-source.json'],io=io)
         require(set(source)=={'schema','subject_root','source_snapshot','base_head','candidate_head','binding'}
@@ -131,6 +133,8 @@ def validate_four_role_contract(producer,plan,evidence,records,builds,*,io=None)
         captured=checked_json(plan['baseline']['capture'],io=io);mac=checked_json(captured['run'],io=io)
         origin_shape(origin,snapshot,checked_json(mac['source_modes'],io=io),plan['source_snapshot'])
         require(origin['code_root']==paths['code_root'],'native actual T code root differs')
+        if origin['kind']=='local-worktree':
+            archive=local_archive(paths)
         require('kcu_storybook' in environment['__CARGO_LLVM_COV_RUSTC_WRAPPER_CRATE_NAMES'].split(','),'storybook omitted from instrumentation')
     elif 'bootstrap-receipt.json' in records:
         bootstrap=checked_json(records['bootstrap-receipt.json'],io=io)
@@ -156,6 +160,6 @@ def validate_four_role_contract(producer,plan,evidence,records,builds,*,io=None)
         command=checked_json(records['volume-init.log.result.json' if stage=='init' else 'container-'+stage+'.log.result.json'],io=io)
         require(type(command['exit']) is int and command['exit']==0,'native stage failed')
         expected=stage_argv(stage,paths,image,plan['workspace'],contract['canonical_cargo'],
-            seal=records['focus-execution-manifest.json']['sha256'],source_sha=plan['source_snapshot']['sha256'])
+            seal=records['focus-execution-manifest.json']['sha256'],source_sha=plan['source_snapshot']['sha256'],archive=archive)
         require(command['argv']==expected,'exact native '+stage+' Docker recipe differs')
     return contract
