@@ -6,6 +6,7 @@ from execution_authority import CodeAuthority,GitAuthority,file_identity
 from io_paths import canonical_path,safe_components,IdentityIO
 
 EXTRA_CODE={'scripts/maintenance/cargo-guard','scripts/maintenance/cargo-guard.py','scripts/maintenance/init-cargo-target.py',
+    'scripts/verification/cached-matrix.sh','scripts/verification/registry-rustc.sh',
     'scripts/screenshot/linux/run-xvfb.sh','scripts/screenshot/linux/run-window-manager.sh','scripts/hooks/dispatch.py'}
 ENTRYPOINTS={'Justfile','.github/workflows/ci.yml','.github/workflows/release.yml','.github/workflows/release-preflight.yml'}
 

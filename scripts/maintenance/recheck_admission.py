@@ -18,6 +18,7 @@ from cohort_origin import create_origin
 from io_paths import IdentityIO, canonical_path, safe_components
 from native.focus_stage import prepare_focus, verify_snapshot
 from native_image import build_image
+from local_registry import local_archive
 from native_roles import RECHECK_ROLES
 from native_stages import execution_paths, focus_argv
 from execution_authority import CodeAuthority
@@ -122,9 +123,10 @@ def execute(source, out, cache_cohort=None, canonical_cargo=None):
                 'cargo_volume': cargo_volume,
             }
         stages = {}
+        archive = local_archive(paths) if cache_cohort is None else None
         for stage in ('init', 'fetch', 'build'):
             stages[stage] = run(out, 'container-' + stage,
-                admission_argv(stage, paths, image, source, canonical_cargo, cargo_volume), cwd=source)
+                admission_argv(stage, paths, image, source, canonical_cargo, cargo_volume, archive=archive), cwd=source)
         builds = json.loads((out / 'build-results.json').read_text())
         require_current_builds(builds, before)
         require(snapshot(source) == before, 'recheck source/locks changed before probe')

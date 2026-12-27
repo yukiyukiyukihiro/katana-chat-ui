@@ -4,6 +4,7 @@ import argparse
 import os
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 import sys
 
@@ -85,7 +86,8 @@ def compiler(root, out, env):
     require(all(f"{label}: {COMPILER[key]}" in text for key, label in
                 (("release", "release"), ("commit", "commit-hash"), ("llvm", "LLVM version"))),
             "Mac compiler differs from pinned matrix compiler")
-    require("cargo-llvm-cov 0.9.4" in evidence_text(records["cargo-llvm-cov"]), "cargo-llvm-cov differs")
+    required = "cargo-llvm-cov 0.9.4"
+    require(required in evidence_text(records["cargo-llvm-cov"]), f"expected {required} on PATH")
     return records
 
 
@@ -169,8 +171,15 @@ def capture(out):
 def main():
     threshold()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output")
+    mode.add_argument("--check-toolchain", action="store_true")
     args = parser.parse_args()
+    if args.check_toolchain:
+        (ROOT / "tmp").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT / "tmp") as folder:
+            compiler(ROOT, Path(folder), environment(Path(folder)))
+        return 0
     return capture(Path(args.output))
 
 

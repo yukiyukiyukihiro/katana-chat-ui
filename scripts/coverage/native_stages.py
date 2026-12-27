@@ -4,6 +4,7 @@ import re
 from artifacts import require
 from native_roles import FOCUS_BINARY
 from common import LOCKS
+from local_registry import NATIVE_VOLUME, cache_options
 
 
 def execution_paths(workspace,output,cohort,code_root=None):
@@ -50,7 +51,7 @@ def focus_argv(image,out,workspace,snapshot,seal,source_sha,code_root=None):
     return command
 
 
-def stage_argv(stage,paths,image,canonical_workspace,canonical_cargo,*,seal=None,source_sha=None):
+def stage_argv(stage,paths,image,canonical_workspace,canonical_cargo,*,seal=None,source_sha=None,archive=None):
     require(paths==execution_paths(paths['workspace'],paths['output'],paths['cohort'],paths.get('code_root')),'native execution path fields differ')
     require(stage in {'init','fetch','build','probe','focus','export','recover'},'unknown native stage')
     if stage=='focus':
@@ -79,6 +80,10 @@ def stage_argv(stage,paths,image,canonical_workspace,canonical_cargo,*,seal=None
         'export':['python3','/workspace/scripts/coverage/native/export.py'],
         'recover':['python3','/workspace/scripts/coverage/native/recover.py']}
     if 'code_root' in paths:tails={key:[value.replace('/workspace/scripts/','/tools/scripts/') for value in values] for key,values in tails.items()}
+    if stage=='build' and archive is not None:
+        require(paths.get('code_root')==paths['workspace']==canonical_workspace,'cache requires a local source and code root')
+        shared+=cache_options(archive,NATIVE_VOLUME)
+        tails['build']=['bash','/tools/scripts/verification/cached-matrix.sh',*tails['build']]
     memory,pids={'fetch':('2g','256'),'build':('4g','512'),'probe':('3g','256'),'export':('3g','256'),'recover':('2g','128')}[stage]
     return ['docker','run','--rm','--pull','never','--network','bridge' if stage=='fetch' else 'none','--cpus','3' if stage=='build' else '2',
         '--memory',memory,'--pids-limit',pids,'--user','10002:10002',*volumes,*shared,image,*tails[stage]]

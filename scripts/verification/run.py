@@ -40,7 +40,7 @@ def execute(root, plan, environment):
     target = Path(resource['path'])
     temporary = target / '.verification-tmp'
     temporary.mkdir(exist_ok=True)
-    env = dict(environment, CARGO_TARGET_DIR=str(target), TMPDIR=str(temporary))
+    env = dict(environment, CARGO_TARGET_DIR=str(target), TMPDIR=str(temporary), KCU_VERIFY_RUN_ID=run_id)
     prior_receipts = ()
     if not any(key in environment for key in ('CI', 'GITHUB_ACTIONS', 'GITHUB_EVENT_NAME')):
         prior_receipts = tuple(filter(None, environment.get('KCU_VERIFY_PRIOR_RECEIPTS', '').split(os.pathsep)))
@@ -119,6 +119,13 @@ def main(argv=None):
     if not re.fullmatch(r'v?\d+\.\d+\.\d+', args.version):
         parser.error('one stable release version is required')
     with exclusive(ROOT / 'tmp/maintenance/verification-run.lock', ROOT):
+        # ローカルのツール不一致は最初に検出し、本計測時にも同じ条件で再確認する。
+        if (sys.platform == 'darwin' and os.environ.get('GITHUB_ACTIONS') != 'true'
+                and args.kind != 'release-verify-native-linux-aarch64'):
+            check = [sys.executable, '-B', 'scripts/coverage/capture.py', '--check-toolchain']
+            code = subprocess.run(check, cwd=ROOT).returncode
+            if code:
+                return code
         return execute(ROOT, commands(args.kind, args.version), dict(os.environ))
 
 

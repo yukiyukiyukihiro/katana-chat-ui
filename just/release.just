@@ -26,7 +26,12 @@ release-verify:
     {{RTK_CMD}}python3 -B -m scripts.verification.run --kind release-verify --version {{quote(VERSION)}}
 
 [private]
-_release-verify: _release-verify-macos _release-verify-native-linux-aarch64
+_release-verify: check-macos _release-verify-platforms
+
+# 共通の事前検査を一度だけ終えてから、Mac 計測と専用 Docker の画像検査を重ねる。
+[private]
+[parallel]
+_release-verify-platforms: _release-verify-macos _release-verify-native-linux-aarch64
 
 # Verify release branch readiness before merging
 release-check:

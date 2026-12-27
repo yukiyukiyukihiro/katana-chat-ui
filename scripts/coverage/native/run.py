@@ -13,6 +13,7 @@ from io_paths import IdentityIO, io_for, io_operation, load_io
 from artifacts import artifact, save_json, require
 from native_roles import ROLE_NAMES,ROLE_SPECS,PROBE_KINDS,role_sources
 from native_contract import image_id
+from local_registry import local_archive
 from native.arguments import parse_args
 from native.evidence import producer
 from native.volumes import owned_volumes, interruptible
@@ -148,6 +149,7 @@ def run_native(args,preliminary,*,io=None):
     command(['docker','image','inspect',image],out/'image.json',io=io)
     from native_stages import execution_paths,stage_argv
     paths=execution_paths(str(subject),str(out),options.cohort_id,str(ROOT) if modern else None)
+    archive=local_archive(paths) if modern and origin['kind']=='local-worktree' else None
     save_json(logical/'execution-paths.json',paths,io=io)
     def recover():
         command(stage_argv('recover',paths,image,str(io.canonical(subject)),options.canonical_cargo),
@@ -155,7 +157,7 @@ def run_native(args,preliminary,*,io=None):
     with owned_volumes(paths,out,recover):
         command(stage_argv('init',paths,image,str(io.canonical(subject)),options.canonical_cargo),out/'volume-init.log',io=io)
         for stage in ('fetch','build'):
-            command(stage_argv(stage,paths,image,str(io.canonical(subject)),options.canonical_cargo),out/('container-'+stage+'.log'),io=io)
+            command(stage_argv(stage,paths,image,str(io.canonical(subject)),options.canonical_cargo,archive=archive),out/('container-'+stage+'.log'),io=io)
         mac=(out/'rustc-macos.txt').read_text().splitlines();linux=(out/'rustc-linux.txt').read_text().splitlines()
         keys=('commit-hash:','release:','LLVM version:')
         versions={key:[next(line for line in rows if line.startswith(key)) for rows in (mac,linux)] for key in keys}
