@@ -9,3 +9,15 @@ runs:
         path: .coverage-source
         fetch-depth: 0
         persist-credentials: false
+    - name: Provide the original source paths for LLVM
+      if: github.job == 'coverage' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        # LLVM の --sources は計測時の絶対パスで照合する。配布物から配置先を決めない。
+        set -euo pipefail
+        destination=/Users/runner/work/katana-chat-ui/katana-chat-ui/.coverage-source
+        test ! -e "$destination"
+        test ! -L "$destination"
+        sudo install -d -m 0755 -o "$(id -u)" -g "$(id -g)" "$destination"
+        cd "$GITHUB_WORKSPACE/.coverage-source"
+        git ls-files -z | rsync -a --from0 --files-from=- ./ "$destination/"

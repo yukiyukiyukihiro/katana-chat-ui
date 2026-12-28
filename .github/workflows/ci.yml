@@ -69,10 +69,8 @@ jobs:
     needs: validation-scope
     if: needs.validation-scope.outputs.scope == 'full'
     runs-on: macos-latest
-    permissions: &producer-permissions
-      contents: read
-      actions: read
-      pull-requests: read
+    permissions: &producer-permissions {contents: read, actions: read, pull-requests: read}
+    env: {CARGO_PROFILE_DEV_DEBUG: "0", CARGO_PROFILE_TEST_DEBUG: "0"}
     outputs: &producer-outputs
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
       artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
@@ -81,6 +79,7 @@ jobs:
       source_head: ${{ steps.measure.outputs.source_head }}
     steps:
       - &source-checkout
+        if: needs.validation-scope.outputs.scope == 'full'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
@@ -105,7 +104,7 @@ jobs:
           name: ${{ github.job }}-${{ steps.measure.outputs.source_head }}-run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
           path: ${{ steps.measure.outputs.bundle_directory }}
   native:
-    needs: mac-workspace-all-features
+    needs: [validation-scope, mac-workspace-all-features]
     runs-on: ubuntu-24.04-arm
     permissions: *producer-permissions
     outputs: *producer-outputs
@@ -132,20 +131,24 @@ jobs:
   coverage:
     if: always() && github.event.pull_request.draft != true
     needs: [validation-scope, mac-workspace-all-features, native, lint, ast-lint, test, ui-harness, native-ui-matrix]
-    runs-on: ${{ needs.validation-scope.outputs.scope == 'full' && 'macos-latest' || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04-arm
     permissions: *producer-permissions
     steps:
       - *scope-check
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check full job results
         if: needs.validation-scope.outputs.scope == 'full'
-        with:
-          ref: ${{ github.workflow_sha }}
-          fetch-depth: 0
-          persist-credentials: false
+        env: &prerequisites
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        shell: python3 -I {0}
+        run: |
+          import json, os
+          jobs = json.loads(os.environ["NEEDS_JSON"])
+          if len(jobs) != 8 or any(job["result"] != "success" for job in jobs.values()):
+              raise SystemExit("Incomplete CI prerequisites")
+      - *source-checkout
       - name: Require every producer and existing noncoverage gate
         if: needs.validation-scope.outputs.scope == 'full'
-        env:
-          NEEDS_JSON: ${{ toJSON(needs) }}
+        env: *prerequisites
         run: python3 -B scripts/coverage/ci_predecessors.py
       - uses: ./.github/actions/coverage-source-checkout
         if: needs.validation-scope.outputs.scope == 'full'
@@ -173,7 +176,6 @@ jobs:
     runs-on: ${{ needs.validation-scope.outputs.scope == 'full' && needs.validation-scope.outputs.mac_ui != 'verified' && 'macos-latest' || 'ubuntu-24.04' }}
     env:
       CARGO_TARGET_DIR: ${{ github.workspace }}/target
-      CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
     steps:
