@@ -13,7 +13,8 @@ from common import require,InvalidEvidence,snapshot,source_modes,head,artifact,s
 from io_paths import canonical_path,safe_components,IdentityIO
 from execution_authority import GitAuthority,CodeAuthority
 from cohort_origin import create_origin
-from chain_context import ChainClient,runtime,needs_file,coherent
+from chain_context import ChainClient,runtime,needs_file,coherent,attempt_jobs
+from ci_predecessors import check_parallel
 from chain_artifacts import metadata,discover,fetch_data,packet,unchanged
 from chain_native import install_mac,run_native
 from chain_package import package
@@ -137,6 +138,8 @@ def main(argv=None):
         if args.mode=='aggregate':needs_file(args.needs_json_file)
         role={'mac':'mac-workspace-all-features','native':'native','aggregate':'coverage'}[args.mode]
         client=ChainClient(os.environ.get('GH_TOKEN'));context=runtime(client,source,ROOT,role)
+        if args.mode in ('mac','native'):
+            check_parallel(attempt_jobs(client,context))
         tag=str(context['run_id'])+'-'+str(context['run_attempt']);out=canonical_path(args.output)
         if args.mode=='mac':
             require(out==source/'tmp/coverage-required/mac'/tag,'Mac output is not current exact cohort')

@@ -3,9 +3,16 @@ import json
 import os
 from pathlib import Path
 
-from chain_context import REQUIRED
+from chain_context import NONCOVERAGE, REQUIRED
 from common import require
 from safe_bundle import unique_json
+
+
+def check_parallel(jobs):
+    # 進行中の画像検査は待たず、結論が出た失敗だけで重い処理を止める。
+    for job in jobs:
+        if job["name"] in NONCOVERAGE and job["status"] == "completed":
+            require(job["conclusion"] == "success", "CI prerequisite failed: " + job["name"])
 
 
 def predecessors(payload: bytes) -> dict:
