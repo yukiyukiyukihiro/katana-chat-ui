@@ -139,10 +139,14 @@ fn main() {
 
 fn run_fixture(fixture: fixture::Fixture, renderer_control: bool) {
     let size = (f64::from(fixture.width), f64::from(fixture.height));
-    match fixture::view(fixture.surface) {
-        Ok(view) => run_host(move || controlled_view(view, renderer_control), size),
-        Err(error) => fatal_fixture(&error),
-    }
+    /* WHY: Floem は表示先と異なるルートで作ったビューを拒否する。 */
+    run_host(
+        move || match fixture::view(fixture.surface) {
+            Ok(view) => controlled_view(view, renderer_control),
+            Err(error) => fatal_fixture(&error),
+        },
+        size,
+    );
 }
 
 fn controlled_view(view: AnyView, renderer_control: bool) -> AnyView {
