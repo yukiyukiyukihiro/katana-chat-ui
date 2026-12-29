@@ -7,7 +7,7 @@ publish = false
 [workspace]
 
 [dependencies]
-floem = { version = "0.2.0", default-features = false, features = ["editor", "default-image-formats", "rfd-async-std", "vello"] }
+floem = { version = "0.3.0", default-features = false, features = ["editor", "default-image-formats", "vello"] }
 katana-acp-client = { path = "../../crates/katana-acp-client" }
 katana-chat-ui = { path = "../../crates/katana-chat-ui" }
 katana-chat-ui-floem = { path = "../../crates/katana-chat-ui-floem" }

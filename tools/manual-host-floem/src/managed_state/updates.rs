@@ -1,6 +1,6 @@
 use super::{
     Arc, AtomicU64, ChatHostEffect, ChatUiSurface, ManagedChatHost, ManagedHostUpdate, Ordering,
-    RwSignal, SignalUpdate, UPDATE_INTERVAL, UpdateObserver, Weak, drain_bounded, exec_after,
+    RwSignal, SignalUpdate, Timer, UPDATE_INTERVAL, UpdateObserver, Weak, drain_bounded,
     update_plan, upgrade_host,
 };
 
@@ -13,7 +13,7 @@ pub(super) fn schedule_updates(
     latest: Arc<AtomicU64>,
     observer: UpdateObserver,
 ) {
-    exec_after(UPDATE_INTERVAL, move |_| {
+    Timer::after(UPDATE_INTERVAL, move || {
         schedule_tick(host, surface, draft, error, effect, latest, observer)
     });
 }

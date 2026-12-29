@@ -1,38 +1,37 @@
-use super::super::events::{event_input, is_paste, key_input_parts, unreported_control_v_parts};
+use super::super::events::{event_input, is_paste, key_input_parts};
 use floem::{
-    event::Event,
-    keyboard::{Key, Modifiers, NamedKey},
-    kurbo::Point,
-    pointer::{PointerButton, PointerInputEvent, PointerMoveEvent},
+    event::{Event, KeyEvent},
+    ui_events::keyboard::{Key, KeyState, KeyboardEvent, Modifiers, NamedKey},
+    ui_events::pointer::{
+        PointerButton, PointerButtonEvent, PointerEvent, PointerState, PointerUpdate,
+    },
 };
 use katana_chat_ui::kuc::{ChatUiRuntimeInput as Input, ChatUiRuntimeKey as RuntimeKey};
 
 #[test]
 fn pointer_capture_only_drags_and_releases_the_active_primary_pointer() {
-    let primary = PointerInputEvent {
-        pos: Point::new(3.5, 4.5),
-        button: PointerButton::Primary,
-        modifiers: Modifiers::SHIFT,
-        count: 1,
-    };
+    let primary = pointer_button(3.5, 4.5, PointerButton::Primary, Modifiers::SHIFT);
     assert_eq!(
-        event_input(&Event::PointerDown(primary.clone()), false),
+        event_input(&Event::Pointer(PointerEvent::Down(primary.clone())), false),
         Some(Input::PointerPress {
             x: 3.5,
             y: 4.5,
             extend_selection: true
         })
     );
-    assert_eq!(event_input(&Event::PointerUp(primary.clone()), false), None);
     assert_eq!(
-        event_input(&Event::PointerUp(primary.clone()), true),
+        event_input(&Event::Pointer(PointerEvent::Up(primary.clone())), false),
+        None
+    );
+    assert_eq!(
+        event_input(&Event::Pointer(PointerEvent::Up(primary.clone())), true),
         Some(Input::PointerRelease)
     );
-    let secondary = PointerInputEvent {
-        button: PointerButton::Secondary,
-        ..primary
-    };
-    assert_eq!(event_input(&Event::PointerDown(secondary), true), None);
+    let secondary = pointer_button(3.5, 4.5, PointerButton::Secondary, Modifiers::SHIFT);
+    assert_eq!(
+        event_input(&Event::Pointer(PointerEvent::Down(secondary)), true),
+        None
+    );
 }
 
 #[test]
@@ -76,63 +75,28 @@ fn ordinary_v_remains_text_without_primary_modifier() {
 }
 
 #[test]
-fn linux_unreported_control_v_accepts_the_exact_observed_tuple() {
-    let key = Key::Character("v".into());
-    assert!(unreported_control_v_parts(
-        &key,
-        Some("V"),
-        &key,
-        Some("\u{16}"),
-        Modifiers::empty(),
-    ));
-}
-
-#[test]
-fn linux_unreported_control_v_rejects_other_key_tuples() {
-    for (logical, text, base, all_modifiers, modifiers) in [
-        ("c", Some("v"), "v", Some("\u{16}"), Modifiers::empty()),
-        ("v", Some("x"), "v", Some("\u{16}"), Modifiers::empty()),
-        ("v", Some("v"), "x", Some("\u{16}"), Modifiers::empty()),
-        ("v", Some("v"), "v", Some("\u{03}"), Modifiers::empty()),
-        ("v", Some("v"), "v", Some("\u{16}x"), Modifiers::empty()),
-        ("v", None, "v", Some("\u{16}"), Modifiers::empty()),
-        ("v", Some("v"), "v", None, Modifiers::empty()),
-        ("v", Some("v"), "v", Some("v"), Modifiers::empty()),
-        ("v", Some("日本語"), "v", Some("\u{16}"), Modifiers::empty()),
-    ] {
-        assert!(!unreported_control_v_parts(
-            &Key::Character(logical.into()),
-            text,
-            &Key::Character(base.into()),
-            all_modifiers,
-            modifiers,
-        ));
+fn control_and_meta_v_are_paste_shortcuts() {
+    for modifiers in [Modifiers::CONTROL, Modifiers::META] {
+        assert!(is_paste(&key_event("v", modifiers, KeyState::Down)));
     }
 }
 
 #[test]
-fn linux_unreported_control_v_rejects_extra_modifiers() {
-    for modifiers in [
-        Modifiers::SHIFT,
-        Modifiers::CONTROL,
-        Modifiers::ALT,
-        Modifiers::META,
-        Modifiers::ALTGR,
+fn plain_v_non_v_altgr_and_keyup_are_not_paste_shortcuts() {
+    for (key, modifiers, state) in [
+        ("v", Modifiers::empty(), KeyState::Down),
+        ("x", Modifiers::CONTROL, KeyState::Down),
+        ("v", Modifiers::ALT_GRAPH, KeyState::Down),
+        ("v", Modifiers::CONTROL, KeyState::Up),
     ] {
-        assert!(!unreported_control_v_parts(
-            &Key::Character("v".into()),
-            Some("v"),
-            &Key::Character("v".into()),
-            Some("\u{16}"),
-            modifiers,
-        ));
+        assert!(!is_paste(&key_event(key, modifiers, state)));
     }
 }
 
 #[test]
 fn enabling_native_ime_starts_an_empty_composition_before_preedit() {
     assert_eq!(
-        event_input(&Event::ImeEnabled, false),
+        event_input(&Event::Ime(floem::event::ImeEvent::Enabled), false),
         Some(Input::ImeComposition {
             phase: katana_chat_ui::kuc::ChatUiRuntimeCompositionPhase::Start,
             preedit: String::new(),
@@ -143,10 +107,16 @@ fn enabling_native_ime_starts_an_empty_composition_before_preedit() {
 
 #[test]
 fn pointer_movement_requires_capture() {
-    let movement = Event::PointerMove(PointerMoveEvent {
-        pos: Point::new(3.5, 4.5),
-        modifiers: Modifiers::empty(),
-    });
+    let movement = Event::Pointer(PointerEvent::Move(PointerUpdate {
+        pointer: crate::raster_view::tests::mouse(),
+        current: PointerState {
+            position: floem::dpi::PhysicalPosition::new(3.5, 4.5),
+            scale_factor: 1.0,
+            ..Default::default()
+        },
+        coalesced: Vec::new(),
+        predicted: Vec::new(),
+    }));
     assert_eq!(event_input(&movement, false), None);
     assert_eq!(
         event_input(&movement, true),
@@ -157,10 +127,38 @@ fn pointer_movement_requires_capture() {
 #[test]
 fn disabling_ime_cancels_without_becoming_a_paste_shortcut() {
     assert_eq!(
-        event_input(&Event::ImeDisabled, false),
+        event_input(&Event::Ime(floem::event::ImeEvent::Disabled), false),
         Some(Input::ImeCancel)
     );
-    assert!(!is_paste(&Event::ImeDisabled));
+    assert!(!is_paste(&Event::Ime(floem::event::ImeEvent::Disabled)));
+}
+
+fn pointer_button(
+    x: f64,
+    y: f64,
+    button: PointerButton,
+    modifiers: Modifiers,
+) -> PointerButtonEvent {
+    PointerButtonEvent {
+        button: Some(button),
+        pointer: crate::raster_view::tests::mouse(),
+        state: PointerState {
+            position: floem::dpi::PhysicalPosition::new(x, y),
+            modifiers,
+            count: 1,
+            scale_factor: 1.0,
+            ..Default::default()
+        },
+    }
+}
+
+fn key_event(key: &str, modifiers: Modifiers, state: KeyState) -> Event {
+    Event::Key(KeyEvent::from(KeyboardEvent {
+        key: Key::Character(key.into()),
+        modifiers,
+        state,
+        ..Default::default()
+    }))
 }
 
 #[test]

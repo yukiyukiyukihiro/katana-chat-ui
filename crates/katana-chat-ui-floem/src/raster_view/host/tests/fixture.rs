@@ -28,7 +28,7 @@ pub(super) fn assert_preview(
         .image
         .as_ref()
         .ok_or("Floem render did not create an image")?;
-    let bytes = image.data.as_ref();
+    let bytes = image.image.data.as_ref();
     if bytes.len() != frame.rgba.pixels.len() * 4 {
         return Err("Floem image bytes differ from the KUC raster size".into());
     }

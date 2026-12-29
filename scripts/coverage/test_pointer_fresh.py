@@ -26,20 +26,21 @@ def receipt():
     value['latest_frame']=deepcopy(value['after_frame'])
     return {'started_at':0,'finished_at':6,'clipboard_noowner':value,'input_point':{'x':100,'y':264},
         'window_geometry':{'WIDTH':'1280','HEIGHT':'900'},'expected_composer':{'x':0,'y':156,'width':200,'height':88},
-        'real_view_bounds':[{'value':{'name':'chat','geometry_source':'compute-layout-window-origin',
+        'real_view_bounds':[{'value':{'name':'chat','geometry_source':'paint-window-visual-rect-no-clip',
             'x0':0,'y0':0,'x1':1280,'y1':836,'layout_x0':0,'layout_y0':64,'layout_x1':1280,'layout_y1':900}}]}
 
 
 class PointerFreshTests(unittest.TestCase):
     def test_window_point_uses_current_ancestor_origin_and_rejects_resize_bounds(self):
-        chat={'geometry_source':'compute-layout-window-origin','x0':0,'y0':0,'x1':1280,'y1':836,
+        chat={'geometry_source':'paint-window-visual-rect-no-clip','x0':0,'y0':0,'x1':1280,'y1':836,
             'layout_x0':0,'layout_y0':64,'layout_x1':1280,'layout_y1':900}
         composer={'x':360,'y':680,'width':560,'height':88}
         window={'WIDTH':'1280','HEIGHT':'900'}
         self.assertEqual(support_probe.view_input_point(chat,composer,window),(560,788))
         shifted=dict(chat,layout_x0=11,layout_y0=96,layout_x1=1291,layout_y1=932)
         self.assertEqual(support_probe.view_input_point(shifted,composer,window),(571,820))
-        for changed in (dict(chat,geometry_source='on-resize-layout-rect'),
+        for changed in (dict(chat,geometry_source='compute-layout-window-origin'),
+                        dict(chat,geometry_source='on-resize-layout-rect'),
             dict(chat,layout_x1=0,layout_y1=0),dict(chat,layout_y0=float('nan'))):
             with self.subTest(changed=changed),self.assertRaises((ValueError,RuntimeError)):
                 support_probe.view_input_point(changed,composer,window)
@@ -138,11 +139,13 @@ class PointerFreshTests(unittest.TestCase):
     def test_same_id_public_observer_only_requests_actual_paint_under_private_probe(self):
         root=Path(__file__).resolve().parents[2]
         source=(root/'tools/manual-host-floem/examples/native_focus_contract/input_observer.rs').read_text()
-        self.assertIn('observe_input(self.inner.id(), event);',source)
-        self.assertIn('self.inner.event_before_children(cx, event)',source)
-        self.assertIn('Event::PointerMove(pointer) => observe_pointer(id, pointer)',source)
+        self.assertIn('observe_input(self.inner.id(), &cx.event);',source)
+        self.assertIn('self.inner.event(cx)',source)
+        self.assertIn('Event::Pointer(PointerEvent::Move(pointer)) => observe_pointer(id, pointer)',source)
         self.assertIn('id.request_paint();',source)
-        self.assertLess(source.index('KCU_PRIVATE_FOCUS_PROBE'),source.index('Event::PointerMove(pointer)'))
+        self.assertIn('let layout = id.visual_rect_no_clip();',source)
+        self.assertIn('let content = id.local_content_rect();',source)
+        self.assertLess(source.index('KCU_PRIVATE_FOCUS_PROBE'),source.index('Event::Pointer(PointerEvent::Move(pointer))'))
         self.assertNotIn('request_focus()',source)
         code=(root/'scripts/coverage/native/clipboard_contract.py').read_text()
         tree=ast.parse(code)

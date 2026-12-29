@@ -31,10 +31,14 @@ impl FloemChatView {
         OnDraft: Fn(String) + 'static,
     {
         host::RasterChatView::new(surface, draft, scale_factor, callbacks)
-            .map(|view| view.style(raster_view_style))
+            .map(|view| view.with_focus_listeners().style(raster_view_style))
     }
 }
 
 fn raster_view_style(style: floem::style::Style) -> floem::style::Style {
-    style.size_full().min_width(0.0).min_height(0.0)
+    style
+        .keyboard_navigable()
+        .size_full()
+        .min_width(0.0)
+        .min_height(0.0)
 }

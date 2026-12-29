@@ -1,10 +1,10 @@
 use std::env;
 
 use floem::{
-    AnyView, IntoView,
+    AnyView, IntoView, ParentView,
     peniko::Color,
     reactive::{RwSignal, SignalUpdate},
-    views::{Decorators, container, label, stack},
+    views::{Decorators, Label, Stack},
 };
 use katana_chat_ui::ChatUiSurface;
 use katana_chat_ui_floem::{FloemChatView, FloemKucCallbacks};
@@ -32,7 +32,7 @@ pub(super) fn view(surface: ChatUiSurface) -> Result<AnyView, String> {
             on_draft: move |text| draft.set(text),
         },
     )
-    .map(|view| container(view).style(style).into_any())
+    .map(|view| Stack::new().children(view).style(style).into_any())
     .map_err(|error| error.to_string())
 }
 
@@ -68,30 +68,31 @@ fn renderer_control_policy(
 }
 
 pub(super) fn with_renderer_control(view: AnyView) -> AnyView {
-    stack((
-        view,
-        label(|| "FLOEM RENDERER CONTROL").style(|style| {
+    Stack::new()
+        .children((
+            view,
+            Label::new(|| "FLOEM RENDERER CONTROL").style(|style| {
+                style
+                    .absolute()
+                    .inset_left(CONTROL_INSET_LEFT)
+                    .inset_top(CONTROL_INSET_TOP)
+                    .padding(CONTROL_PADDING)
+                    .color(Color::BLACK)
+                    .background(Color::from_rgb8(
+                        CONTROL_BACKGROUND_CHANNEL,
+                        CONTROL_BACKGROUND_CHANNEL,
+                        CONTROL_BACKGROUND_CHANNEL,
+                    ))
+                    .z_index(CONTROL_Z_INDEX)
+            }),
+        ))
+        .style(|style| {
             style
-                .absolute()
-                .inset_left(CONTROL_INSET_LEFT)
-                .inset_top(CONTROL_INSET_TOP)
-                .padding(CONTROL_PADDING)
-                .color(Color::BLACK)
-                .background(Color::rgb8(
-                    CONTROL_BACKGROUND_CHANNEL,
-                    CONTROL_BACKGROUND_CHANNEL,
-                    CONTROL_BACKGROUND_CHANNEL,
-                ))
-                .z_index(CONTROL_Z_INDEX)
-        }),
-    ))
-    .style(|style| {
-        style
-            .size_full()
-            .min_width(MIN_STYLE_DIMENSION)
-            .min_height(MIN_STYLE_DIMENSION)
-    })
-    .into_any()
+                .size_full()
+                .min_width(MIN_STYLE_DIMENSION)
+                .min_height(MIN_STYLE_DIMENSION)
+        })
+        .into_any()
 }
 
 fn style(style: floem::style::Style) -> floem::style::Style {

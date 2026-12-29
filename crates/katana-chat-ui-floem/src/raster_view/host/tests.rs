@@ -6,10 +6,9 @@ mod repeat;
 use std::{cell::RefCell, rc::Rc};
 
 use floem::{
-    event::Event,
-    kurbo::Point,
-    pointer::{PointerButton, PointerInputEvent},
+    event::{Event, ImeEvent},
     reactive::RwSignal,
+    ui_events::pointer::{PointerButton, PointerButtonEvent, PointerEvent, PointerState},
 };
 use katana_chat_ui::ChatUiAction;
 
@@ -69,7 +68,7 @@ fn focus_and_commit_ime(
     view: &mut RasterChatView<impl Fn(ChatUiAction) + 'static, impl Fn(String) + 'static>,
 ) -> Result<(), String> {
     focus(view)?;
-    dispatch_event(view, Event::ImeCommit("日本".to_string()))
+    dispatch_event(view, Event::Ime(ImeEvent::Commit("日本".to_string())))
 }
 
 fn focus(
@@ -141,12 +140,16 @@ fn action_center(
 }
 
 fn pointer(x: f32, y: f32) -> Event {
-    Event::PointerDown(PointerInputEvent {
-        pos: Point::new(f64::from(x), f64::from(y)),
-        button: PointerButton::Primary,
-        modifiers: Default::default(),
-        count: 1,
-    })
+    Event::Pointer(PointerEvent::Down(PointerButtonEvent {
+        button: Some(PointerButton::Primary),
+        pointer: crate::raster_view::tests::mouse(),
+        state: PointerState {
+            position: floem::dpi::PhysicalPosition::new(f64::from(x), f64::from(y)),
+            count: 1,
+            scale_factor: 1.0,
+            ..Default::default()
+        },
+    }))
 }
 
 fn assert_actions(actions: &Rc<RefCell<Vec<ChatUiAction>>>) -> Result<(), String> {

@@ -33,8 +33,8 @@ def operation_log():
 
 
 def view_input_point(chat,composer,window):
-    if chat.get('geometry_source')!='compute-layout-window-origin':
-        raise ValueError('current compute-layout window origin required')
+    if chat.get('geometry_source')!='paint-window-visual-rect-no-clip':
+        raise ValueError('current paint-time visual window origin required')
     fields=('x0','y0','x1','y1','layout_x0','layout_y0','layout_x1','layout_y1')
     if not all(type(chat[k]) in (int,float) and math.isfinite(chat[k]) for k in fields):
         raise ValueError('finite measured view geometry required')

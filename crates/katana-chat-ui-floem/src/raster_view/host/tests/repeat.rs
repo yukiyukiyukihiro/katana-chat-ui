@@ -1,8 +1,8 @@
 use std::{cell::RefCell, rc::Rc};
 
 use floem::{
-    keyboard::{Key, NamedKey},
     reactive::RwSignal,
+    ui_events::keyboard::{Key, NamedKey},
 };
 use katana_chat_ui::{
     ChatUiAction,

@@ -2,14 +2,16 @@
 use std::{any::Any, borrow::Cow};
 
 use floem::{
-    AppState, View, ViewId,
-    context::{ComputeLayoutCx, EventCx, LayoutCx, PaintCx, StyleCx, UpdateCx},
-    event::{Event, EventPropagation},
-    keyboard::KeyEventExtModifierSupplement,
-    keyboard::{Key, NamedKey},
-    kurbo::Rect,
+    View, ViewId,
+    context::{EventCx, PaintCx, StyleCx, UpdateCx},
+    event::{Event, EventPropagation, ImeEvent, KeyEvent},
+    kurbo::Size,
     style::{Style, StyleClassRef},
-    taffy::tree::NodeId,
+    ui_events::{
+        keyboard::{Key, KeyState, Modifiers, NamedKey},
+        pointer::{PointerEvent, PointerUpdate},
+    },
+    view::MeasureCx,
 };
 use serde_json::Value;
 
@@ -49,43 +51,34 @@ impl<V: View> View for InputObserver<V> {
         self.inner.style_pass(cx);
     }
 
-    fn layout(&mut self, cx: &mut LayoutCx) -> NodeId {
-        self.inner.layout(cx)
+    fn measure(&mut self, cx: &mut MeasureCx) -> Option<Size> {
+        self.inner.measure(cx)
     }
 
-    fn compute_layout(&mut self, cx: &mut ComputeLayoutCx) -> Option<Rect> {
-        record_bounds(self.name, self.inner.id(), cx);
-        self.inner.compute_layout(cx)
+    fn semantics(&self, node: &mut floem::accesskit::Node) {
+        self.inner.semantics(node);
     }
 
-    fn event_before_children(&mut self, cx: &mut EventCx, event: &Event) -> EventPropagation {
+    fn event_capture(&mut self, cx: &mut EventCx) -> EventPropagation {
+        self.inner.event_capture(cx)
+    }
+
+    fn event(&mut self, cx: &mut EventCx) -> EventPropagation {
         if self.name == "chat" {
-            observe_input(self.inner.id(), event);
+            observe_input(self.inner.id(), &cx.event);
         }
-        self.inner.event_before_children(cx, event)
-    }
-
-    fn event_after_children(&mut self, cx: &mut EventCx, event: &Event) -> EventPropagation {
-        self.inner.event_after_children(cx, event)
+        self.inner.event(cx)
     }
 
     fn paint(&mut self, cx: &mut PaintCx) {
+        record_bounds(self.name, self.inner.id());
         self.inner.paint(cx);
-    }
-
-    fn scroll_to(&mut self, cx: &mut AppState, target: ViewId, rect: Option<Rect>) -> bool {
-        self.inner.scroll_to(cx, target, rect)
     }
 }
 
-fn record_bounds(name: &'static str, id: ViewId, cx: &ComputeLayoutCx) {
-    let Some(layout) = id.get_layout() else {
-        return;
-    };
-    let content = id.get_content_rect();
-    let origin = cx.window_origin();
-    let width = f64::from(layout.size.width);
-    let height = f64::from(layout.size.height);
+fn record_bounds(name: &'static str, id: ViewId) {
+    let content = id.local_content_rect();
+    let layout = id.visual_rect_no_clip();
     record(
         "view-bounds",
         object([
@@ -94,11 +87,11 @@ fn record_bounds(name: &'static str, id: ViewId, cx: &ComputeLayoutCx) {
             ("y0", content.y0.into()),
             ("x1", content.x1.into()),
             ("y1", content.y1.into()),
-            ("layout_x0", origin.x.into()),
-            ("layout_y0", origin.y.into()),
-            ("layout_x1", (origin.x + width).into()),
-            ("layout_y1", (origin.y + height).into()),
-            ("geometry_source", "compute-layout-window-origin".into()),
+            ("layout_x0", layout.x0.into()),
+            ("layout_y0", layout.y0.into()),
+            ("layout_x1", layout.x1.into()),
+            ("layout_y1", layout.y1.into()),
+            ("geometry_source", "paint-window-visual-rect-no-clip".into()),
         ]),
     );
 }
@@ -108,10 +101,10 @@ fn observe_input(id: ViewId, event: &Event) {
         return;
     }
     match event {
-        Event::PointerMove(pointer) => observe_pointer(id, pointer),
-        Event::KeyDown(key) => record_key("sdk-key-down", key),
-        Event::KeyUp(key) => record_key("sdk-key-up", key),
-        Event::ImeCommit(text) => record(
+        Event::Pointer(PointerEvent::Move(pointer)) => observe_pointer(id, pointer),
+        Event::Key(key) if key.state == KeyState::Down => record_key("sdk-key-down", key),
+        Event::Key(key) => record_key("sdk-key-up", key),
+        Event::Ime(ImeEvent::Commit(text)) => record(
             "sdk-ime-commit",
             object([
                 ("text_kind", text_kind(Some(text)).into()),
@@ -122,10 +115,11 @@ fn observe_input(id: ViewId, event: &Event) {
     }
 }
 
-fn observe_pointer(id: ViewId, pointer: &floem::pointer::PointerMoveEvent) {
+fn observe_pointer(id: ViewId, pointer: &PointerUpdate) {
+    let pos = pointer.current.logical_point();
     record(
         "sdk-pointer-move",
-        object([("x", pointer.pos.x.into()), ("y", pointer.pos.y.into())]),
+        object([("x", pos.x.into()), ("y", pos.y.into())]),
     );
     /* WHY: 実PointerMoveの配送後に、同じ公開Viewの実runtime描画だけを要求する。 */
     id.request_paint();
@@ -149,32 +143,26 @@ fn logical_kind(key: &Key) -> &'static str {
     }
 }
 
-fn record_key(kind: &str, key: &floem::keyboard::KeyEvent) {
-    let base = key.key.key_without_modifiers();
+fn record_key(kind: &str, key: &KeyEvent) {
+    let text = match &key.key {
+        Key::Character(value) => Some(value.as_str()),
+        _ => None,
+    };
     record(
         kind,
         object([
-            ("logical_kind", logical_kind(&key.key.logical_key).into()),
-            ("base_kind", logical_kind(&base).into()),
-            ("text_kind", text_kind(key.key.text.as_deref()).into()),
-            ("text_len", text_len(key.key.text.as_deref())),
+            ("logical_kind", logical_kind(&key.key).into()),
+            ("base_kind", logical_kind(&key.key_without_modifiers).into()),
+            ("text_kind", text_kind(text).into()),
             (
-                "all_modifiers_text_kind",
-                text_kind(key.key.text_with_all_modifiers()).into(),
+                "text_len",
+                text.map_or(Value::Null, |text| text.len().into()),
             ),
-            (
-                "all_modifiers_text_len",
-                text_len(key.key.text_with_all_modifiers()),
-            ),
-            ("control", key.modifiers.control().into()),
-            ("meta", key.modifiers.meta().into()),
-            ("alt", key.modifiers.alt().into()),
-            ("altgr", key.modifiers.altgr().into()),
-            ("shift", key.modifiers.shift().into()),
+            ("control", key.modifiers.contains(Modifiers::CONTROL).into()),
+            ("meta", key.modifiers.contains(Modifiers::META).into()),
+            ("alt", key.modifiers.contains(Modifiers::ALT).into()),
+            ("altgr", key.modifiers.contains(Modifiers::ALT_GRAPH).into()),
+            ("shift", key.modifiers.contains(Modifiers::SHIFT).into()),
         ]),
     );
-}
-
-fn text_len(text: Option<&str>) -> Value {
-    text.map_or(Value::Null, |text| text.len().into())
 }

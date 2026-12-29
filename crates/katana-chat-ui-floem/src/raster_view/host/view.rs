@@ -4,6 +4,7 @@ use floem::{
     View, ViewId,
     context::{EventCx, PaintCx, UpdateCx},
     event::{Event, EventPropagation},
+    ui_events::pointer::PointerEvent,
 };
 use floem_renderer::{Img, Renderer};
 use katana_chat_ui::{
@@ -29,20 +30,20 @@ where
         self.receive_focus_update(state.as_ref());
     }
 
-    fn event_before_children(&mut self, cx: &mut EventCx, event: &Event) -> EventPropagation {
-        if self.control.consume_paste(event) || is_paste(event) {
+    fn event(&mut self, cx: &mut EventCx) -> EventPropagation {
+        let event = &cx.event;
+        if is_paste(event) {
             self.apply_clipboard(ChatUiRuntimeClipboard::Read);
             return EventPropagation::Stop;
         }
-        match event_input(event, cx.is_active(self.id)) {
+        match event_input(event, cx.window_state.has_capture(self.id)) {
             /* WHY: フォーカス喪失は登録済みの通知経由で一度だけ処理する。 */
             None | Some(ChatUiRuntimeInput::FocusLost) => EventPropagation::Continue,
             Some(input) => {
-                if matches!(input, ChatUiRuntimeInput::PointerPress { .. }) {
-                    self.id.request_active();
-                }
-                if matches!(input, ChatUiRuntimeInput::PointerRelease) {
-                    self.id.clear_active();
+                if let Event::Pointer(PointerEvent::Down(press)) = event
+                    && let Some(id) = press.pointer.pointer_id
+                {
+                    self.id.set_pointer_capture(id);
                 }
                 self.dispatch(input);
                 EventPropagation::Stop
@@ -51,10 +52,12 @@ where
     }
 
     fn paint(&mut self, cx: &mut PaintCx) {
-        let area = self.id.get_content_rect();
-        self.paint_frame(self.viewport(), cx.is_focused(self.id), &mut |image| {
-            cx.draw_img(image, area)
-        });
+        let area = self.id.local_content_rect();
+        self.paint_frame(
+            self.viewport(),
+            cx.window_state.is_focused(self.id),
+            &mut |image| cx.draw_img(image, area),
+        );
     }
 }
 

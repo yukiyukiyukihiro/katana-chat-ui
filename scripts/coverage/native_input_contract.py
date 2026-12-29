@@ -56,9 +56,9 @@ def focus_case(case,build,root,image,*,io=None):
 
 def input_geometry(case,chat):
     keys=('x0','y0','x1','y1','layout_x0','layout_y0','layout_x1','layout_y1')
-    require(chat.get('geometry_source')=='compute-layout-window-origin'
+    require(chat.get('geometry_source')=='paint-window-visual-rect-no-clip'
         and all(type(chat.get(k)) in (int,float) and math.isfinite(chat[k]) for k in keys),
-        'current finite compute-layout geometry required')
+        'current finite paint-time visual geometry required')
     require((chat['x1']-chat['x0'],chat['y1']-chat['y0'])==(1280,836)
         and (chat['layout_x1']-chat['layout_x0'],chat['layout_y1']-chat['layout_y0'])==(1280,836)
         and case.get('window_geometry',{}).get('WIDTH')=='1280'
@@ -85,7 +85,7 @@ def clipboard_case(case):
     ack=value['pointer_ack'];point=value['pointer_window_point'];origin=value['pointer_view_origin']
     chat=next(row['value'] for row in reversed(case['real_view_bounds']) if row['value']['name']=='chat')
     input_geometry(case,chat)
-    require(chat.get('geometry_source')=='compute-layout-window-origin'
+    require(chat.get('geometry_source')=='paint-window-visual-rect-no-clip'
         and point=={'x':int(case['input_point']['x'])+1,'y':int(case['input_point']['y'])}
         and origin=={'x':chat['layout_x0'],'y':chat['layout_y0']},'pointer command/view origin differs from actual input geometry')
     require(set(ack)=={'kind','at','value'} and ack['kind']=='sdk-pointer-move'

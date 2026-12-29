@@ -1,13 +1,12 @@
 use floem::{
-    event::Event,
-    kurbo::{Point, Vec2},
-    pointer::{PointerButton, PointerInputEvent, PointerWheelEvent},
+    event::{Event, FocusEvent, ImeEvent, PointerWheelEvent, ScrollPhase, ScrollSource},
     reactive::RwSignal,
     style::Style,
     taffy::{
         TaffyTree,
         prelude::{AvailableSpace, Size},
     },
+    ui_events::pointer::{PointerButton, PointerButtonEvent, PointerEvent, PointerState},
 };
 use katana_chat_ui::{
     ChatSession, ChatUiSurface,
@@ -74,11 +73,11 @@ fn raster_image_is_opaque_rgba_in_source_rgb_order() {
         pixels: vec![0x0012_3456, 0x00AB_CDEF],
     });
 
-    assert_eq!(image.width, 2);
-    assert_eq!(image.height, 1);
-    assert_eq!(image.alpha, u8::MAX);
+    assert_eq!(image.image.width, 2);
+    assert_eq!(image.image.height, 1);
+    assert_eq!(image.image.alpha_type, floem::peniko::ImageAlphaType::Alpha);
     assert_eq!(
-        image.data.as_ref(),
+        image.image.data.as_ref(),
         &[0x12, 0x34, 0x56, 255, 0xAB, 0xCD, 0xEF, 255]
     );
     assert_eq!(hash.len(), 8);
@@ -96,7 +95,7 @@ fn native_pointer_and_ime_events_reach_kuc_effects() -> Result<(), String> {
         Some(ChatUiRuntimeInput::Scroll { delta_y: 12, .. })
     ));
     assert!(matches!(
-        event_input(&Event::FocusLost, false),
+        event_input(&Event::Focus(FocusEvent::Lost), false),
         Some(ChatUiRuntimeInput::FocusLost)
     ));
     Ok(())
@@ -128,8 +127,8 @@ fn commit_with_native_ime(
     let frame = runtime
         .render(surface, viewport())
         .map_err(|error| error.to_string())?;
-    let input =
-        event_input(&Event::ImeCommit("日本".to_string()), false).ok_or("IME was not mapped")?;
+    let input = event_input(&Event::Ime(ImeEvent::Commit("日本".to_string())), false)
+        .ok_or("IME was not mapped")?;
     let effects = runtime
         .dispatch(&frame, input)
         .map_err(|error| error.to_string())?;
@@ -151,22 +150,44 @@ fn viewport() -> ChatUiRuntimeViewport {
     ChatUiRuntimeViewport::new(TEST_VIEWPORT_WIDTH, TEST_VIEWPORT_HEIGHT, 1.0)
 }
 
+pub(super) fn mouse() -> floem::ui_events::pointer::PointerInfo {
+    use floem::ui_events::pointer::{PointerId, PointerInfo, PointerType};
+    PointerInfo {
+        pointer_id: Some(PointerId::PRIMARY),
+        persistent_device_id: None,
+        pointer_type: PointerType::Mouse,
+    }
+}
+
 fn pointer_down(frame: &katana_chat_ui::kuc::ChatUiRuntimeFrame) -> Event {
     let bounds = frame.composer.bounds;
-    Event::PointerDown(PointerInputEvent {
-        pos: Point::new(f64::from(bounds.x), f64::from(bounds.y)),
-        button: PointerButton::Primary,
-        modifiers: Default::default(),
-        count: 1,
-    })
+    Event::Pointer(PointerEvent::Down(PointerButtonEvent {
+        button: Some(PointerButton::Primary),
+        pointer: mouse(),
+        state: PointerState {
+            position: floem::dpi::PhysicalPosition::new(f64::from(bounds.x), f64::from(bounds.y)),
+            count: 1,
+            scale_factor: 1.0,
+            ..Default::default()
+        },
+    }))
 }
 
 fn wheel() -> Event {
     Event::PointerWheel(PointerWheelEvent {
-        pos: Point::ZERO,
-        delta: Vec2::new(0.0, LINE_SCROLL_DELTA),
-        modifiers: Default::default(),
+        pointer: mouse(),
+        delta: floem::event::ScrollDelta::PixelDelta(floem::dpi::PhysicalPosition::new(
+            0.0,
+            -LINE_SCROLL_DELTA,
+        )),
+        state: PointerState {
+            scale_factor: 1.0,
+            ..Default::default()
+        },
+        phase: ScrollPhase::Moved,
+        source: ScrollSource::Wheel,
     })
 }
 
 mod event_boundaries;
+mod keyboard;
