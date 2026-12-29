@@ -2527,6 +2527,7 @@ version = "0.5.0"
 dependencies = [
  "floem",
  "floem_renderer",
+ "fontique",
  "katana-chat-ui",
 ]
 

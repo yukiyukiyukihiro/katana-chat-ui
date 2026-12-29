@@ -13,16 +13,20 @@
       "just unit-test",
       "just ast-lint",
       "just host-e2e",
-      "just release-verify"
+      "just release-verify",
+      "cargo tree --locked --workspace --all-features --target x86_64-unknown-linux-gnu -e features -i yeslogic-fontconfig-sys",
+      "just ci-lint",
+      "just ci-tests"
     ],
     "status": "直接依存の安定版と7構成の差分を照合。入力、画像と全行到達はリリース検査で判定する。"
   },
-  "scopes": [
+  "release_base": "1bc452d78cf2a345e39319b02b2871a7920ba90d",
+  "release_scopes": [
     {
       "manifest": "Cargo.toml",
       "lockfile": "Cargo.lock",
-      "manifest_sha256": "21ad01767cf00886b8904aceab59df9f1be76e39403385ed8672295f29e0a426",
-      "lock_sha256": "87f1e7e2c366eaab8e4d6323056b4d3fbb6f23f0370b76ce3c0d306922ad914f",
+      "manifest_sha256": "50717d3fb55ef1a248bde602bf8d0b48e75ee47c1e4ea5b65bfdefd89632ffb4",
+      "lock_sha256": "d283075cda034a50f1946bf5f02b8a9c6092e40bcb4725c11c4ac83d59212a83",
       "changed_files": [
         "Cargo.lock",
         "Cargo.toml"
@@ -33,6 +37,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "1.4.0#dc179d5a9febc067dc026c37f750662d63cafa8f35ebe6ff797acb44d38e195f",
           "to": "1.5.0#8e6484107100ad2b2417501607585a2d04951264a7b10a68804ef6b018511192"
+        },
+        {
+          "name": "fontique",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.0#eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8",
+          "to": "0.13.0#eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8,0.14.0#ed8fc5fa81f4bf159a67873d2536575bc7b6e4cc21453aa232573372b19aac6b"
         },
         {
           "name": "katana-ui-core",
@@ -323,12 +333,6 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "0.16.2#b0299020c3ef3f60f526a4f64ab4a3d4ce116b1acbf24cdd22da0068e5d81dc3,0.21.0#37be9fc20d966be438cd57a45767f73349477fb0f85ce86e000557f787298afb,0.23.0#457e789b3d1202543297a350643cf459f836cade38934e7a4cf6a39e7cde2905,0.24.0#2660c5e9157bf76d2db1294e4a9feba604ef610819a3b591088d0d8392a3290f",
           "to": "0.23.0#457e789b3d1202543297a350643cf459f836cade38934e7a4cf6a39e7cde2905,0.24.0#2660c5e9157bf76d2db1294e4a9feba604ef610819a3b591088d0d8392a3290f"
-        },
-        {
-          "name": "fontique",
-          "source": "registry+https://github.com/rust-lang/crates.io-index",
-          "from": "0.13.0#eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8",
-          "to": "0.13.0#eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8,0.14.0#ed8fc5fa81f4bf159a67873d2536575bc7b6e4cc21453aa232573372b19aac6b"
         },
         {
           "name": "gif",
@@ -1092,7 +1096,7 @@
       "manifest": "crates/katana-chat-ui-egui/Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "f508af1dce5013f452c9b0dd41849d5f1ebc1563b8e94dda8ec2822a629658bf",
-      "lock_sha256": "87f1e7e2c366eaab8e4d6323056b4d3fbb6f23f0370b76ce3c0d306922ad914f",
+      "lock_sha256": "d283075cda034a50f1946bf5f02b8a9c6092e40bcb4725c11c4ac83d59212a83",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-chat-ui-egui/Cargo.toml"
@@ -2161,8 +2165,8 @@
     {
       "manifest": "crates/katana-chat-ui-floem/Cargo.toml",
       "lockfile": "Cargo.lock",
-      "manifest_sha256": "83239ae84bbe4b553f276b1e2233da825f875694053a35e89e050374d425d62a",
-      "lock_sha256": "87f1e7e2c366eaab8e4d6323056b4d3fbb6f23f0370b76ce3c0d306922ad914f",
+      "manifest_sha256": "d66d1f8642975641a8c726f5f3140b8aec3db7e22e228400a6dde629a6625e8c",
+      "lock_sha256": "d283075cda034a50f1946bf5f02b8a9c6092e40bcb4725c11c4ac83d59212a83",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-chat-ui-floem/Cargo.toml"
@@ -2179,6 +2183,12 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "0.2.0#e5557d9d94ee5c7f65c6d84f416591b92ae50fa1e173dea021cfc2399edc3235",
           "to": "0.3.0#e18c7133e16778fca38bf1202f1b08926b90ecc8d88b27c9f4c828231e3bed49"
+        },
+        {
+          "name": "fontique",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.0#eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8",
+          "to": "0.13.0#eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8,0.14.0#ed8fc5fa81f4bf159a67873d2536575bc7b6e4cc21453aa232573372b19aac6b"
         },
         {
           "name": "katana-chat-ui",
@@ -2439,12 +2449,6 @@
           "source": "registry+https://github.com/rust-lang/crates.io-index",
           "from": "0.16.2#b0299020c3ef3f60f526a4f64ab4a3d4ce116b1acbf24cdd22da0068e5d81dc3,0.21.0#37be9fc20d966be438cd57a45767f73349477fb0f85ce86e000557f787298afb,0.23.0#457e789b3d1202543297a350643cf459f836cade38934e7a4cf6a39e7cde2905,0.24.0#2660c5e9157bf76d2db1294e4a9feba604ef610819a3b591088d0d8392a3290f",
           "to": "0.23.0#457e789b3d1202543297a350643cf459f836cade38934e7a4cf6a39e7cde2905,0.24.0#2660c5e9157bf76d2db1294e4a9feba604ef610819a3b591088d0d8392a3290f"
-        },
-        {
-          "name": "fontique",
-          "source": "registry+https://github.com/rust-lang/crates.io-index",
-          "from": "0.13.0#eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8",
-          "to": "0.13.0#eb17c03da08e75b2a84346a7548f34c038fa24d9d5cb12b1ed18c1ea8dbe86d8,0.14.0#ed8fc5fa81f4bf159a67873d2536575bc7b6e4cc21453aa232573372b19aac6b"
         },
         {
           "name": "gif",
@@ -3232,7 +3236,7 @@
       "manifest": "crates/katana-chat-ui-gpui/Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "41b184f8f15b5530979797b8ef3db305c5e3686530cd180424e7a71ecdcb90ef",
-      "lock_sha256": "87f1e7e2c366eaab8e4d6323056b4d3fbb6f23f0370b76ce3c0d306922ad914f",
+      "lock_sha256": "d283075cda034a50f1946bf5f02b8a9c6092e40bcb4725c11c4ac83d59212a83",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-chat-ui-gpui/Cargo.toml"
@@ -4302,7 +4306,7 @@
       "manifest": "crates/katana-chat-ui/Cargo.toml",
       "lockfile": "Cargo.lock",
       "manifest_sha256": "976d3612ed491898313aed46ed4a40f693933688b8ce51d53789594337c9e987",
-      "lock_sha256": "87f1e7e2c366eaab8e4d6323056b4d3fbb6f23f0370b76ce3c0d306922ad914f",
+      "lock_sha256": "d283075cda034a50f1946bf5f02b8a9c6092e40bcb4725c11c4ac83d59212a83",
       "changed_files": [
         "Cargo.lock",
         "crates/katana-chat-ui/Cargo.toml"
@@ -5498,8 +5502,8 @@
     {
       "manifest": "tools/e2e-host-app/Cargo.toml",
       "lockfile": "tools/e2e-host-app/Cargo.lock",
-      "manifest_sha256": "84f393242de9c7d999b7ed586d5b1f89ba0b5ab59b07945282a7b0c98d0e1a75",
-      "lock_sha256": "185a5b09873df0b319276f7439653edb758219f996a7ff7373b1a78dd667234d",
+      "manifest_sha256": "ba023e4825b534d1aafe5acea8bac0d23b1fe7dcc8f1372fa03404d6df79788f",
+      "lock_sha256": "0d8106f9218f260782108bd600d5f0d82ae4722367d5bbb9cac9b591e32cb7db",
       "changed_files": [
         "tools/e2e-host-app/Cargo.lock",
         "tools/e2e-host-app/Cargo.toml"
@@ -7020,8 +7024,8 @@
     {
       "manifest": "tools/manual-host-floem/Cargo.toml",
       "lockfile": "tools/manual-host-floem/Cargo.lock",
-      "manifest_sha256": "112e46f71484674eefcd31898e534c71b0ee81611cd32cb8c2b08b6927090142",
-      "lock_sha256": "287688d2128304fa25418df278e1e61d8cb2d2fa09b417ccc737dd6d1a1d6e78",
+      "manifest_sha256": "10b241649e2ca5c84464cadf53db005cadbb327b38916ea535d44026c959f682",
+      "lock_sha256": "c4d8e9bb7523924c1484c6fea0388a12a19ac0de6ecbe3aeb155279a418759b9",
       "changed_files": [
         "tools/manual-host-floem/Cargo.lock",
         "tools/manual-host-floem/Cargo.toml"
@@ -8610,5 +8614,61 @@
         }
       ]
     }
-  ]
+  ],
+  "push_base": "3f759459a4f000dba30e4878f3be16e1a2d40280",
+  "scopes": [
+    {
+      "manifest": "Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "50717d3fb55ef1a248bde602bf8d0b48e75ee47c1e4ea5b65bfdefd89632ffb4",
+      "lock_sha256": "d283075cda034a50f1946bf5f02b8a9c6092e40bcb4725c11c4ac83d59212a83",
+      "changed_files": [
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "direct_changes": [],
+      "transitive_changes": []
+    },
+    {
+      "manifest": "crates/katana-chat-ui-floem/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "d66d1f8642975641a8c726f5f3140b8aec3db7e22e228400a6dde629a6625e8c",
+      "lock_sha256": "d283075cda034a50f1946bf5f02b8a9c6092e40bcb4725c11c4ac83d59212a83",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-floem/Cargo.toml"
+      ],
+      "direct_changes": [],
+      "transitive_changes": []
+    },
+    {
+      "manifest": "tools/e2e-host-app/Cargo.toml",
+      "lockfile": "tools/e2e-host-app/Cargo.lock",
+      "manifest_sha256": "ba023e4825b534d1aafe5acea8bac0d23b1fe7dcc8f1372fa03404d6df79788f",
+      "lock_sha256": "0d8106f9218f260782108bd600d5f0d82ae4722367d5bbb9cac9b591e32cb7db",
+      "changed_files": [
+        "tools/e2e-host-app/Cargo.lock",
+        "tools/e2e-host-app/Cargo.toml"
+      ],
+      "direct_changes": [],
+      "transitive_changes": []
+    },
+    {
+      "manifest": "tools/manual-host-floem/Cargo.toml",
+      "lockfile": "tools/manual-host-floem/Cargo.lock",
+      "manifest_sha256": "10b241649e2ca5c84464cadf53db005cadbb327b38916ea535d44026c959f682",
+      "lock_sha256": "c4d8e9bb7523924c1484c6fea0388a12a19ac0de6ecbe3aeb155279a418759b9",
+      "changed_files": [
+        "tools/manual-host-floem/Cargo.lock",
+        "tools/manual-host-floem/Cargo.toml"
+      ],
+      "direct_changes": [],
+      "transitive_changes": []
+    }
+  ],
+  "fontconfig": {
+    "url": "https://crates.io/crates/fontique/0.14.0",
+    "feature": "fontconfig-dlopen",
+    "reason": "egui と Floem の同時使用時に両方の Fontique が共有する yeslogic-fontconfig-sys 6.0.2 の読み込み方式を統一する。既存版の機能選択のみを変更し、Floem を直接使うホストにも Rust 1.96 の下限を明記した。"
+  }
 }

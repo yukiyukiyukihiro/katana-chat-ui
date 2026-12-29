@@ -32,3 +32,4 @@ quote = "1"
 syn = { version = "3", features = ["full", "visit"] }
 katana-ast-lint = "0.7.0"
 katana-ui-core = { version = "0.9.2", default-features = false }
+fontique = { version = "0.14.0", default-features = false }

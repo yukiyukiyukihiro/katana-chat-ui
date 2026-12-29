@@ -13,6 +13,8 @@ floem = { version = "0.3", default-features = false, features = ["editor", "vell
 
 初期化には `Application::open_window` を使い、ウィンドウのフォーカスと入力欄のフォーカスを区別する。組み込み例は [Floem ホスト](../tools/manual-host-floem/src/main.rs) を参照。
 
+Linux と対象の BSD では、egui と Floem を同じアプリに組み込めるよう、Floem アダプターも Fontconfig を動的に読み込む。実行環境には Fontconfig の共有ライブラリが必要になる。
+
 貼り付けは V の押下時に通知された Control または Meta で判定する。直前のキーだけから Control を推定しない。アプリ側が同じ入力を二重に処理すると、貼り付けた文字列が重複する。
 
 ## 共通の API
