@@ -10,9 +10,10 @@ mod provider;
 #[cfg(test)]
 mod state;
 
-use floem::views::{Decorators, container, label};
+use floem::event::listener;
+use floem::views::{Decorators, Label, Stack};
 use floem::window::WindowConfig;
-use floem::{AnyView, Application, IntoView, View};
+use floem::{AnyView, Application, HasViewId, IntoView, ParentView};
 use katana_chat_ui::kuc::ChatUiAction;
 use katana_chat_ui_floem::{FloemChatView, FloemKucCallbacks};
 use kcu_host_support::ChatHostEffect;
@@ -46,9 +47,9 @@ impl ManualFloemHost {
         ) {
             Ok(chat) => {
                 let chat = if renderer_control {
-                    let chat_id = chat.id();
-                    chat.on_resize(move |_| {
-                        let rect = chat_id.get_content_rect();
+                    let chat_id = chat.view_id();
+                    chat.on_event_cont(listener::LayoutChanged, move |_, _| {
+                        let rect = chat_id.local_content_rect();
                         eprintln!(
                             "FLOEM RENDERER CONTROL RASTER_RECT width={:.0} height={:.0}",
                             rect.width(),
@@ -66,7 +67,7 @@ impl ManualFloemHost {
     }
 
     fn chat_container(view: impl IntoView + 'static) -> impl IntoView {
-        container(view).style(Self::chat_style)
+        Stack::new().children(view).style(Self::chat_style)
     }
 
     fn chat_style(style: floem::style::Style) -> floem::style::Style {
@@ -81,7 +82,7 @@ impl ManualFloemHost {
     fn mount_failure(error: String) -> impl IntoView {
         eprintln!("manual-host-floem KUC mount failed: {error}");
         let message = format!("KUC mount failed: {error}");
-        container(label(move || message.clone())).style(Self::chat_style)
+        Self::chat_container(Label::new(move || message.clone())).style(Self::chat_style)
     }
 
     fn action_handler(state: ManagedFloemState) -> impl Fn(ChatUiAction) + 'static {
@@ -138,19 +139,23 @@ fn main() {
 
 fn run_fixture(fixture: fixture::Fixture, renderer_control: bool) {
     let size = (f64::from(fixture.width), f64::from(fixture.height));
-    match fixture::view(fixture.surface) {
-        Ok(view) => run_host(move || controlled_view(view, renderer_control), size),
-        Err(error) => fatal_fixture(&error),
-    }
+    /* WHY: Floem は表示先と異なるルートで作ったビューを拒否する。 */
+    run_host(
+        move || match fixture::view(fixture.surface) {
+            Ok(view) => controlled_view(view, renderer_control),
+            Err(error) => fatal_fixture(&error),
+        },
+        size,
+    );
 }
 
 fn controlled_view(view: AnyView, renderer_control: bool) -> AnyView {
     if !renderer_control {
         return view;
     }
-    let view_id = view.id();
-    let view = view.on_resize(move |_| {
-        let rect = view_id.get_content_rect();
+    let view_id = view.view_id();
+    let view = view.on_event_cont(listener::LayoutChanged, move |_, _| {
+        let rect = view_id.local_content_rect();
         eprintln!(
             "FLOEM RENDERER CONTROL CONTAINER_RECT width={:.0} height={:.0}",
             rect.width(),
@@ -172,7 +177,7 @@ fn fatal_fixture(error: &str) -> ! {
 
 fn run_host(view: impl FnOnce() -> AnyView + 'static, size: (f64, f64)) {
     Application::new()
-        .window(
+        .open_window(
             move |_| view(),
             Some(
                 WindowConfig::default()

@@ -1,60 +1,77 @@
 use floem::{
-    event::Event,
-    keyboard::{Key, KeyEventExtModifierSupplement, Modifiers, NamedKey},
+    event::{Event, FocusEvent, ImeEvent, KeyEvent},
+    ui_events::{
+        keyboard::{Key, KeyState, Modifiers, NamedKey},
+        pointer::{PointerButton, PointerEvent},
+    },
 };
 use katana_chat_ui::kuc::{ChatUiRuntimeCompositionPhase, ChatUiRuntimeInput, ChatUiRuntimeKey};
 
 pub(super) fn event_input(event: &Event, active: bool) -> Option<ChatUiRuntimeInput> {
     match event {
-        Event::PointerDown(event) if event.button.is_primary() => {
-            Some(ChatUiRuntimeInput::PointerPress {
-                x: event.pos.x as f32,
-                y: event.pos.y as f32,
-                extend_selection: event.modifiers.shift(),
+        Event::Pointer(pointer) => pointer_input(pointer, active),
+        Event::PointerWheel(wheel) => {
+            let pos = wheel.state.logical_point();
+            let delta = wheel.scroll_delta(None, None);
+            Some(ChatUiRuntimeInput::Scroll {
+                x: pos.x as f32,
+                y: pos.y as f32,
+                delta_x: delta.x.round() as i32,
+                delta_y: delta.y.round() as i32,
             })
         }
-        Event::PointerMove(event) if active => Some(ChatUiRuntimeInput::PointerDrag {
-            x: event.pos.x as f32,
-            y: event.pos.y as f32,
-        }),
-        Event::PointerUp(event) if event.button.is_primary() && active => {
-            Some(ChatUiRuntimeInput::PointerRelease)
-        }
-        Event::PointerWheel(event) => Some(ChatUiRuntimeInput::Scroll {
-            x: event.pos.x as f32,
-            y: event.pos.y as f32,
-            delta_x: event.delta.x.round() as i32,
-            delta_y: event.delta.y.round() as i32,
-        }),
-        Event::KeyDown(event) => key_input(event),
-        _ => composition_input(event),
+        Event::Key(key) if key.state == KeyState::Down => key_input(key),
+        Event::Ime(ime) => composition_input(ime),
+        Event::Focus(FocusEvent::Lost) => Some(ChatUiRuntimeInput::FocusLost),
+        _ => None,
     }
 }
 
-fn composition_input(event: &Event) -> Option<ChatUiRuntimeInput> {
+fn pointer_input(event: &PointerEvent, active: bool) -> Option<ChatUiRuntimeInput> {
     match event {
-        Event::ImeEnabled => Some(composition(
+        PointerEvent::Down(press) if press.button == Some(PointerButton::Primary) => {
+            let pos = press.state.logical_point();
+            Some(ChatUiRuntimeInput::PointerPress {
+                x: pos.x as f32,
+                y: pos.y as f32,
+                extend_selection: press.state.modifiers.contains(Modifiers::SHIFT),
+            })
+        }
+        PointerEvent::Move(motion) if active => {
+            let pos = motion.current.logical_point();
+            Some(ChatUiRuntimeInput::PointerDrag {
+                x: pos.x as f32,
+                y: pos.y as f32,
+            })
+        }
+        PointerEvent::Up(release) if active && release.button == Some(PointerButton::Primary) => {
+            Some(ChatUiRuntimeInput::PointerRelease)
+        }
+        _ => None,
+    }
+}
+
+fn composition_input(event: &ImeEvent) -> Option<ChatUiRuntimeInput> {
+    match event {
+        ImeEvent::Enabled => Some(composition(
             ChatUiRuntimeCompositionPhase::Start,
             String::new(),
             0,
         )),
-        Event::ImePreedit { text, cursor } => Some(composition(
+        ImeEvent::Preedit { text, cursor } => Some(composition(
             ChatUiRuntimeCompositionPhase::Update,
             text.clone(),
             cursor.map_or(text.len(), |(_, end)| end),
         )),
-        Event::ImeCommit(text) => Some(ChatUiRuntimeInput::ImeCommit(text.clone())),
-        Event::ImeDisabled => Some(ChatUiRuntimeInput::ImeCancel),
-        Event::FocusLost => Some(ChatUiRuntimeInput::FocusLost),
+        ImeEvent::Commit(text) => Some(ChatUiRuntimeInput::ImeCommit(text.clone())),
+        ImeEvent::Disabled => Some(ChatUiRuntimeInput::ImeCancel),
         _ => None,
     }
 }
 
 pub(super) fn is_paste(event: &Event) -> bool {
-    let Event::KeyDown(event) = event else {
-        return false;
-    };
-    paste_shortcut(event)
+    matches!(event, Event::Key(key) if key.state == KeyState::Down && primary(key)
+        && matches!(&key.key, Key::Character(value) if value.eq_ignore_ascii_case("v")))
 }
 
 fn composition(
@@ -69,49 +86,25 @@ fn composition(
     }
 }
 
-fn key_input(event: &floem::keyboard::KeyEvent) -> Option<ChatUiRuntimeInput> {
+fn key_input(event: &KeyEvent) -> Option<ChatUiRuntimeInput> {
+    let text = match &event.key {
+        Key::Character(text) => Some(text.as_str()),
+        _ => None,
+    };
     key_input_parts(
-        &event.key.logical_key,
-        event.key.text.as_deref(),
-        event.modifiers.shift(),
+        &event.key,
+        text,
+        event.modifiers.contains(Modifiers::SHIFT),
         primary(event),
-        event.key.repeat,
+        event.repeat,
     )
 }
 
-fn paste_shortcut(event: &floem::keyboard::KeyEvent) -> bool {
-    matches!(&event.key.logical_key, Key::Character(value)
-        if primary(event) && value.eq_ignore_ascii_case("v"))
-        || unreported_linux_control_v(event)
-}
-
-fn unreported_linux_control_v(event: &floem::keyboard::KeyEvent) -> bool {
-    cfg!(target_os = "linux")
-        && unreported_control_v_parts(
-            &event.key.logical_key,
-            event.key.text.as_deref(),
-            &event.key.key_without_modifiers(),
-            event.key.text_with_all_modifiers(),
-            event.modifiers,
-        )
-}
-
-pub(super) fn unreported_control_v_parts(
-    logical_key: &Key,
-    text: Option<&str>,
-    key_without_modifiers: &Key,
-    text_with_all_modifiers: Option<&str>,
-    modifiers: Modifiers,
-) -> bool {
-    matches!(logical_key, Key::Character(value) if value.eq_ignore_ascii_case("v"))
-        && matches!(text, Some(value) if value.eq_ignore_ascii_case("v"))
-        && matches!(key_without_modifiers, Key::Character(value) if value.eq_ignore_ascii_case("v"))
-        && text_with_all_modifiers == Some("\u{16}")
-        && !modifiers.control()
-        && !modifiers.meta()
-        && !modifiers.alt()
-        && !modifiers.altgr()
-        && !modifiers.shift()
+fn primary(event: &KeyEvent) -> bool {
+    event
+        .modifiers
+        .intersects(Modifiers::CONTROL | Modifiers::META)
+        && !event.modifiers.contains(Modifiers::ALT_GRAPH)
 }
 
 pub(super) fn key_input_parts(
@@ -147,8 +140,4 @@ pub(super) fn key_input_parts(
         _ => None,
     };
     key.map(ChatUiRuntimeInput::Key)
-}
-
-fn primary(event: &floem::keyboard::KeyEvent) -> bool {
-    event.modifiers.meta() || event.modifiers.control()
 }

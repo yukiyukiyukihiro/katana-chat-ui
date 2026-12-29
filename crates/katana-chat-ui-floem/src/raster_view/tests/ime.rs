@@ -1,4 +1,4 @@
-use floem::event::Event;
+use floem::event::{Event, ImeEvent};
 use katana_chat_ui::kuc::{ChatUiRuntimeCompositionPhase, ChatUiRuntimeInput};
 
 use super::event_input;
@@ -23,8 +23,8 @@ fn preedit_caret(cursor: Option<(usize, usize)>) -> usize {
 }
 
 fn preedit(cursor: Option<(usize, usize)>) -> Event {
-    Event::ImePreedit {
+    Event::Ime(ImeEvent::Preedit {
         text: PREEDIT.to_string(),
         cursor,
-    }
+    })
 }

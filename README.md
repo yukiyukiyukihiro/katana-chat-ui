@@ -23,10 +23,10 @@ KCU shares a single KUC chat surface across egui, Floem, and GPUI. It includes
 the chat state, input draft, attachments, safe Markdown subset, theme tokens,
 icon overrides, text catalog, vendor capabilities, and output handoff.
 
-KCU 0.4 uses KUC 0.9. Applications that name KUC types in their own code
-should update both dependencies together, including when using
-`ChatUiTree::tree()`. The [migration guide](docs/migration-0.4.md) lists
-the affected types and the opt-in ACP v2 Preview API.
+KCU 0.5 uses KUC 0.9.2 and updates the optional Floem adapter to Floem 0.3.
+Applications that pass signals or mount views should follow the
+[Floem migration guide](docs/migration-0.5.md). See the [0.4 guide](docs/migration-0.4.md)
+for the shared KUC types and the opt-in ACP v2 Preview API.
 Existing provider connections continue to use ACP v1. See the
 [compatibility record](docs/acp-compatibility.md) for provider-specific checks.
 

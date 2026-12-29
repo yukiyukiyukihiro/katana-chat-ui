@@ -69,7 +69,7 @@ def case(kind):
             result["expected_composer"] = expected
             chat = next(r["value"] for r in reversed(bounds) if r["value"]["name"] == "chat")
             x,y = shared.view_input_point(chat,expected,measured)
-            result["input_point"] = {"x":x,"y":y,"basis":"public standalone composer + compute-layout window origin; native callback validates focus"}
+            result["input_point"] = {"x":x,"y":y,"basis":"public standalone composer + paint-time visual window origin; native callback validates focus"}
             safe_input = True
             shared.command(["xdotool", "windowactivate", "--sync", win], check=True)
             click(win,x,y)

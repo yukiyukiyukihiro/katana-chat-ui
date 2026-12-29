@@ -10,7 +10,7 @@ use std::{
 };
 
 use floem::{
-    action::exec_after,
+    Timer,
     reactive::{RwSignal, SignalUpdate},
 };
 use katana_chat_ui::{ChatUiAction, ChatUiSurface};

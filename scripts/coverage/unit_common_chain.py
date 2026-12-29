@@ -86,7 +86,7 @@ class EngineFixture:
             case['input_point']={'x':100,'y':264}
             case['window_geometry']={'WIDTH':'1280','HEIGHT':'900'}
             case['expected_composer']={'x':0,'y':156,'width':200,'height':88}
-            case['real_view_bounds']=[{'value':{'name':'chat','geometry_source':'compute-layout-window-origin',
+            case['real_view_bounds']=[{'value':{'name':'chat','geometry_source':'paint-window-visual-rect-no-clip',
                 'x0':0,'y0':0,'x1':1280,'y1':836,'layout_x0':0,'layout_y0':64,'layout_x1':1280,'layout_y1':900}}]
             query={'selection':'CLIPBOARD','owner':0,'display':':99','observed_at':start+0.1}
             case['clipboard_noowner']={'selection':'CLIPBOARD','before':query,'after':dict(query,observed_at=start+0.4),

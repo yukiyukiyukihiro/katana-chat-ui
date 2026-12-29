@@ -1,7 +1,7 @@
 use std::{cell::RefCell, rc::Rc};
 
 use floem::{
-    event::Event,
+    event::{Event, ImeEvent},
     reactive::{RwSignal, SignalGet},
 };
 use katana_chat_ui::ChatUiAction;
@@ -36,9 +36,9 @@ fn repeated_focus_loss_and_late_ime_events_do_not_commit_or_submit() -> Result<(
 
     view.lose_focus();
     view.lose_focus();
-    dispatch_event(&mut view, Event::ImeDisabled)?;
+    dispatch_event(&mut view, Event::Ime(ImeEvent::Disabled))?;
     dispatch_event(&mut view, preedit("late"))?;
-    dispatch_event(&mut view, Event::ImeCommit("stale".into()))?;
+    dispatch_event(&mut view, Event::Ime(ImeEvent::Commit("stale".into())))?;
     render_and_assert_marked(&mut view, false)?;
 
     assert_eq!(view.draft.get_untracked(), "日本語");
@@ -56,10 +56,10 @@ fn refocus_after_loss_accepts_new_preedit_and_commits_exactly_once() -> Result<(
     render_and_assert_marked(&mut view, false)?;
 
     focus(&mut view)?;
-    dispatch_event(&mut view, Event::ImeEnabled)?;
+    dispatch_event(&mut view, Event::Ime(ImeEvent::Enabled))?;
     dispatch_event(&mut view, preedit("日本語"))?;
     render_and_assert_marked(&mut view, true)?;
-    dispatch_event(&mut view, Event::ImeCommit("日本語".into()))?;
+    dispatch_event(&mut view, Event::Ime(ImeEvent::Commit("日本語".into())))?;
     render_and_assert_marked(&mut view, false)?;
 
     assert_eq!(view.draft.get_untracked(), "日本語日本語");
@@ -81,17 +81,17 @@ pub(in crate::raster_view::host) fn composing_view(
     .map_err(|error| error.to_string())?;
     view.render(viewport()).map_err(|error| error.to_string())?;
     focus(&mut view)?;
-    dispatch_event(&mut view, Event::ImeEnabled)?;
+    dispatch_event(&mut view, Event::Ime(ImeEvent::Enabled))?;
     dispatch_event(&mut view, preedit("てすと"))?;
     render_and_assert_marked(&mut view, true)?;
     Ok(view)
 }
 
 fn preedit(text: &str) -> Event {
-    Event::ImePreedit {
+    Event::Ime(ImeEvent::Preedit {
         text: text.to_string(),
         cursor: Some((0, text.len())),
-    }
+    })
 }
 
 pub(in crate::raster_view::host) fn render_and_assert_marked(

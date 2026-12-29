@@ -12,7 +12,6 @@ use katana_chat_ui::{
 
 use super::{FloemKucCallbacks, image::image};
 
-mod chord;
 mod focus;
 mod ime_trace;
 mod platform;
@@ -26,10 +25,9 @@ pub(super) struct RasterChatView<OnAction, OnDraft> {
     scale_factor: f32,
     callbacks: FloemKucCallbacks<OnAction, OnDraft>,
     frame: Option<ChatUiRuntimeFrame>,
-    image: Option<floem::peniko::Image>,
+    image: Option<floem::peniko::ImageBrush>,
     image_hash: Vec<u8>,
     ime_trace_seq: u64,
-    control: chord::ControlPress,
     window_inactive: bool,
 }
 
@@ -46,8 +44,6 @@ where
     ) -> Result<Self, ChatUiRuntimeError> {
         let runtime = ChatUiRuntime::light(&surface.get_untracked())?;
         let id = ViewId::new();
-        id.keyboard_navigable();
-        focus::register(id);
         Ok(Self {
             id,
             runtime,
@@ -63,7 +59,6 @@ where
             image: None,
             image_hash: Vec::new(),
             ime_trace_seq: 0,
-            control: chord::ControlPress::default(),
             window_inactive: false,
         })
     }
@@ -71,7 +66,7 @@ where
     fn refresh(
         &mut self,
         viewport: Option<ChatUiRuntimeViewport>,
-    ) -> Option<&floem::peniko::Image> {
+    ) -> Option<&floem::peniko::ImageBrush> {
         if let Err(error) = self.render(viewport?) {
             self.report_runtime_error(error);
             return None;
@@ -95,7 +90,7 @@ where
     }
 
     fn viewport(&self) -> Option<ChatUiRuntimeViewport> {
-        let rect = self.id.get_content_rect();
+        let rect = self.id.local_content_rect();
         (rect.width() > 0.0 && rect.height() > 0.0).then(|| {
             ChatUiRuntimeViewport::new(
                 rect.width().ceil() as u32,

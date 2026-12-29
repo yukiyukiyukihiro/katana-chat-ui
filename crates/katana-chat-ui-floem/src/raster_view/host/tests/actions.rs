@@ -2,9 +2,8 @@ use std::{cell::RefCell, rc::Rc};
 
 use floem::{
     event::Event,
-    kurbo::Point,
-    pointer::{PointerButton, PointerInputEvent},
     reactive::{RwSignal, SignalUpdate},
+    ui_events::pointer::{PointerButton, PointerButtonEvent, PointerEvent, PointerState},
 };
 use katana_chat_ui::{
     ChatSession, ChatUiAction, ChatUiActionMapper, ChatUiHistorySessionSurface, ChatUiSurface,
@@ -79,12 +78,16 @@ fn click_action(
     expected: ChatUiAction,
 ) -> Result<(), String> {
     let point = action_point(view, &expected)?;
-    let event = Event::PointerDown(PointerInputEvent {
-        pos: Point::new(f64::from(point.0), f64::from(point.1)),
-        button: PointerButton::Primary,
-        modifiers: Default::default(),
-        count: 1,
-    });
+    let event = Event::Pointer(PointerEvent::Down(PointerButtonEvent {
+        button: Some(PointerButton::Primary),
+        pointer: crate::raster_view::tests::mouse(),
+        state: PointerState {
+            position: floem::dpi::PhysicalPosition::new(f64::from(point.0), f64::from(point.1)),
+            count: 1,
+            scale_factor: 1.0,
+            ..Default::default()
+        },
+    }));
     let input = event_input(&event, false).ok_or("Floem pointer was not mapped")?;
     view.dispatch(input);
     Ok(())

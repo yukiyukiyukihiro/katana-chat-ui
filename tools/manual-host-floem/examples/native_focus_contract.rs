@@ -10,10 +10,10 @@ mod input_observer;
 use diagnostics::{fatal, object, record};
 
 use floem::{
-    Application, IntoView, View, ViewId,
-    event::EventListener,
+    Application, HasViewId, IntoView, ParentView, ViewId,
+    event::listener,
     reactive::RwSignal,
-    views::{Decorators, button, container, h_stack, label, v_stack},
+    views::{Button, Decorators, Label, Stack},
     window::WindowConfig,
 };
 use katana_chat_ui::{ChatSession, ChatUiSurface};
@@ -63,15 +63,15 @@ fn measure_composer(model: &ChatUiSurface) {
 }
 
 fn observe_chat(chat: impl IntoView, id: ViewId) -> impl IntoView {
-    chat.on_event_cont(EventListener::FocusLost, move |_| {
+    chat.on_event_cont(listener::FocusLost, move |_, _| {
         record("chat-focus-lost", true);
         /* WHY: 観測用再描画だけを要求し、IME解除やKUCへのイベント転送は製品へ委ねる。 */
         id.request_paint();
     })
-    .on_event_cont(EventListener::FocusGained, move |_| {
+    .on_event_cont(listener::FocusGained, move |_, _| {
         record("chat-focus-gained", true);
     })
-    .on_event_cont(EventListener::WindowLostFocus, move |_| {
+    .on_event_cont(listener::WindowLostFocus, move |_, _| {
         record("chat-window-lost-focus", true);
         id.request_paint();
     })
@@ -92,16 +92,16 @@ fn mounted_chat(model: ChatUiSurface) -> (impl IntoView, ViewId) {
         Ok(chat) => chat,
         Err(error) => fatal(error),
     };
-    let id = chat.id();
+    let id = chat.view_id();
     (observe_chat(input_observer::observe(chat, "chat"), id), id)
 }
 
 fn sibling_control() -> impl IntoView {
-    let sibling = button(label(|| "Move focus here"));
-    let id = sibling.id();
+    let sibling = Button::new().children(Label::new(|| "Move focus here"));
+    let id = sibling.view_id();
     let sibling = sibling
-        .action(move || id.request_focus())
-        .on_event_cont(EventListener::FocusGained, |_| {
+        .on_click(move |_| id.request_focus())
+        .on_event_cont(listener::FocusGained, |_, _| {
             record("sibling-focus-gained", true);
         })
         .style(|style| style.width(SIBLING_CONTROL_WIDTH).height(CONTROL_HEIGHT));
@@ -109,10 +109,11 @@ fn sibling_control() -> impl IntoView {
 }
 
 fn quit_control() -> impl IntoView {
-    button(label(|| "Finish probe"))
-        .action(|| {
+    Button::new()
+        .children(Label::new(|| "Finish probe"))
+        .on_click(|_| {
             record("quit-requested", true);
-            floem::quit_app();
+            Application::quit();
         })
         .style(|style| style.width(QUIT_CONTROL_WIDTH).height(CONTROL_HEIGHT))
 }
@@ -123,33 +124,39 @@ fn view() -> impl IntoView {
     let model = ChatUiSurface::from_render_model(&session.render_model());
     measure_composer(&model);
     let (chat, id) = mounted_chat(model);
-    let top = h_stack((sibling_control(), quit_control()))
+    let top = Stack::horizontal()
+        .children((sibling_control(), quit_control()))
         .style(|style| style.height(CONTROL_ROW_HEIGHT).gap(CONTROL_GAP));
-    let root = v_stack((
-        top,
-        container(chat).style(|style| {
-            style
-                .width(WINDOW_WIDTH)
-                .height(CHAT_VIEWPORT_HEIGHT as f64)
-        }),
-    ))
-    .style(|style| style.width(WINDOW_WIDTH).height(WINDOW_HEIGHT));
-    root.on_event_cont(EventListener::WindowLostFocus, move |_| {
+    let root = Stack::vertical()
+        .children((
+            top,
+            Stack::new().children(chat).style(|style| {
+                style
+                    .width(WINDOW_WIDTH)
+                    .height(CHAT_VIEWPORT_HEIGHT as f64)
+            }),
+        ))
+        .style(|style| style.width(WINDOW_WIDTH).height(WINDOW_HEIGHT));
+    root.on_event_cont(listener::WindowLostFocus, move |_, _| {
         record("window-lost-focus", true);
         id.request_paint();
     })
 }
 
-fn main() {
+fn record_startup() {
     record(
         "startup",
         object([
-            ("mount_scale_argument", 1.0.into()),
+            ("mount_scale_argument", MOUNT_SCALE.into()),
             ("native_scale", "unknown".into()),
         ]),
     );
+}
+
+fn main() {
+    record_startup();
     Application::new()
-        .window(
+        .open_window(
             |_| view().into_any(),
             Some(
                 WindowConfig::default()
@@ -157,8 +164,12 @@ fn main() {
                     .size((WINDOW_WIDTH, WINDOW_HEIGHT)),
             ),
         )
-        .window(
-            |_| button(label(|| "Private blur target")).into_any(),
+        .open_window(
+            |_| {
+                Button::new()
+                    .children(Label::new(|| "Private blur target"))
+                    .into_any()
+            },
             Some(
                 WindowConfig::default()
                     .title("KCU isolated blur target attempt2")
