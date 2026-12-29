@@ -2,20 +2,49 @@ use floem::{
     event::{Event, FocusEvent, ImeEvent, WindowEvent},
     ui_events::keyboard::{Key, KeyState, KeyboardEvent, Modifiers, NamedKey},
 };
-use katana_chat_ui::kuc::ChatUiRuntimeInput as Input;
+use katana_chat_ui::kuc::{ChatUiRuntimeInput as Input, ChatUiRuntimeKey};
 
 use super::super::events::{event_input, is_paste};
 
 fn press(key: Key, modifiers: Modifiers) -> Event {
+    key_event(key, modifiers, KeyState::Down)
+}
+
+fn key_event(key: Key, modifiers: Modifiers, state: KeyState) -> Event {
     Event::Key(
         KeyboardEvent {
             key,
             modifiers,
-            state: KeyState::Down,
+            state,
             ..Default::default()
         }
         .into(),
     )
+}
+
+#[test]
+fn releasing_a_key_does_not_repeat_text_or_submit() {
+    for (key, modifiers, expected) in [
+        (
+            Key::Character("v".into()),
+            Modifiers::empty(),
+            Input::Text("v".into()),
+        ),
+        (
+            Key::Named(NamedKey::Enter),
+            Modifiers::CONTROL,
+            Input::Key(ChatUiRuntimeKey::Enter {
+                shift: false,
+                command: true,
+            }),
+        ),
+    ] {
+        let down = press(key.clone(), modifiers);
+        let up = key_event(key, modifiers, KeyState::Up);
+        assert_eq!(event_input(&down, false), Some(expected));
+        assert_eq!(event_input(&up, false), None);
+        assert!(!is_paste(&up));
+    }
 }
 
 #[test]
