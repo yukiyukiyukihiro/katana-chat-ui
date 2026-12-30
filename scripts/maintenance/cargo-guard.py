@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -46,6 +47,13 @@ def guard_lock(root: Path, cleanup: bool):
         yield lock if acquire(lock, blocking=not cleanup) else None
 
 
+def test_environment(command: list[str], inherited, platform: str):
+    # Mac の /usr/bin/python3 は子ごとに開発ツールを探索する。検査元と同じ実体に固定する。
+    if platform == "darwin" and cargo_subcommand(command) in {"test", "llvm-cov"}:
+        return dict(inherited, KCU_ACP_TEST_PYTHON=str(Path(sys.executable).resolve(strict=True)))
+    return inherited
+
+
 def run(command: list[str], cleanup: bool, root: Path) -> int:
     with guard_lock(root, cleanup) as lock:
         if lock is None:
@@ -60,7 +68,10 @@ def run(command: list[str], cleanup: bool, root: Path) -> int:
         if cleanup and active_open_files(targets):
             print("active cargo target files detected; refusing cache maintenance", file=sys.stderr)
             return 3
-        result = subprocess.run(command, cwd=root if cleanup else None, check=False)
+        result = subprocess.run(
+            command, cwd=root if cleanup else None, check=False,
+            env=test_environment(command, os.environ, sys.platform),
+        )
         if not cleanup or _operation_index(command)[0] != "clean":
             return result.returncode
         if result.returncode != 0:

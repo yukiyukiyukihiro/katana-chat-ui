@@ -7,6 +7,7 @@ mode = sys.argv[1]
 
 def send(**row):
     print(json.dumps(dict(jsonrpc='2.0', **row)), flush=True)
+    mark("sent")
 
 
 def update(kind, **data):
@@ -22,6 +23,7 @@ def permission(key, session):
 
 for line in sys.stdin:
     msg = json.loads(line)
+    received(msg)
     method = msg.get("method")
     params = msg.get("params", {})
     key = msg.get("id")

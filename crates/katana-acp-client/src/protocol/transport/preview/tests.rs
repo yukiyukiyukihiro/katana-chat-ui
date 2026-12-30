@@ -1,9 +1,11 @@
+use super::super::test_peer;
 use super::{
     AcpError, AcpPermissionDecision, AcpStdioTransportConfig, Command, Event, StdioTransport, mpsc,
     oneshot,
 };
 use serde_json::Value;
 use std::time::Duration;
+pub(super) use test_peer::waiting;
 
 mod cancel;
 
@@ -15,7 +17,8 @@ async fn next(rx: &mut mpsc::Receiver<Event>) -> TestResult<Event> {
     rx.recv().await.ok_or_else(|| "peer closed early".into())
 }
 
-async fn update(rx: &mut mpsc::Receiver<Event>, kind: &str) -> TestResult<Value> {
+async fn update(rx: &mut mpsc::Receiver<Event>, kind: &'static str) -> TestResult<Value> {
+    waiting(kind);
     let Event::Update { session_id, update } = next(rx).await? else {
         return Err("expected session update".into());
     };
@@ -41,6 +44,7 @@ async fn open(mode: &str, rx: &mut mpsc::Receiver<Event>) -> TestResult {
     if mode == "accept" {
         assert_eq!(update(rx, "state_update").await?["state"], "idle");
     }
+    waiting("session/opened");
     let Event::Opened { session_id, setup } = next(rx).await? else {
         return Err("missing session".into());
     };
@@ -50,6 +54,7 @@ async fn open(mode: &str, rx: &mut mpsc::Receiver<Event>) -> TestResult {
 }
 
 async fn permission(mode: &str, rx: &mut mpsc::Receiver<Event>) -> TestResult {
+    waiting("permission");
     let Event::Permission { request, decision } = next(rx).await? else {
         return Err("expected permission".into());
     };
@@ -86,6 +91,7 @@ async fn submit(
     tx: &mpsc::Sender<Command>,
     rx: &mut mpsc::Receiver<Event>,
 ) -> TestResult<oneshot::Receiver<Result<String, AcpError>>> {
+    waiting("rejected receipt");
     assert!(matches!(
         send(tx, "reject").await?.await?,
         Err(AcpError::Protocol(_))
@@ -101,6 +107,7 @@ async fn cancel(
     receipt: oneshot::Receiver<Result<String, AcpError>>,
 ) -> TestResult {
     tx.send(Command::Cancel).await?;
+    waiting("cancellation receipt");
     assert_eq!(receipt.await??, "cancelled-message");
     assert_eq!(update(rx, "state_update").await?["stopReason"], "cancelled");
     Ok(())
@@ -116,23 +123,17 @@ async fn interact(
     if mode == "hold" {
         cancel(&tx, &mut rx, receipt).await?;
     } else {
+        waiting("prompt receipt");
         assert_eq!(receipt.await??, "m1");
         completed(mode, &mut rx).await?;
     }
+    waiting("peer exit");
     tx.send(Command::Close).await?;
     Ok(())
 }
 
-pub(super) fn config(mode: &str) -> TestResult<AcpStdioTransportConfig> {
-    Ok(
-        AcpStdioTransportConfig::new("/usr/bin/python3", std::env::current_dir()?).args([
-            "-I",
-            "-S",
-            "-c",
-            include_str!("peer.py"),
-            mode,
-        ]),
-    )
+pub(super) fn config(mode: &'static str) -> TestResult<AcpStdioTransportConfig> {
+    test_peer::config(std::env::current_dir()?, mode, include_str!("peer.py"), &[])
 }
 
 pub(super) fn execute(future: impl std::future::Future<Output = TestResult>) -> TestResult {
@@ -140,9 +141,10 @@ pub(super) fn execute(future: impl std::future::Future<Output = TestResult>) -> 
         .enable_all()
         .build()?;
     let local = tokio::task::LocalSet::new();
-    local.block_on(&runtime, async {
-        tokio::time::timeout(PEER_DEADLINE, future).await?
-    })
+    local.block_on(
+        &runtime,
+        test_peer::observe(async { tokio::time::timeout(PEER_DEADLINE, future).await? }),
+    )
 }
 
 #[test]

@@ -6,6 +6,8 @@ pub mod preview;
 mod runtime;
 mod session_config;
 mod state;
+#[cfg(test)]
+mod test_peer;
 mod types;
 
 pub use runtime::AcpStdioTransport;

@@ -10,7 +10,7 @@ use fixture::{TestResult, fixture, next, run, transcript};
 
 async fn initialize(transport: &mut AcpStdioTransport) -> TestResult {
     assert!(matches!(
-        next(transport).await?,
+        next(transport, "initialize").await?,
         AcpTransportEvent::Initialized {
             image: true,
             embedded_context: true,
@@ -18,7 +18,7 @@ async fn initialize(transport: &mut AcpStdioTransport) -> TestResult {
         }
     ));
     assert!(
-        matches!(next(transport).await?, AcpTransportEvent::SessionStarted { session_id, config_ids, .. } if session_id == "stdio-unit" && config_ids == ["model"])
+        matches!(next(transport, "session/new").await?, AcpTransportEvent::SessionStarted { session_id, config_ids, .. } if session_id == "stdio-unit" && config_ids == ["model"])
     );
     Ok(())
 }
@@ -34,7 +34,7 @@ async fn prompt(transport: &mut AcpStdioTransport) -> TestResult {
         context,
         options,
         ..
-    } = next(transport).await?
+    } = next(transport, "permission").await?
     else {
         return Err("missing unit permission event".into());
     };
@@ -44,7 +44,7 @@ async fn prompt(transport: &mut AcpStdioTransport) -> TestResult {
         .respond_permission(request_id, AcpPermissionDecision::Cancelled)
         .await?;
     assert!(
-        matches!(next(transport).await?, AcpTransportEvent::PromptCompleted { session_id, stop_reason } if session_id == "stdio-unit" && stop_reason == "EndTurn")
+        matches!(next(transport, "completion").await?, AcpTransportEvent::PromptCompleted { session_id, stop_reason } if session_id == "stdio-unit" && stop_reason == "EndTurn")
     );
     Ok(())
 }
@@ -54,10 +54,10 @@ async fn configure(transport: &mut AcpStdioTransport) -> TestResult {
         .set_config("model".into(), "unit-next".into())
         .await?;
     assert!(
-        matches!(next(transport).await?, AcpTransportEvent::SessionConfigOptionsUpdated { config_options, .. } if config_options[0].current_value.as_deref() == Some("unit-next"))
+        matches!(next(transport, "options").await?, AcpTransportEvent::SessionConfigOptionsUpdated { config_options, .. } if config_options[0].current_value.as_deref() == Some("unit-next"))
     );
     assert!(
-        matches!(next(transport).await?, AcpTransportEvent::ConfigUpdated { config_id } if config_id == "model")
+        matches!(next(transport, "config").await?, AcpTransportEvent::ConfigUpdated { config_id } if config_id == "model")
     );
     Ok(())
 }
@@ -65,21 +65,21 @@ async fn configure(transport: &mut AcpStdioTransport) -> TestResult {
 async fn cancel_and_observe_process_exit(transport: &mut AcpStdioTransport) -> TestResult {
     transport.cancel().await?;
     assert!(
-        matches!(next(transport).await?, AcpTransportEvent::SessionUpdate { session_id, .. } if session_id == "stdio-unit")
+        matches!(next(transport, "cancel").await?, AcpTransportEvent::SessionUpdate { session_id, .. } if session_id == "stdio-unit")
     );
     close_and_observe_event_end(transport).await
 }
 
 async fn close_and_observe_event_end(transport: &mut AcpStdioTransport) -> TestResult {
     transport.close().await?;
-    assert_eq!(next(transport).await?, AcpTransportEvent::Closed);
+    assert_eq!(next(transport, "closed").await?, AcpTransportEvent::Closed);
     assert!(transport.recv().await.is_none());
     assert_closed_helper(transport).await?;
     Ok(())
 }
 
 async fn assert_closed_helper(transport: &mut AcpStdioTransport) -> TestResult {
-    let error = next(transport)
+    let error = next(transport, "closed-stream")
         .await
         .err()
         .ok_or("closed helper must report an error")?;
@@ -129,7 +129,7 @@ fn stdio_unit_process_initializes_projects_config_prompts_cancels_and_exits() ->
     })
 }
 
-async fn assert_rejected(mode: &str) -> TestResult {
+async fn assert_rejected(mode: &'static str) -> TestResult {
     let (config, trace) = fixture(mode)?;
     let mut transport = AcpStdioTransport::spawn(config)?;
     observe_session_initialization(&mut transport, mode).await?;
@@ -143,7 +143,7 @@ async fn observe_session_initialization(
 ) -> TestResult {
     if mode == "session-error" {
         assert!(matches!(
-            next(transport).await?,
+            next(transport, "initialize").await?,
             AcpTransportEvent::Initialized { .. }
         ));
     }
@@ -152,9 +152,9 @@ async fn observe_session_initialization(
 
 async fn observe_error_and_close(transport: &mut AcpStdioTransport) -> TestResult {
     assert!(
-        matches!(next(transport).await?, AcpTransportEvent::TransportError { message } if !message.is_empty())
+        matches!(next(transport, "rejection").await?, AcpTransportEvent::TransportError { message } if !message.is_empty())
     );
-    assert_eq!(next(transport).await?, AcpTransportEvent::Closed);
+    assert_eq!(next(transport, "closed").await?, AcpTransportEvent::Closed);
     assert!(transport.recv().await.is_none());
     Ok(())
 }
@@ -173,10 +173,9 @@ fn assert_rejected_trace(trace: &Path, mode: &str) -> TestResult {
 
 #[test]
 fn stdio_unit_rejections_report_error_and_close_without_prompting() -> TestResult {
-    run(async {
-        for mode in ["auth-error", "session-error", "wrong-version"] {
-            assert_rejected(mode).await?;
-        }
-        Ok(())
-    })
+    /* WHY: 各プロセスの終了記録が次のケースに混ざらないようにする。 */
+    for mode in ["auth-error", "session-error", "wrong-version"] {
+        run(assert_rejected(mode))?;
+    }
+    Ok(())
 }
