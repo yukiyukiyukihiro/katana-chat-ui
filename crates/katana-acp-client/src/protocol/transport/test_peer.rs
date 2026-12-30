@@ -15,6 +15,17 @@ struct Progress {
     start: Cell<Instant>,
 }
 
+impl Drop for Progress {
+    fn drop(&mut self) {
+        /* WHY: 巻き戻しでは observe の通常のエラー処理と削除まで到達しない。 */
+        if std::thread::panicking() {
+            let evidence = describe(self);
+            let cleanup = fs::remove_file(&self.path);
+            eprintln!("{evidence} cleanup={cleanup:?}");
+        }
+    }
+}
+
 tokio::task_local! {
     static PROGRESS: Progress;
 }
@@ -128,25 +139,48 @@ async fn launch_probe(path: &Path) -> TestResult {
     Ok(())
 }
 
-#[test]
-fn progress_distinguishes_launch_from_reply_without_logging_content() -> TestResult {
-    let mut path = PathBuf::new();
+fn failed_probe(path: &mut PathBuf, unwind: bool) -> TestResult {
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()?;
-    let result = runtime.block_on(observe(async {
-        path = PROGRESS.with(|state| state.path.clone());
-        launch_probe(&path).await?;
+    runtime.block_on(observe(async {
+        *path = PROGRESS.with(|state| state.path.clone());
+        launch_probe(path).await?;
         let evidence = PROGRESS.with(describe);
         for expected in ["wait=reply", "start@", "initialize@", "other@", "exit@"] {
             assert!(evidence.contains(expected));
         }
         assert!(!evidence.contains("private"));
+        if unwind {
+            /* WHY: 応答前の終了でアサーションが失敗したときと同じ巻き戻しを起こす。 */
+            std::panic::resume_unwind(Box::new("unexpected peer exit"));
+        }
         Err("no reply".into())
-    }));
+    }))
+}
+
+#[test]
+fn progress_distinguishes_launch_from_reply_without_logging_content() -> TestResult {
+    let mut path = PathBuf::new();
+    let result = failed_probe(&mut path, false);
     let error = result.err().ok_or("lost peer failure")?;
     assert_eq!(error.to_string(), "no reply");
     assert!(!path.exists());
     assert_eq!(markers(&path), "progress-unavailable");
+    Ok(())
+}
+
+#[test]
+fn unwind_after_peer_exit_preserves_failure_and_removes_markers() -> TestResult {
+    let mut path = PathBuf::new();
+    let failure = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        failed_probe(&mut path, true)
+    }));
+    let payload = failure.err().ok_or("lost peer assertion")?;
+    assert_eq!(
+        payload.downcast_ref::<&str>(),
+        Some(&"unexpected peer exit")
+    );
+    assert!(!path.exists());
     Ok(())
 }
