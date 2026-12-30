@@ -25,12 +25,14 @@ record({"fixture": "started", "cwd": os.getcwd(), "pid": os.getpid(),
 prompt_id = None
 for line in sys.stdin:
     request = json.loads(line)
+    received(request)
     record(request)
     if "method" not in request:
         assert request["id"] == "unit-permission"
         assert request["result"]["outcome"]["outcome"] == "cancelled"
         print(json.dumps({"jsonrpc": "2.0", "id": prompt_id,
                           "result": {"stopReason": "end_turn"}}), flush=True)
+        mark("sent")
         continue
     method = request["method"]
     if "id" not in request:
@@ -39,6 +41,7 @@ for line in sys.stdin:
         print(json.dumps({"jsonrpc": "2.0", "method": "session/update", "params": {
             "sessionId": "stdio-unit", "update": {"sessionUpdate": "agent_message_chunk",
             "content": {"type": "text", "text": "unit cancellation observed"}}}}), flush=True)
+        mark("sent")
         break
     response = {"jsonrpc": "2.0", "id": request["id"]}
     if method == "initialize":
@@ -64,10 +67,12 @@ for line in sys.stdin:
                                   "toolCallId": "unit-call", "title": "Unit approval"},
                               "options": [{"optionId": "allow", "name": "Allow",
                                            "kind": "allow_once"}]}}), flush=True)
+        mark("sent")
         continue
     elif method == "session/set_config_option":
         response["result"] = {"configOptions": [option(request["params"]["value"])]}
     else:
         raise AssertionError("unexpected unit fixture method: " + method)
     print(json.dumps(response), flush=True)
+    mark("sent")
 record({"fixture": "stdin-closed"})
