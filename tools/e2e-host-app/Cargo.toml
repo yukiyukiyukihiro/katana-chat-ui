@@ -11,5 +11,5 @@ publish = false
 floem = { version = "0.3.0", default-features = false, features = ["vello"] }
 katana-chat-ui = { path = "../../crates/katana-chat-ui" }
 katana-chat-ui-floem = { path = "../../crates/katana-chat-ui-floem" }
-katana-ui-core = { version = "0.9.2", default-features = false }
+katana-ui-core = { version = "0.9.3", default-features = false }
 serde_json = "1.0"
