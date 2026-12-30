@@ -1,0 +1,1077 @@
+{
+  "upstream_release": {
+    "url": "https://crates.io/crates/katana-ui-core/0.9.3",
+    "version": "0.9.3"
+  },
+  "api_migration_note": "KUC 0.9.3 と KAL 0.7.1 の依存更新に伴う公開 API の変更はない。3 つの UI と独立ホストを同じ KUC にそろえ、ACP v1 と明示選択の v2 Preview を維持する。",
+  "verification": {
+    "strict_quality_gate": "just release-verify",
+    "commands": [
+      "just update-safe",
+      "just fmt-check",
+      "just lint",
+      "just unit-test",
+      "just ast-lint",
+      "just host-e2e",
+      "just release-verify"
+    ],
+    "status": "直接依存の安定版と7構成の差分を照合。入力、画像と全行到達はリリース検査で判定する。"
+  },
+  "scopes": [
+    {
+      "manifest": "Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "bf881c5bef518ca4e044fec756a4aedb7d76959cc09c549ea7ae17b97a1c7d27",
+      "lock_sha256": "9d47ec2844208ae339bb28bc873399c18b05fc1b1d3877133a260a4e131f6d7c",
+      "changed_files": [
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-ast-lint",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.7.0#acc6f255c2b05f43d1c425f515e026dc11486b2713f56bb8c17b7eaf634395ba",
+          "to": "0.7.1#d4d4c87b0bae1dcd1e236cf9a2a9704ba8aef454482e62c7938968c538f4fef3"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "enum-ordinalize",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#89dd01549b09589510cf0647475075d12071456586d70f5c75c98ae2a5537677",
+          "to": "4.4.3#ba3b8f214153ebdc51b34583162249ce7de4032d658404d446be4d4a643c378b"
+        },
+        {
+          "name": "enum-ordinalize-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#a65863d15a4ce2888bd2f0f543cc963d3879c3a022c8ee43f6141d479a3ac815",
+          "to": "4.4.3#8ef238f12cbbc28c3f1c27b32cf68da7d4b9f1b5684c9a2d01600d27bac3e651"
+        },
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b",
+          "to": "5.19.2#ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb",
+          "to": "5.19.2#c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd"
+        },
+        {
+          "name": "zvariant",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.15.1#80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7",
+          "to": "5.15.2#e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
+        },
+        {
+          "name": "zvariant_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.2.0#bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3",
+          "to": "4.2.1#4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-egui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "9be289febc27742c4c32a2e4a0e45302ce8eaf4c435c91dda3b999dda31f1f32",
+      "lock_sha256": "9d47ec2844208ae339bb28bc873399c18b05fc1b1d3877133a260a4e131f6d7c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-egui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "enum-ordinalize",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#89dd01549b09589510cf0647475075d12071456586d70f5c75c98ae2a5537677",
+          "to": "4.4.3#ba3b8f214153ebdc51b34583162249ce7de4032d658404d446be4d4a643c378b"
+        },
+        {
+          "name": "enum-ordinalize-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#a65863d15a4ce2888bd2f0f543cc963d3879c3a022c8ee43f6141d479a3ac815",
+          "to": "4.4.3#8ef238f12cbbc28c3f1c27b32cf68da7d4b9f1b5684c9a2d01600d27bac3e651"
+        },
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ast-lint",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.7.0#acc6f255c2b05f43d1c425f515e026dc11486b2713f56bb8c17b7eaf634395ba",
+          "to": "0.7.1#d4d4c87b0bae1dcd1e236cf9a2a9704ba8aef454482e62c7938968c538f4fef3"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b",
+          "to": "5.19.2#ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb",
+          "to": "5.19.2#c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd"
+        },
+        {
+          "name": "zvariant",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.15.1#80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7",
+          "to": "5.15.2#e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
+        },
+        {
+          "name": "zvariant_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.2.0#bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3",
+          "to": "4.2.1#4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-floem/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "a84f1f409abcffbb29d2f82a834cff5126e0d4278dea2c9c9b171456a7681b97",
+      "lock_sha256": "9d47ec2844208ae339bb28bc873399c18b05fc1b1d3877133a260a4e131f6d7c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-floem/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "enum-ordinalize",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#89dd01549b09589510cf0647475075d12071456586d70f5c75c98ae2a5537677",
+          "to": "4.4.3#ba3b8f214153ebdc51b34583162249ce7de4032d658404d446be4d4a643c378b"
+        },
+        {
+          "name": "enum-ordinalize-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#a65863d15a4ce2888bd2f0f543cc963d3879c3a022c8ee43f6141d479a3ac815",
+          "to": "4.4.3#8ef238f12cbbc28c3f1c27b32cf68da7d4b9f1b5684c9a2d01600d27bac3e651"
+        },
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ast-lint",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.7.0#acc6f255c2b05f43d1c425f515e026dc11486b2713f56bb8c17b7eaf634395ba",
+          "to": "0.7.1#d4d4c87b0bae1dcd1e236cf9a2a9704ba8aef454482e62c7938968c538f4fef3"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b",
+          "to": "5.19.2#ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb",
+          "to": "5.19.2#c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd"
+        },
+        {
+          "name": "zvariant",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.15.1#80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7",
+          "to": "5.15.2#e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
+        },
+        {
+          "name": "zvariant_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.2.0#bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3",
+          "to": "4.2.1#4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-gpui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "207ff3dcc28d1fc4a1ebc5021b076a4d4db0d82c1506445bafb27c8fd7fa02af",
+      "lock_sha256": "9d47ec2844208ae339bb28bc873399c18b05fc1b1d3877133a260a4e131f6d7c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-gpui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "enum-ordinalize",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#89dd01549b09589510cf0647475075d12071456586d70f5c75c98ae2a5537677",
+          "to": "4.4.3#ba3b8f214153ebdc51b34583162249ce7de4032d658404d446be4d4a643c378b"
+        },
+        {
+          "name": "enum-ordinalize-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#a65863d15a4ce2888bd2f0f543cc963d3879c3a022c8ee43f6141d479a3ac815",
+          "to": "4.4.3#8ef238f12cbbc28c3f1c27b32cf68da7d4b9f1b5684c9a2d01600d27bac3e651"
+        },
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ast-lint",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.7.0#acc6f255c2b05f43d1c425f515e026dc11486b2713f56bb8c17b7eaf634395ba",
+          "to": "0.7.1#d4d4c87b0bae1dcd1e236cf9a2a9704ba8aef454482e62c7938968c538f4fef3"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b",
+          "to": "5.19.2#ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb",
+          "to": "5.19.2#c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd"
+        },
+        {
+          "name": "zvariant",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.15.1#80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7",
+          "to": "5.15.2#e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
+        },
+        {
+          "name": "zvariant_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.2.0#bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3",
+          "to": "4.2.1#4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "9d80a38ceee7c5f1989c9afd592bb6f92f9461b329800f1796a717f26237fd7f",
+      "lock_sha256": "9d47ec2844208ae339bb28bc873399c18b05fc1b1d3877133a260a4e131f6d7c",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "enum-ordinalize",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#89dd01549b09589510cf0647475075d12071456586d70f5c75c98ae2a5537677",
+          "to": "4.4.3#ba3b8f214153ebdc51b34583162249ce7de4032d658404d446be4d4a643c378b"
+        },
+        {
+          "name": "enum-ordinalize-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#a65863d15a4ce2888bd2f0f543cc963d3879c3a022c8ee43f6141d479a3ac815",
+          "to": "4.4.3#8ef238f12cbbc28c3f1c27b32cf68da7d4b9f1b5684c9a2d01600d27bac3e651"
+        },
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-ast-lint",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.7.0#acc6f255c2b05f43d1c425f515e026dc11486b2713f56bb8c17b7eaf634395ba",
+          "to": "0.7.1#d4d4c87b0bae1dcd1e236cf9a2a9704ba8aef454482e62c7938968c538f4fef3"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b",
+          "to": "5.19.2#ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb",
+          "to": "5.19.2#c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd"
+        },
+        {
+          "name": "zvariant",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.15.1#80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7",
+          "to": "5.15.2#e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
+        },
+        {
+          "name": "zvariant_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.2.0#bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3",
+          "to": "4.2.1#4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
+        }
+      ]
+    },
+    {
+      "manifest": "scripts/screenshot/Cargo.toml",
+      "lockfile": "scripts/screenshot/Cargo.lock",
+      "manifest_sha256": "0ba26f5d621c6d3f8c710ed98c8ffdaff892d68a286e9376b41c499bcf3b835f",
+      "lock_sha256": "dd96f8e349779b7252c8e49e0585adade78115ba1dbf88b49f0a92dbaa648ff8",
+      "changed_files": [
+        "scripts/screenshot/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b",
+          "to": "5.19.2#ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb",
+          "to": "5.19.2#c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd"
+        },
+        {
+          "name": "zvariant",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.15.1#80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7",
+          "to": "5.15.2#e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
+        },
+        {
+          "name": "zvariant_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.2.0#bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3",
+          "to": "4.2.1#4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/e2e-host-app/Cargo.toml",
+      "lockfile": "tools/e2e-host-app/Cargo.lock",
+      "manifest_sha256": "e3bc81deb966cfa9ecf4155befdfbd7b0da00e5cdcedd62a61704eab1530dcaa",
+      "lock_sha256": "153bf0be1bf509ce3ab60a2014aa6679e4301cee705ff66beb7542bbbd059878",
+      "changed_files": [
+        "tools/e2e-host-app/Cargo.lock",
+        "tools/e2e-host-app/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "enum-ordinalize",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#89dd01549b09589510cf0647475075d12071456586d70f5c75c98ae2a5537677",
+          "to": "4.4.3#ba3b8f214153ebdc51b34583162249ce7de4032d658404d446be4d4a643c378b"
+        },
+        {
+          "name": "enum-ordinalize-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#a65863d15a4ce2888bd2f0f543cc963d3879c3a022c8ee43f6141d479a3ac815",
+          "to": "4.4.3#8ef238f12cbbc28c3f1c27b32cf68da7d4b9f1b5684c9a2d01600d27bac3e651"
+        },
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/host-support/Cargo.toml",
+      "lockfile": "tools/host-support/Cargo.lock",
+      "manifest_sha256": "6db27af77d1258f0c4e96b2c0165c3e8b6a2c2bbf67fa1976b49c946162405d7",
+      "lock_sha256": "0f9186c1f8372312bfedfa2558aec65ada9310a421e799ea3b3d8d037fabaef5",
+      "changed_files": [
+        "tools/host-support/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-egui/Cargo.toml",
+      "lockfile": "tools/manual-host-egui/Cargo.lock",
+      "manifest_sha256": "3f1fc0b1fa86c1acadeab00d94851d1c0c73f0e9dbf55e8fdfe27651dd304209",
+      "lock_sha256": "08e142d245bb465b92c36e6ad136ca68f02e42cb1f3197f84d239d94f5cc811b",
+      "changed_files": [
+        "tools/manual-host-egui/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b",
+          "to": "5.19.2#ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb",
+          "to": "5.19.2#c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd"
+        },
+        {
+          "name": "zvariant",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.15.1#80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7",
+          "to": "5.15.2#e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
+        },
+        {
+          "name": "zvariant_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.2.0#bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3",
+          "to": "4.2.1#4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-floem/Cargo.toml",
+      "lockfile": "tools/manual-host-floem/Cargo.lock",
+      "manifest_sha256": "10b241649e2ca5c84464cadf53db005cadbb327b38916ea535d44026c959f682",
+      "lock_sha256": "c290d9bc9662ded9fb1ab05e50df9c68cc277641766db3066201efdf8e803a49",
+      "changed_files": [
+        "tools/manual-host-floem/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "enum-ordinalize",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#89dd01549b09589510cf0647475075d12071456586d70f5c75c98ae2a5537677",
+          "to": "4.4.3#ba3b8f214153ebdc51b34583162249ce7de4032d658404d446be4d4a643c378b"
+        },
+        {
+          "name": "enum-ordinalize-derive",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.4.2#a65863d15a4ce2888bd2f0f543cc963d3879c3a022c8ee43f6141d479a3ac815",
+          "to": "4.4.3#8ef238f12cbbc28c3f1c27b32cf68da7d4b9f1b5684c9a2d01600d27bac3e651"
+        },
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-gpui/Cargo.toml",
+      "lockfile": "tools/manual-host-gpui/Cargo.lock",
+      "manifest_sha256": "e00edeaae867492fc1f0ce2cae4d051d175d7f4730068084ac856b6506a8da8e",
+      "lock_sha256": "8ec322b490131408902ed6d28b3dadfbaa36b4540c32fe931d8a4ce071d420d0",
+      "changed_files": [
+        "tools/manual-host-gpui/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "hyper-util",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.22#94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a",
+          "to": "0.1.23#3ed6bc133d1596e01ed1c7cffec4c4e3cf6de9ff0e22bd3e805c89977614a2a7"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.5.0",
+          "to": "0.5.1"
+        },
+        {
+          "name": "katana-ui-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.9.2#cb383442351631fbc00a3434b9cf97bf625cc466d4c795218c0776007522fabc",
+          "to": "0.9.3#79cd9eb3be21a0513ba7afaa57ecc7ea8f67931642c62d1136020b741bb160e0"
+        },
+        {
+          "name": "reqwest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.13.5#16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+          "to": "0.13.6#0e0653e9e1f72c9407e6ce9b60f1b71b1a8a1d73ad6ba82a8060205ac785ebe6"
+        },
+        {
+          "name": "tower-http",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.6.11#4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840",
+          "to": "0.7.1#08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
+        },
+        {
+          "name": "zbus",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b,6.9.0#e4adc72f1c326825fe21d3f56b348c70f0c300910f33154204b9b661f0803142",
+          "to": "5.19.2#ab2f4ff70bd33dde7eeb4f4cc8d227d919fdbb45227c26ea72e4e343fb9ffd7b,6.11.0#8be2b504253f0d71dd7b6ac3c8e192b8074715b8a1ab368be6701223a8f35788"
+        },
+        {
+          "name": "zbus_macros",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.19.1#6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb,6.9.0#20a1d9475002d1c9c4384c132dc115c530a26780472885d271202e1c7366e375",
+          "to": "5.19.2#c7c03dd632319a517712c52b4839b3ea69b4fe702dc4d695886db808dc5307bd,6.11.0#18e51f77d7cf7051b9b5857d3e9b96f441b6465aa7b32c50010ee87b67b9b404"
+        },
+        {
+          "name": "zbus_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "6.2.0#7b180774785a9d3ae6695dbf0d0baac91eb4facef62f7be0007d3e3965d86fc6",
+          "to": "6.2.1#a7e8e49bed430910cae6500b5908ba2ed2cecdcf7a1a545a28cf0b7b31bc7434"
+        },
+        {
+          "name": "zocket",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.3#23027b21d353bf1a7f8cad440bd361e40c1c408d240053e94aafb6fc44a45102",
+          "to": "0.3.0#be8eafa6d56f6eb4297814ce6df32f8a08a4f48a045e6afcc64704ef7c5cb291"
+        },
+        {
+          "name": "zoter",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.3.0#f443372a23cd604c033c0ada0ac496fab76f72d77bc994ab6a25b71a293bb71b",
+          "to": "0.3.1#b726c9307cab4f40398255f35c4fcab7388ab2a842a1833cef0c33d25c7e35b8"
+        },
+        {
+          "name": "zruntime",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.2.5#48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23",
+          "to": "0.3.1#e2cd8a3fd6e3ebdf7f59450972a15f22d86fb97c6e6b07b574f9c7391ec20e4f"
+        },
+        {
+          "name": "zvariant",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "5.15.1#80bf6d6cd6a4b601acb64cfb8284cdc643fcfa75ef26ae3c46ec8aa4e8a1fbb7",
+          "to": "5.15.2#e00fd8728c81d48b67a05acc60dae50faeefd3e22affd54593d1012f6d766346"
+        },
+        {
+          "name": "zvariant_utils",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "4.2.0#bad0294361a320b694a328460dc73add56c306150f5cb6bfafc44446120008a3",
+          "to": "4.2.1#4ffb822eb6f6c1e6270fb5b36ed350e44ac6ae864ac333f9e055d72007b507da"
+        }
+      ]
+    }
+  ]
+}
