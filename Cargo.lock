@@ -155,9 +155,9 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "adler32furious"
-version = "0.1.2"
+version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc"
+checksum = "50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
 
 [[package]]
 name = "agent-client-protocol"
@@ -189,7 +189,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c1162a949199ec1707ef3ffcb394dbf18fded196f6f8c5d47ed6add589bbff02"
 dependencies = [
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -483,7 +483,7 @@ checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -518,7 +518,7 @@ checksum = "1e479a42d1e9018dfd6bc42c7c719078ec5a9f697a53520cbdf076569af6fcf9"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -823,7 +823,7 @@ dependencies = [
  "proc-macro-crate",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -880,7 +880,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -1464,7 +1464,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "strsim",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -1475,7 +1475,7 @@ checksum = "2ac7135c3ef02b2f7833bbeb1be5ba7f966dcde8a87c6b87f65a778d71a02785"
 dependencies = [
  "darling_core",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -1563,7 +1563,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -1882,7 +1882,7 @@ checksum = "8ef238f12cbbc28c3f1c27b32cf68da7d4b9f1b5684c9a2d01600d27bac3e651"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -2082,7 +2082,7 @@ checksum = "3e91d94c6885390b81782d7ee60fd6583b33907333a8b340de25ccf468353315"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -2517,7 +2517,7 @@ checksum = "ea5190182e6915eb873ddbc16e23b711b6eb1f9c00a0d0a3a91b5f6228475225"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -2628,7 +2628,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -3828,7 +3828,7 @@ dependencies = [
  "jiff-core 1.1.1",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -3887,7 +3887,7 @@ dependencies = [
  "quote",
  "rustc_version",
  "simd_cesu8",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -3942,7 +3942,7 @@ dependencies = [
 
 [[package]]
 name = "katana-acp-client"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "agent-client-protocol",
  "async-trait",
@@ -3966,12 +3966,12 @@ dependencies = [
  "regex",
  "serde",
  "serde_json",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
 name = "katana-chat-ui"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "comrak",
  "katana-acp-client",
@@ -3984,7 +3984,7 @@ dependencies = [
 
 [[package]]
 name = "katana-chat-ui-egui"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "eframe",
  "egui",
@@ -3994,7 +3994,7 @@ dependencies = [
 
 [[package]]
 name = "katana-chat-ui-floem"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "floem",
  "floem_renderer",
@@ -4004,7 +4004,7 @@ dependencies = [
 
 [[package]]
 name = "katana-chat-ui-gpui"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "gpui",
  "image",
@@ -4031,19 +4031,19 @@ dependencies = [
 
 [[package]]
 name = "kcu-linter"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "ignore",
  "katana-ast-lint",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
  "tempfile",
 ]
 
 [[package]]
 name = "kcu-storybook"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "eframe",
  "katana-chat-ui",
@@ -4654,7 +4654,7 @@ dependencies = [
  "proc-macro-crate",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -5381,7 +5381,7 @@ checksum = "358938fd6df944c1e44bb328b60fb275f13c804aac47ba26a1165d45a3f87756"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -5647,7 +5647,7 @@ dependencies = [
  "convert_case 0.11.0",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -6080,7 +6080,7 @@ checksum = "92ecd8964f8453721699a1ed72037b0db49ce2f5a5138486ee89bed6f67cdf3a"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -6499,7 +6499,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "serde_derive_internals",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -6624,7 +6624,7 @@ checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -6635,7 +6635,7 @@ checksum = "f852137cce035d6a4df67ccce505ff6b3e9fd3a10e3e52b24dc71e650bb1a9bd"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -6661,7 +6661,7 @@ checksum = "8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -6716,7 +6716,7 @@ dependencies = [
  "darling",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -6878,9 +6878,9 @@ dependencies = [
 
 [[package]]
 name = "smallvec"
-version = "1.16.7"
+version = "1.16.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b"
+checksum = "b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
 dependencies = [
  "serde",
 ]
@@ -7164,9 +7164,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.14"
+version = "3.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01"
+checksum = "6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -7190,7 +7190,7 @@ checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -7314,7 +7314,7 @@ checksum = "285a655135c72c8fd80c76908cedb9aeff76faef0b3dc113efee16578a50aa0d"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
  "unicode-ident",
 ]
 
@@ -7478,7 +7478,7 @@ checksum = "78773a2a397f451582ce068015985c33193cf6dea8b74d2a639fe457b2f07b0e"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -7622,7 +7622,7 @@ checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -8148,7 +8148,7 @@ dependencies = [
  "bumpalo",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
  "wasm-bindgen-shared",
 ]
 
@@ -9786,7 +9786,7 @@ checksum = "ec8ebde2db3681e8c9980cc27822030e68752690ddfa9473e739aeb4dbde6d71"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
  "synstructure",
 ]
 
@@ -9858,7 +9858,7 @@ dependencies = [
  "proc-macro-crate",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
  "zbus_names",
  "zvariant",
  "zvariant_utils",
@@ -9955,7 +9955,7 @@ checksum = "f75b4683f6c7f45248d4d64056a24298c6281e0993356d7d1b4a1a962ef10d4a"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
  "synstructure",
 ]
 
@@ -9997,7 +9997,7 @@ checksum = "c3743ddbf47738d929cd1ae2e199d40d0162979dfe31aef8ae646d2bf00bf97a"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
 ]
 
 [[package]]
@@ -10060,7 +10060,7 @@ dependencies = [
  "proc-macro-crate",
  "proc-macro2",
  "quote",
- "syn 3.0.14",
+ "syn 3.0.15",
  "zvariant_utils",
 ]
 
@@ -10073,6 +10073,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "serde",
- "syn 3.0.14",
+ "syn 3.0.15",
  "winnow",
 ]

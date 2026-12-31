@@ -1,0 +1,680 @@
+{
+  "upstream_release": {
+    "url": "https://crates.io/crates/katana-ui-core/0.11.0",
+    "version": "0.11.0"
+  },
+  "api_migration_note": "KUC 0.11.0、既定のACP v1と明示選択のv2 Previewを維持。検査処理と依存の更新で公開APIの変更なし。",
+  "verification": {
+    "strict_quality_gate": "just release-verify",
+    "commands": [
+      "just update-safe",
+      "just fmt-check",
+      "just lint",
+      "just unit-test",
+      "just ast-lint",
+      "just host-e2e",
+      "just release-verify"
+    ],
+    "status": "直接依存の安定版と7構成の差分を照合。入力、画像と全行到達はリリース検査で判定する。"
+  },
+  "scopes": [
+    {
+      "manifest": "Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "e01114e4d583bb3f9fdf02906b5a6ca5259ca4ff58adfa716fa852119dad541d",
+      "lock_sha256": "a713265afbca4c81a23c95fef11280962c3a10bb6893b0fda84378a1747ea2bd",
+      "changed_files": [
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-egui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "7e673975a417278ce15acaca274de3887642424baa37799b98625ab5beb8fe69",
+      "lock_sha256": "a713265afbca4c81a23c95fef11280962c3a10bb6893b0fda84378a1747ea2bd",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-egui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-floem/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "76bf7f195badc494c7a4b43d401038faa5d1557b2371a66223da55c74b3e3376",
+      "lock_sha256": "a713265afbca4c81a23c95fef11280962c3a10bb6893b0fda84378a1747ea2bd",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-floem/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui-gpui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "43cb70bc08b5c99905eae072bfd4b744ae72c9db06f1e50cbd8365b866699040",
+      "lock_sha256": "a713265afbca4c81a23c95fef11280962c3a10bb6893b0fda84378a1747ea2bd",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui-gpui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "crates/katana-chat-ui/Cargo.toml",
+      "lockfile": "Cargo.lock",
+      "manifest_sha256": "310a49fdc786a74ef678a27928cb6232ec1d2966512930aee4fcc30f655a57dd",
+      "lock_sha256": "a713265afbca4c81a23c95fef11280962c3a10bb6893b0fda84378a1747ea2bd",
+      "changed_files": [
+        "Cargo.lock",
+        "crates/katana-chat-ui/Cargo.toml"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-linter",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "kcu-storybook",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "scripts/screenshot/Cargo.toml",
+      "lockfile": "scripts/screenshot/Cargo.lock",
+      "manifest_sha256": "0ba26f5d621c6d3f8c710ed98c8ffdaff892d68a286e9376b41c499bcf3b835f",
+      "lock_sha256": "2e75b407330ed831029952a52e9a3ba1a304cc88a8eab05edf4219cb68660a4e",
+      "changed_files": [
+        "scripts/screenshot/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/e2e-host-app/Cargo.toml",
+      "lockfile": "tools/e2e-host-app/Cargo.lock",
+      "manifest_sha256": "dcf377a4b0daedf128e4614c0791ab5e1c00e89cb6b83bc2426447072ff11a7a",
+      "lock_sha256": "68302c393511fa3adfef57075e48c5fd5c05d9fec47a38b107a2b9c9fe23f2ce",
+      "changed_files": [
+        "tools/e2e-host-app/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/host-support/Cargo.toml",
+      "lockfile": "tools/host-support/Cargo.lock",
+      "manifest_sha256": "6db27af77d1258f0c4e96b2c0165c3e8b6a2c2bbf67fa1976b49c946162405d7",
+      "lock_sha256": "c51565ec9039e44f20a737c51a8ebfc1fa76531cf52f7b6ca91df23849b3a76d",
+      "changed_files": [
+        "tools/host-support/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-egui/Cargo.toml",
+      "lockfile": "tools/manual-host-egui/Cargo.lock",
+      "manifest_sha256": "3f1fc0b1fa86c1acadeab00d94851d1c0c73f0e9dbf55e8fdfe27651dd304209",
+      "lock_sha256": "612eb3f34eabe83d825ed378e99d0cac3b394f7709877c34afa952cb8dc44723",
+      "changed_files": [
+        "tools/manual-host-egui/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-egui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-floem/Cargo.toml",
+      "lockfile": "tools/manual-host-floem/Cargo.lock",
+      "manifest_sha256": "10b241649e2ca5c84464cadf53db005cadbb327b38916ea535d44026c959f682",
+      "lock_sha256": "28bde2a80b6c7879ff26c5159d5952d423845358dc60be803e3e7a23daadb6c2",
+      "changed_files": [
+        "tools/manual-host-floem/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-floem",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    },
+    {
+      "manifest": "tools/manual-host-gpui/Cargo.toml",
+      "lockfile": "tools/manual-host-gpui/Cargo.lock",
+      "manifest_sha256": "e00edeaae867492fc1f0ce2cae4d051d175d7f4730068084ac856b6506a8da8e",
+      "lock_sha256": "1ecb43ad3e964583f4c6804d1744563e6fea9346bfa3a3419ae3f16283d94d77",
+      "changed_files": [
+        "tools/manual-host-gpui/Cargo.lock"
+      ],
+      "direct_changes": [
+        {
+          "name": "katana-chat-ui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "katana-chat-ui-gpui",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        }
+      ],
+      "transitive_changes": [
+        {
+          "name": "adler32furious",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "0.1.2#5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc",
+          "to": "0.1.3#50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
+        },
+        {
+          "name": "katana-acp-client",
+          "source": "local",
+          "from": "0.7.0",
+          "to": "0.7.1"
+        },
+        {
+          "name": "smallvec",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "1.16.7#a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+          "to": "1.16.8#b6aa7f1a21ff270100763253ce249fb77ec7838eb9cf1607f9ce5c900478484e"
+        },
+        {
+          "name": "syn",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "from": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.14#eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01",
+          "to": "2.0.119#872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297,3.0.15#6748d478e5cb88a3b8c8c10c8fc0923473780cb4dd5daab8a4218d868aa75347"
+        }
+      ]
+    }
+  ]
+}

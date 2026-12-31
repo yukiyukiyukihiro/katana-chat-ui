@@ -8,6 +8,7 @@ SOURCE_ROOT = Path(__file__).resolve().parents[3]
 COPIES = (
     "scripts/screenshot/linux/run-matrix.sh",
     "scripts/screenshot/linux/matrix.py",
+    "scripts/screenshot/linux/frame.py",
     "scripts/maintenance/init-cargo-target.py", "scripts/maintenance/cargo-guard.py",
     "scripts/maintenance/cargo_guard_arguments.py", "scripts/maintenance/cargo_guard_git.py",
     "scripts/maintenance/cargo_guard_leases.py", "scripts/maintenance/cargo_guard_metadata.py",

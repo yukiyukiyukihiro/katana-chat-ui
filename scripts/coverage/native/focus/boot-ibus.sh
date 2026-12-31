@@ -31,8 +31,7 @@ while ! phase_limited ibus list-engine 2>/dev/null | grep mozc-jp >/dev/null; do
   fi
   sleep 0.1
 done
-/usr/lib/ibus-mozc/ibus-engine-mozc --ibus > /artifacts/mozc-engine.log 2>&1 &
-phase_limited ibus engine mozc-jp || true
+# Mozcの起動はpreloadを設定したIBusに一任する。
 while [[ "$(phase_limited ibus engine 2>/dev/null)" != mozc-jp ]]; do
   if (( SECONDS >= deadline )); then
     echo 'Mozc engine activation did not complete' >&2

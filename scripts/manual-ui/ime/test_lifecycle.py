@@ -11,6 +11,26 @@ HELPER = ROOT / "lifecycle.sh"
 
 
 class LifecycleLogTests(unittest.TestCase):
+    def test_mozc_setup_identifies_directory_failure_before_writing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / ".config").touch()
+            result = self.run_helper('HOME=$IME_LIFECYCLE_DIR ime_prepare_mozc', root)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("stage=mozc-directory exit=1", (root / "first-anomaly.log").read_text())
+            self.assertTrue((root / "mozc-directory.stderr").stat().st_size)
+            self.assertNotIn("stage=mozc-write", (root / "events.log").read_text())
+
+    def test_window_manager_requires_a_live_self_reference(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for child, code in [("0x42", 0), ("0x0", 1), ("0x43", 1), ("", 1)]:
+                result = self.run_helper(
+                    'xprop() { if [[ $1 == -root ]]; then id=0x42; else id=' + child + '; fi; '
+                    'echo "_NET_SUPPORTING_WM_CHECK(WINDOW): window id # $id"; }; '
+                    'ime_wm_ready "$$"', root)
+                self.assertEqual(result.returncode, code, result.stderr)
+
     def run_helper(self, script: str, directory: Path) -> subprocess.CompletedProcess[str]:
         environment = os.environ.copy()
         environment["IME_LIFECYCLE_DIR"] = str(directory)

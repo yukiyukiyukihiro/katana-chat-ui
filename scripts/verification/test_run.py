@@ -10,11 +10,35 @@ from unittest.mock import patch
 
 from .plans import capacity, commands
 from .processes import run_phase
-from .run import execute
+from .run import execute, report_failure
 from .test_support import CheckoutCase
 
 
 class RunTests(CheckoutCase):
+    def test_only_the_last_twelve_complete_acp_markers_supplement_thirty_lines(self):
+        output = self.output()
+        lines = [f'ACP mode=success wait=options elapsed_ms={i} peer_ms=start@0' for i in range(14)]
+        tail = ['ordinary'] * 30
+        (output / 'phase-0.log').write_text('\n'.join(lines + tail))
+        messages = io.StringIO()
+        with redirect_stderr(messages):
+            report_failure(output, {'phases': [{}]})
+        self.assertEqual(messages.getvalue().splitlines(),
+                         ['verification | ' + line for line in lines[2:] + tail])
+
+    def test_actions_keeps_only_safe_acp_diagnostics_outside_the_tail(self):
+        marker = 'ACP mode=success wait=options elapsed_ms=5012 peer_ms=start@0,initialize@2,sent@4'
+        tail = 'ACP mode=disconnect wait=session/close elapsed_ms=5001 peer_ms=no-start-marker'
+        messages = io.StringIO()
+        with patch.dict(os.environ, GITHUB_ACTIONS='true'), redirect_stderr(messages):
+            code, _, _ = self.run_command(
+                f'print({marker!r}); print({marker!r} + ",private@2"); '
+                f'print("x"*8192 + {tail!r}); print("y"*9000); print({tail!r}); raise SystemExit(17)')
+        self.assertEqual(code, 17)
+        self.assertEqual(messages.getvalue().count(marker), 1)
+        self.assertEqual(messages.getvalue().count(tail), 1)
+        self.assertNotIn('private', messages.getvalue())
+
     def test_actions_reports_failed_phase_without_interpreting_workflow_commands(self):
         messages = io.StringIO()
         with patch.dict(os.environ, GITHUB_ACTIONS='true'), redirect_stderr(messages):
