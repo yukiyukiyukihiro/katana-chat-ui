@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 
+from .acp_diagnostics import missing_markers
 from .plans import KINDS, capacity, commands
 from .processes import run_phase
 from .records import preserve, save_json, source_identity
@@ -26,8 +27,9 @@ def report_failure(output, state):
         return
     with log.open('rb') as stream:
         stream.seek(max(0, os.fstat(stream.fileno()).st_size - 8192))
-        tail = stream.read(8192).decode(errors='replace')
-    for line in tail.splitlines()[-30:]:
+        tail = stream.read(8192).decode(errors='replace').splitlines()[-30:]
+        markers = missing_markers(stream, tail)
+    for line in (*markers, *tail):
         print('verification | ' + line.replace('::', ': :').replace('##[', '# #['), file=sys.stderr)
 
 

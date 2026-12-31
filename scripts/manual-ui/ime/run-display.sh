@@ -45,7 +45,7 @@ if [[ "$(locale charmap)" != UTF-8 ]]; then
 fi
 locale > /artifacts/locale.txt
 ime_lifecycle_event 'stage=xvfb-ready start'
-Xvfb -displayfd 3 -screen 0 4096x4096x24 -nolisten tcp 3>"$runtime_dir/display" 2>"$ime_lifecycle_dir/xvfb.stderr" &
+Xvfb -displayfd 3 -screen 0 4096x4096x24 -nolisten tcp -noreset 3>"$runtime_dir/display" 2>"$ime_lifecycle_dir/xvfb.stderr" &
 xvfb_pid=$!
 ime_lifecycle_child_start xvfb "$xvfb_pid"
 deadline=$((SECONDS + 30))
@@ -53,7 +53,7 @@ while :; do
   if ! kill -0 "$xvfb_pid" 2>/dev/null; then ime_lifecycle_anomaly 'child=xvfb disappeared'; exit 1; fi
   if [[ -s "$runtime_dir/display" ]] && read -r number < "$runtime_dir/display"; then
     export DISPLAY=":$number"
-    if xdpyinfo >/dev/null 2>&1; then break; fi
+    if xdpyinfo >/dev/null 2>>"$ime_lifecycle_dir/xdpyinfo.stderr"; then break; fi
   fi
   if (( SECONDS >= deadline )); then ime_lifecycle_anomaly 'stage=xvfb-ready timeout'; exit 1; fi
   sleep 0.1
@@ -63,7 +63,7 @@ ime_lifecycle_event 'stage=openbox-ready start'
 openbox --sm-disable > "$ime_lifecycle_dir/openbox.log" 2>&1 &
 wm_pid=$!
 ime_lifecycle_child_start openbox "$wm_pid"
-while ! xprop -root _NET_SUPPORTING_WM_CHECK | grep 'window id' >/dev/null; do
+while ! ime_wm_ready "$wm_pid" 2>>"$ime_lifecycle_dir/xprop.stderr"; do
   if ! kill -0 "$wm_pid" 2>/dev/null; then ime_lifecycle_anomaly 'child=openbox disappeared'; exit 1; fi
   if (( SECONDS >= deadline )); then ime_lifecycle_anomaly 'stage=openbox-ready timeout'; exit 1; fi
   sleep 0.1

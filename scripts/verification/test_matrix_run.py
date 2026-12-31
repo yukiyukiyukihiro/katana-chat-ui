@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts.verification import matrix_run as matrix
+from scripts.screenshot.linux import matrix as capture
 
 IMAGE = 'sha256:' + '1'*64
 
@@ -20,6 +21,16 @@ class MatrixRunTests(unittest.TestCase):
             cases = list(root.glob('*/*'))
             self.assertEqual(len(cases), 15)
             self.assertTrue(all(case.is_dir() and case.owner() == root.owner() for case in cases))
+            baseline = capture.load_json(Path(capture.__file__).parent / 'baselines/aarch64.json')
+            for case in cases:
+                for path in (case / 'candidate', case / 'candidate/failure-diagnostics'):
+                    self.assertTrue(path.is_dir() and path.owner() == root.owner())
+                with patch.object(capture.subprocess, 'Popen', side_effect=OSError('launch reached')):
+                    with self.assertRaisesRegex(OSError, 'launch reached'):
+                        capture.run_case(case.parent.name, case.name, baseline, root, root)
+                    self.assertTrue((case / 'candidate').is_dir())
+                    with self.assertRaises(FileExistsError):
+                        capture.run_case(case.parent.name, case.name, baseline, root, root)
             with self.assertRaises(FileExistsError):
                 matrix.prepare_image_directories(root)
             with patch.object(matrix.sys, 'platform', 'linux'):

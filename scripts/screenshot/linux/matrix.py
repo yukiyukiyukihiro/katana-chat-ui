@@ -9,6 +9,11 @@ import re
 import subprocess
 from pathlib import Path
 
+if __package__:
+    from .frame import prepare_candidate, publish_png
+else:
+    from frame import prepare_candidate, publish_png
+
 HOSTS = ("egui", "floem", "gpui")
 SCENARIOS = {"empty-chat", "standard-chat", "thinking-chat", "narrow-chat", "tall-chat"}
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -114,41 +119,28 @@ def write_execution_record(case_dir, host, command, pid, started_at, start_state
 
 def run_case(name, host, baseline, output, requests_dir):
     case_dir = output / name / host
-    case_dir.mkdir(parents=True, exist_ok=True)
+    candidate = prepare_candidate(case_dir)
     request = requests_dir / f"{name}.json"
     expected = baseline["scenarios"][name]["sha256"][host]
-    command = ["cargo", "run", "--locked", "--manifest-path", "scripts/screenshot/Cargo.toml", "--", "--native-host", host, "--native-request", str(request), "--native-baseline-sha256", expected, "--output", str(case_dir)]
+    command = ["cargo", "run", "--locked", "--manifest-path", "scripts/screenshot/Cargo.toml", "--", "--native-host", host, "--native-request", str(request), "--native-baseline-sha256", expected, "--output", str(candidate)]
     started_at = timestamp()
-    process = subprocess.Popen(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    start_state = process_snapshot(process.pid)
-    stdout, _ = process.communicate()
+    with (case_dir / "capture.log").open("xb") as log:
+        process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+        start_state = process_snapshot(process.pid)
+        process.wait()
     finished_at = timestamp()
     finished_state = {"status": "exited", "returncode": process.returncode}
-    (case_dir / "capture.log").write_text(stdout, encoding="utf-8")
+    diagnostics = candidate / "failure-diagnostics"
+    if any(diagnostics.iterdir()):
+        diagnostics.rename(case_dir / diagnostics.name)
     write_execution_record(
         case_dir, host, command, process.pid, started_at, start_state,
         finished_at, finished_state, process.returncode,
     )
     if process.returncode:
         raise RuntimeError(f"capture failed: {name}/{host}")
-    png = case_dir / f"native-{host}.png"
+    png = candidate / f"native-{host}.png"
     return png, expected
-
-
-def png_dimensions(path):
-    data = path.read_bytes()
-    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
-        raise ValueError(f"invalid PNG: {path}")
-    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
-
-
-def verify_png(path, expected_hash, viewport):
-    actual_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-    dimensions = png_dimensions(path)
-    expected_dimensions = (viewport["width"], viewport["height"])
-    if actual_hash != expected_hash or dimensions != expected_dimensions:
-        raise ValueError(f"baseline mismatch: {path}")
-    return {"path": str(path), "sha256": actual_hash, "dimensions": dimensions}
 
 
 def write_summary(path, metadata):
@@ -166,7 +158,7 @@ def run_matrix(args, images):
     for name in sorted(names):
         for host in HOSTS:
             png, expected = run_case(name, host, baseline, args.output, args.requests)
-            images[f"{name}/{host}"] = verify_png(png, expected, baseline["scenarios"][name]["viewport"])
+            images[f"{name}/{host}"] = publish_png(png, expected, baseline["scenarios"][name]["viewport"])
     return {"status": "passed", "architecture": platform.machine(), "baseline": str(args.baseline), "images": images}
 
 
@@ -185,7 +177,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     images = {}
     summary_path = args.output / "summary.json"
-    write_summary(summary_path, {"status": "running"})
+    with summary_path.open("x", encoding="utf-8") as summary:
+        json.dump({"status": "running"}, summary)
     try:
         write_summary(summary_path, run_matrix(args, images))
     except BaseException as error:

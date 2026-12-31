@@ -11,6 +11,57 @@ import matrix
 
 
 class BaselineContract(unittest.TestCase):
+    def test_staging_must_be_fresh_and_not_linked(self):
+        for entry in ("candidate", "candidate/failure-diagnostics"):
+            for linked in (False, True):
+                with self.subTest(entry=entry, linked=linked), tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    path = root / "narrow-chat/gpui" / entry
+                    path.parent.mkdir(parents=True)
+                    if linked:
+                        (root / "outside").mkdir()
+                        path.symlink_to(root / "outside", target_is_directory=True)
+                    else:
+                        path.mkdir()
+                        (path / "evidence").write_text("original")
+                    with mock.patch.object(matrix.subprocess, "Popen", side_effect=AssertionError("relaunched")):
+                        with self.assertRaises(FileExistsError):
+                            matrix.run_case("narrow-chat", "gpui", self.baseline, root, root)
+                    if linked:
+                        self.assertEqual(list((root / "outside").iterdir()), [])
+                    else:
+                        self.assertEqual((path / "evidence").read_text(), "original")
+
+    def test_existing_capture_is_untouched_before_launch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            case = root / "narrow-chat/gpui"
+            case.mkdir(parents=True)
+            (case / "capture.log").write_text("original")
+            with mock.patch.object(matrix.subprocess, "Popen", side_effect=AssertionError("relaunched")):
+                with self.assertRaises(FileExistsError):
+                    matrix.run_case("narrow-chat", "gpui", self.baseline, root, root)
+            self.assertEqual((case / "capture.log").read_text(), "original")
+
+    def test_unverified_frame_is_never_promoted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            candidate = root / "candidate/native-gpui.png"
+            candidate.parent.mkdir()
+            candidate.write_bytes(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR\0\0\x01\xae\0\0\x03\x84")
+            final = root / candidate.name
+            viewport = {"width": 430, "height": 900}
+            digest = hashlib.sha256(candidate.read_bytes()).hexdigest()
+            for expected, size in [("0" * 64, viewport), (digest, dict(viewport, width=431))]:
+                with self.assertRaisesRegex(ValueError, "baseline mismatch"):
+                    matrix.publish_png(candidate, expected, size)
+                self.assertTrue(candidate.is_file())
+                self.assertFalse(final.exists())
+            record = matrix.publish_png(candidate, digest, viewport)
+            self.assertEqual(record["path"], str(final))
+            self.assertFalse(candidate.exists())
+            self.assertEqual(hashlib.sha256(final.read_bytes()).hexdigest(), digest)
+
     def setUp(self):
         self.baseline = matrix.load_json(Path(__file__).parent / "baselines/aarch64.json")
 
@@ -72,7 +123,7 @@ class BaselineContract(unittest.TestCase):
             ), mock.patch.object(matrix.platform, "machine", return_value="aarch64"), mock.patch.object(
                 matrix, "run_case", side_effect=self.run_case_then_fail(root)
             ), mock.patch.object(
-                matrix, "verify_png", return_value={"path": "native-egui.png"}
+                matrix, "publish_png", return_value={"path": "native-egui.png"}
             ):
                 with self.assertRaisesRegex(RuntimeError, "capture failed"):
                     matrix.main()
@@ -83,6 +134,10 @@ class BaselineContract(unittest.TestCase):
                 "type": "RuntimeError", "message": "capture failed: empty-chat/floem"
             })
             self.assertEqual(set(summary["images"]), {"empty-chat/egui"})
+            with mock.patch.object(matrix, "arguments", return_value=args):
+                with self.assertRaises(FileExistsError):
+                    matrix.main()
+            self.assertEqual(matrix.load_json(output / "summary.json"), summary)
 
     def test_execution_record_keeps_run_identity_and_diagnostics(self):
         with tempfile.TemporaryDirectory() as directory:
