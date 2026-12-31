@@ -119,7 +119,10 @@ def write_execution_record(case_dir, host, command, pid, started_at, start_state
 
 def run_case(name, host, baseline, output, requests_dir):
     case_dir = output / name / host
-    case_dir.mkdir(parents=True, exist_ok=False)
+    # bind mountの所有権を保つため、親ランナーが空のケースを先に作る。
+    case_dir.mkdir(parents=True, exist_ok=True)
+    if case_dir.is_symlink() or any(case_dir.iterdir()):
+        raise FileExistsError(f"capture directory is not fresh: {case_dir}")
     candidate = case_dir / "candidate"
     candidate.mkdir()
     request = requests_dir / f"{name}.json"
