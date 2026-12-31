@@ -10,9 +10,9 @@ import subprocess
 from pathlib import Path
 
 if __package__:
-    from .frame import publish_png
+    from .frame import prepare_candidate, publish_png
 else:
-    from frame import publish_png
+    from frame import prepare_candidate, publish_png
 
 HOSTS = ("egui", "floem", "gpui")
 SCENARIOS = {"empty-chat", "standard-chat", "thinking-chat", "narrow-chat", "tall-chat"}
@@ -119,24 +119,19 @@ def write_execution_record(case_dir, host, command, pid, started_at, start_state
 
 def run_case(name, host, baseline, output, requests_dir):
     case_dir = output / name / host
-    # bind mountの所有権を保つため、親ランナーが空のケースを先に作る。
-    case_dir.mkdir(parents=True, exist_ok=True)
-    if case_dir.is_symlink() or any(case_dir.iterdir()):
-        raise FileExistsError(f"capture directory is not fresh: {case_dir}")
-    candidate = case_dir / "candidate"
-    candidate.mkdir()
+    candidate = prepare_candidate(case_dir)
     request = requests_dir / f"{name}.json"
     expected = baseline["scenarios"][name]["sha256"][host]
     command = ["cargo", "run", "--locked", "--manifest-path", "scripts/screenshot/Cargo.toml", "--", "--native-host", host, "--native-request", str(request), "--native-baseline-sha256", expected, "--output", str(candidate)]
     started_at = timestamp()
-    process = subprocess.Popen(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    start_state = process_snapshot(process.pid)
-    stdout, _ = process.communicate()
+    with (case_dir / "capture.log").open("xb") as log:
+        process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+        start_state = process_snapshot(process.pid)
+        process.wait()
     finished_at = timestamp()
     finished_state = {"status": "exited", "returncode": process.returncode}
-    (case_dir / "capture.log").write_text(stdout, encoding="utf-8")
     diagnostics = candidate / "failure-diagnostics"
-    if diagnostics.is_dir():
+    if any(diagnostics.iterdir()):
         diagnostics.rename(case_dir / diagnostics.name)
     write_execution_record(
         case_dir, host, command, process.pid, started_at, start_state,

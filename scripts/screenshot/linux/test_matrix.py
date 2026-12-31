@@ -11,6 +11,27 @@ import matrix
 
 
 class BaselineContract(unittest.TestCase):
+    def test_staging_must_be_fresh_and_not_linked(self):
+        for entry in ("candidate", "candidate/failure-diagnostics"):
+            for linked in (False, True):
+                with self.subTest(entry=entry, linked=linked), tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    path = root / "narrow-chat/gpui" / entry
+                    path.parent.mkdir(parents=True)
+                    if linked:
+                        (root / "outside").mkdir()
+                        path.symlink_to(root / "outside", target_is_directory=True)
+                    else:
+                        path.mkdir()
+                        (path / "evidence").write_text("original")
+                    with mock.patch.object(matrix.subprocess, "Popen", side_effect=AssertionError("relaunched")):
+                        with self.assertRaises(FileExistsError):
+                            matrix.run_case("narrow-chat", "gpui", self.baseline, root, root)
+                    if linked:
+                        self.assertEqual(list((root / "outside").iterdir()), [])
+                    else:
+                        self.assertEqual((path / "evidence").read_text(), "original")
+
     def test_existing_capture_is_untouched_before_launch(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -2,6 +2,19 @@
 import hashlib
 
 
+def prepare_candidate(case_dir):
+    # 親ランナーが準備した空の階層だけを受け入れ、単独実行では同じ構造を作る。
+    candidate = case_dir / "candidate"
+    diagnostics = candidate / "failure-diagnostics"
+    for path, child in ((case_dir, candidate), (candidate, diagnostics), (diagnostics, None)):
+        if path.is_symlink():
+            raise FileExistsError(f"linked capture directory: {path}")
+        path.mkdir(parents=True, exist_ok=True)
+        if any(entry != child for entry in path.iterdir()):
+            raise FileExistsError(f"capture directory is not fresh: {path}")
+    return candidate
+
+
 def png_dimensions(path, data):
     if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
         raise ValueError(f"invalid PNG: {path}")

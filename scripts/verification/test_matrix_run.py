@@ -23,6 +23,8 @@ class MatrixRunTests(unittest.TestCase):
             self.assertTrue(all(case.is_dir() and case.owner() == root.owner() for case in cases))
             baseline = capture.load_json(Path(capture.__file__).parent / 'baselines/aarch64.json')
             for case in cases:
+                for path in (case / 'candidate', case / 'candidate/failure-diagnostics'):
+                    self.assertTrue(path.is_dir() and path.owner() == root.owner())
                 with patch.object(capture.subprocess, 'Popen', side_effect=OSError('launch reached')):
                     with self.assertRaisesRegex(OSError, 'launch reached'):
                         capture.run_case(case.parent.name, case.name, baseline, root, root)

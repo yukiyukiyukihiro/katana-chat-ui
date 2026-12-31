@@ -65,7 +65,7 @@ def prepare_image_directories(output):
         scenario = output / name
         scenario.mkdir()
         for host in HOSTS:
-            (scenario / host).mkdir()
+            (scenario / host / 'candidate' / 'failure-diagnostics').mkdir(parents=True)
 
 
 def execute(mode, output):
