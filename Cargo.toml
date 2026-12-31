@@ -11,7 +11,7 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "0.5.1"
+version = "0.6.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/yukiyukiyukihiro/katana-chat-ui"
@@ -31,5 +31,5 @@ proc-macro2 = { version = "1", features = ["span-locations"] }
 quote = "1"
 syn = { version = "3", features = ["full", "visit"] }
 katana-ast-lint = "0.7.1"
-katana-ui-core = { version = "0.9.3", default-features = false }
+katana-ui-core = { version = "0.10.0", default-features = false }
 fontique = { version = "0.14.0", default-features = false }
