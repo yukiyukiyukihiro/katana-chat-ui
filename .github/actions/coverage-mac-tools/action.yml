@@ -12,6 +12,6 @@ runs:
           ~/.cargo/registry/index
           ~/.cargo/registry/cache
         key: kcu-mac-registry-v1-${{ hashFiles('.coverage-source/Cargo.lock', '.coverage-source/rust-toolchain.toml') }}
-    - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14
+    - uses: taiki-e/install-action@81b89d44df846439960c6ad4e5581e1a72ab5ba7 # v2.91.16
       with:
         tool: cargo-llvm-cov@0.9.4
