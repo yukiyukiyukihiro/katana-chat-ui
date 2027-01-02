@@ -1,5 +1,7 @@
 #[path = "fixture.rs"]
 mod fixture;
+#[path = "public_theme.rs"]
+mod public_theme;
 #[path = "runtime_support.rs"]
 mod support;
 

@@ -3,6 +3,6 @@ description: Install the command runner for Rust quality and native jobs
 runs:
   using: composite
   steps:
-    - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14 (tool: just)
+    - uses: taiki-e/install-action@81b89d44df846439960c6ad4e5581e1a72ab5ba7 # v2.91.16 (tool: just)
       with:
         tool: just
